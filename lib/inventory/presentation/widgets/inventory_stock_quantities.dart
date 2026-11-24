@@ -43,10 +43,9 @@ class InventoryStockQuantities extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodySmall),
+            // Never cut: "100 unidades" may take a second line in a third of a phone.
             Text(
               value,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
               style: text.bodyLarge?.copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w600),
             ),
           ],

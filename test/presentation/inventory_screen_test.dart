@@ -1,5 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -121,5 +122,27 @@ void main() {
     expect(find.textContaining(' kg'), findsWidgets);
     expect(find.textContaining(' unidades'), findsWidgets);
     expect(find.textContaining(' units'), findsNothing);
+  });
+
+  testWidgets('shows each stock quantity whole in Spanish at 375 dp', (tester) async {
+    when(() => bloc.state).thenReturn(
+      InventoryState(
+        remote: RemoteState(status: ViewStatus.success, data: [materialFixture(usable: 100, unit: 'units')]),
+      ),
+    );
+    await tester.pumpLocalized(
+      BlocProvider<InventoryBloc>.value(value: bloc, child: const InventoryScreen()),
+      locale: const Locale('es'),
+      size: const Size(375, 812),
+    );
+
+    final quantities = find.byWidgetPredicate((widget) => widget is Text && (widget.data ?? '').endsWith(' unidades'));
+    expect(quantities, findsNWidgets(3));
+    for (final quantity in quantities.evaluate()) {
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find.descendant(of: find.byWidget(quantity.widget), matching: find.byType(RichText)),
+      );
+      expect(paragraph.didExceedMaxLines, isFalse, reason: (quantity.widget as Text).data);
+    }
   });
 }
