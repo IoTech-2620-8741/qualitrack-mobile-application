@@ -220,7 +220,6 @@ batchInProgress	In progress	En proceso
 batchReleased	Released	Liberado
 batchRejected	Rejected	Rechazado
 product	Product	Producto
-awaitingQaRelease	Awaiting QA release	En espera de QA
 batchDetail	Batch detail	Detalle del lote
 rawMaterialsUsed	Raw materials used	Materias primas usadas
 traceability	Traceability	Trazabilidad
@@ -525,6 +524,7 @@ homeStatusAllClear	All in order	Todo en orden
 homeAlertsDetail	{unresolved} unresolved · {acknowledged} acknowledged	{unresolved} sin atender · {acknowledged} en atención	unresolved:int,acknowledged:int
 homeAlertsDetailOneAcknowledged	{unresolved} unresolved · 1 acknowledged	{unresolved} sin atender · 1 en atención	unresolved:int
 homeDevicesToReview	{count} to review	{count} por revisar	count:int
+homeBatchesOpen	Open batches	Lotes abiertos
 homeBatchesDetail	{pending} pending · {inProgress} in progress	{pending} pendientes · {inProgress} en proceso	pending:int,inProgress:int
 homeBatchesDetailOnePending	1 pending · {inProgress} in progress	1 pendiente · {inProgress} en proceso	inProgress:int
 homeBatchesInProgress	Batches in progress	Lotes en proceso

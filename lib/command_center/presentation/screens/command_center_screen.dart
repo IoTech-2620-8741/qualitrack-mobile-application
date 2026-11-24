@@ -716,8 +716,8 @@ class _TelemetryRow extends StatelessWidget {
 // 3 · Production batches
 // ---------------------------------------------------------------------------
 
-/// Batches awaiting the QA decision: pending and in progress. An operator sees
-/// only the ones in progress.
+/// Open batches: pending and in progress, as the backend counts them open. An
+/// operator sees only the ones in progress.
 class _BatchesRow extends StatelessWidget {
   const _BatchesRow({required this.summary, required this.compact, this.inProgressOnly = false, this.tile = false});
 
@@ -739,7 +739,7 @@ class _BatchesRow extends StatelessWidget {
       label:
           s == null
               ? _error(context, part.failure)
-              : (inProgressOnly ? i18n.homeBatchesInProgress : i18n.awaitingQaRelease),
+              : (inProgressOnly ? i18n.homeBatchesInProgress : i18n.homeBatchesOpen),
       detail:
           s == null
               ? null

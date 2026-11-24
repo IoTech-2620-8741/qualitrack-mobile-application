@@ -283,7 +283,6 @@ class AppLocalizations {
   String get batchReleased => _t('batchReleased');
   String get batchRejected => _t('batchRejected');
   String get product => _t('product');
-  String get awaitingQaRelease => _t('awaitingQaRelease');
   String get batchDetail => _t('batchDetail');
   String get rawMaterialsUsed => _t('rawMaterialsUsed');
   String get traceability => _t('traceability');
@@ -648,6 +647,7 @@ class AppLocalizations {
       .replaceAll('{unresolved}', '$unresolved');
   String homeDevicesToReview(int count) => _t('homeDevicesToReview')
       .replaceAll('{count}', '$count');
+  String get homeBatchesOpen => _t('homeBatchesOpen');
   String homeBatchesDetail(int pending, int inProgress) => _t('homeBatchesDetail')
       .replaceAll('{pending}', '$pending')
       .replaceAll('{inProgress}', '$inProgress');
@@ -897,7 +897,6 @@ const Map<String, String> _en = {
   'batchReleased': 'Released',
   'batchRejected': 'Rejected',
   'product': 'Product',
-  'awaitingQaRelease': 'Awaiting QA release',
   'batchDetail': 'Batch detail',
   'rawMaterialsUsed': 'Raw materials used',
   'traceability': 'Traceability',
@@ -1202,6 +1201,7 @@ const Map<String, String> _en = {
   'homeAlertsDetail': '{unresolved} unresolved · {acknowledged} acknowledged',
   'homeAlertsDetailOneAcknowledged': '{unresolved} unresolved · 1 acknowledged',
   'homeDevicesToReview': '{count} to review',
+  'homeBatchesOpen': 'Open batches',
   'homeBatchesDetail': '{pending} pending · {inProgress} in progress',
   'homeBatchesDetailOnePending': '1 pending · {inProgress} in progress',
   'homeBatchesInProgress': 'Batches in progress',
@@ -1444,7 +1444,6 @@ const Map<String, String> _es = {
   'batchReleased': 'Liberado',
   'batchRejected': 'Rechazado',
   'product': 'Producto',
-  'awaitingQaRelease': 'En espera de QA',
   'batchDetail': 'Detalle del lote',
   'rawMaterialsUsed': 'Materias primas usadas',
   'traceability': 'Trazabilidad',
@@ -1749,6 +1748,7 @@ const Map<String, String> _es = {
   'homeAlertsDetail': '{unresolved} sin atender · {acknowledged} en atención',
   'homeAlertsDetailOneAcknowledged': '{unresolved} sin atender · 1 en atención',
   'homeDevicesToReview': '{count} por revisar',
+  'homeBatchesOpen': 'Lotes abiertos',
   'homeBatchesDetail': '{pending} pendientes · {inProgress} en proceso',
   'homeBatchesDetailOnePending': '1 pendiente · {inProgress} en proceso',
   'homeBatchesInProgress': 'Lotes en proceso',

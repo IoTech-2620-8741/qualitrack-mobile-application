@@ -253,7 +253,7 @@ void main() {
       expect(readsAs('Needs attention: 2 critical alerts'), findsOneWidget);
       final alerts = tester.getTopLeft(find.text('Open alerts'));
       final telemetry = tester.getTopLeft(find.text('Devices online'));
-      final batches = tester.getTopLeft(find.text('Awaiting QA release'));
+      final batches = tester.getTopLeft(find.text('Open batches'));
       final inventory = tester.getTopLeft(find.text('Below minimum'));
       expect(telemetry.dy, greaterThan(alerts.dy));
       expect(batches.dy, greaterThan(telemetry.dy));
@@ -268,7 +268,7 @@ void main() {
       // No breakdown of released or rejected batches on Home.
       expect(find.textContaining('Released'), findsNothing);
       // Touch targets of at least 48 dp (Report: operators with gloves).
-      for (final label in ['Open alerts', 'Devices online', 'Awaiting QA release', 'Below minimum']) {
+      for (final label in ['Open alerts', 'Devices online', 'Open batches', 'Below minimum']) {
         final row = find.ancestor(of: find.text(label), matching: find.byType(InkWell)).first;
         expect(tester.getSize(row).height, greaterThanOrEqualTo(48));
       }
@@ -583,11 +583,18 @@ void main() {
     expect(readsAs('3 sin atender · 1 en atención'), findsOneWidget);
   });
 
-  testWidgets('the batches awaiting QA take one line in Spanish', (tester) async {
+  testWidgets('calls the pending and in-progress batches open, not awaiting QA', (tester) async {
+    await pumpHome(tester, const Size(360, 800));
+
+    expect(find.text('Open batches'), findsOneWidget);
+    expect(find.text('Awaiting QA release'), findsNothing);
+  });
+
+  testWidgets('the open batches take one line in Spanish', (tester) async {
     await pumpHome(tester, const Size(360, 800), locale: const Locale('es'));
 
-    expect(find.text('En espera de QA'), findsOneWidget);
-    expect(lineCount(tester, find.text('En espera de QA')), 1);
+    expect(find.text('Lotes abiertos'), findsOneWidget);
+    expect(lineCount(tester, find.text('Lotes abiertos')), 1);
   });
 
   testWidgets('a count of one reads in the singular', (tester) async {
@@ -609,7 +616,7 @@ void main() {
     await pumpHome(tester, const Size(360, 800), session: sessionFixture(roles: [UserRole.labOperator]));
 
     expect(find.text('Batches in progress'), findsOneWidget);
-    expect(find.text('Awaiting QA release'), findsNothing);
+    expect(find.text('Open batches'), findsNothing);
     expect(find.byIcon(Icons.signal_wifi_off), findsNothing);
     expect(find.textContaining(RegExp('material', caseSensitive: false)), findsNothing);
   });
@@ -625,7 +632,7 @@ void main() {
     await pumpHome(tester, const Size(360, 800), session: sessionFixture(roles: [UserRole.auditor]));
 
     expect(find.textContaining('Read only'), findsOneWidget);
-    expect(find.text('Awaiting QA release'), findsOneWidget);
+    expect(find.text('Open batches'), findsOneWidget);
   });
 
   testWidgets('with several roles the highest one decides the Home', (tester) async {
@@ -644,7 +651,7 @@ void main() {
       session: sessionFixture(roles: [UserRole.admin, UserRole.labOperator]),
     );
 
-    expect(find.text('Awaiting QA release'), findsOneWidget);
+    expect(find.text('Open batches'), findsOneWidget);
   });
 
   testWidgets('the list hands each alert card the range of its metric', (tester) async {
@@ -739,7 +746,7 @@ void main() {
 
       final alerts = tester.getRect(tileOf('Open alerts'));
       final devices = tester.getRect(tileOf('Devices online'));
-      final batches = tester.getRect(tileOf('Awaiting QA release'));
+      final batches = tester.getRect(tileOf('Open batches'));
       final materials = tester.getRect(tileOf('Below minimum'));
       expect(devices.top, alerts.top);
       expect(devices.left, greaterThan(alerts.right));
