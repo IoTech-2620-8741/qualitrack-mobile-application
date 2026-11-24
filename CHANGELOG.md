@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - App (app): the launcher icon is the QualiTrack shield on a white background, adaptive on Android 8+ (the same icon as the test environment app).
 
+### Fixed
+
+- Inventory (inventory): long raw material names take two lines, and the stock badge sits under the code so the name is not cut.
+
 ## [1.1.0] - 2026-11-28
 
 ### Added

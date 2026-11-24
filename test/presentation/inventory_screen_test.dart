@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:qualitrack_mobile/common/presentation/remote_state.dart';
 import 'package:qualitrack_mobile/common/presentation/view_status.dart';
+import 'package:qualitrack_mobile/common/presentation/widgets/status_badge.dart';
 import 'package:qualitrack_mobile/inventory/presentation/bloc/inventory_bloc.dart';
 import 'package:qualitrack_mobile/inventory/presentation/screens/inventory_screen.dart';
 
@@ -62,5 +63,44 @@ void main() {
 
     await tester.pumpLocalized(screen, locale: const Locale('es'));
     expect(find.text('1 material'), findsOneWidget);
+  });
+
+  testWidgets('shows a long material name in two lines with the stock badge under the code', (tester) async {
+    when(() => bloc.state).thenReturn(
+      InventoryState(
+        remote: RemoteState(
+          status: ViewStatus.success,
+          data: [materialFixture(name: 'Amoxicilina trihidrato compactada 500 mg')],
+        ),
+      ),
+    );
+    await tester.pumpLocalized(BlocProvider<InventoryBloc>.value(value: bloc, child: const InventoryScreen()));
+
+    final name = find.text('Amoxicilina trihidrato compactada 500 mg');
+    expect(tester.widget<Text>(name).maxLines, 2);
+    final badge = find.byType(StatusBadge).first;
+    expect(tester.getTopLeft(badge).dy, greaterThan(tester.getBottomLeft(name).dy));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('fits a long material name in Spanish at text scale 1.3', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    when(() => bloc.state).thenReturn(
+      InventoryState(
+        remote: RemoteState(
+          status: ViewStatus.success,
+          data: [materialFixture(name: 'Amoxicilina trihidrato compactada 500 mg')],
+        ),
+        environmentNames: const {3: 'Almacén de producto terminado'},
+      ),
+    );
+    await tester.pumpLocalized(
+      BlocProvider<InventoryBloc>.value(value: bloc, child: const InventoryScreen()),
+      locale: const Locale('es'),
+      size: const Size(375, 812),
+    );
+
+    expect(tester.takeException(), isNull);
   });
 }
