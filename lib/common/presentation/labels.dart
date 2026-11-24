@@ -72,3 +72,14 @@ String unitLabel(AppLocalizations i18n, String? unit, {num? quantity}) => switch
   _ => unit!,
 };
 
+/// The equipment types QualiTrack Web suggests, in the language of the app;
+/// the type is free text, so any other one is shown as typed.
+String equipmentTypeLabel(AppLocalizations i18n, String type) => switch (type.trim().toLowerCase()) {
+  'autoclave' => i18n.equipmentTypeAutoclave,
+  'centrifuge' => i18n.equipmentTypeCentrifuge,
+  'incubator' => i18n.equipmentTypeIncubator,
+  'mixer' => i18n.equipmentTypeMixer,
+  'refrigerator' => i18n.equipmentTypeRefrigerator,
+  'hplc system' => i18n.equipmentTypeHplc,
+  _ => type,
+};

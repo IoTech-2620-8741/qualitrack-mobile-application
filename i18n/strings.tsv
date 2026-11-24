@@ -380,6 +380,12 @@ movementStorage	Storage	Almacenamiento
 neverCommunicated	Never	Nunca
 unitUnits	units	unidades
 unitUnitsOne	unit	unidad
+equipmentTypeAutoclave	Autoclave	Autoclave
+equipmentTypeCentrifuge	Centrifuge	Centrífuga
+equipmentTypeIncubator	Incubator	Incubadora
+equipmentTypeMixer	Mixer	Mezcladora
+equipmentTypeRefrigerator	Refrigerator	Refrigerador
+equipmentTypeHplc	HPLC System	Sistema HPLC
 deviceSilentFor	No communication for {elapsed}	Sin comunicarse hace {elapsed}	elapsed:String
 newPassword	New password	Nueva contraseña
 noAutomaticActions	No automatic actions in the last 24 hours.	Sin acciones automáticas en las últimas 24 horas.

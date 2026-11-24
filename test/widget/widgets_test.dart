@@ -173,10 +173,12 @@ void main() {
 
       expect(equipmentFixture().typeLabel(context.i18n), 'Container monitor');
       expect(equipmentFixture(deviceType: null).typeLabel(context.i18n), 'Chamber');
+      expect(equipmentFixture(deviceType: null, type: 'HPLC System').typeLabel(context.i18n), 'HPLC System');
       expect(unitLabel(context.i18n, 'UNITS'), 'units');
       expect(unitLabel(context.i18n, 'units', quantity: 1), 'unit');
       expect(unitLabel(context.i18n, 'kg', quantity: 1), 'kg');
       expect(unitLabel(context.i18n, null), '');
+      expect(equipmentTypeLabel(context.i18n, 'Spectrometer'), 'Spectrometer');
       expect(
         rangeText(
           context,

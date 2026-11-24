@@ -198,7 +198,7 @@ class EquipmentCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          [if (e.deviceType == null && !e.isEdgeGateway) e.type, item.environmentName]
+                          [if (e.deviceType == null && !e.isEdgeGateway) e.typeLabel(i18n), item.environmentName]
                               .whereType<String>()
                               .join(' · '),
                           style: theme.textTheme.bodySmall,
