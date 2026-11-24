@@ -183,8 +183,8 @@ alertsSubtitle	Deviations to attend	Desviaciones por atender
 alertsEmptyTitle	No deviation alerts	Sin alertas de desviación
 alertsEmptyMessage	All monitored parameters are within limits.	Todos los parámetros monitoreados están dentro de los límites.
 criticalOpen	Critical open	Críticas abiertas
-alertUnresolved	Unresolved	Sin resolver
-alertAcknowledged	Acknowledged	Reconocida
+alertUnresolved	Unresolved	Sin atender
+alertAcknowledged	Acknowledged	En atención
 alertResolved	Resolved	Resuelta
 severity	Severity	Severidad
 severityLow	Low	Baja
@@ -198,18 +198,18 @@ deviationDetails	Alert details	Detalle de alerta
 technicalInspection	Technical inspection	Inspección técnica
 thresholdValue	Threshold value	Valor umbral
 alertLimitValue	Limit {value}	Límite {value}	value:String
-acknowledgedBy	Acknowledged by	Reconocida por
+acknowledgedBy	Acknowledged by	En atención por
 resolvedBy	Resolved by	Resuelta por
 resolutionNotes	Resolution notes	Notas de resolución
 resolutionNotesHint	Describe the corrective action and verification	Describe la acción correctiva y su verificación
 resolutionNotesRequired	Resolution notes are required	Las notas de resolución son obligatorias
 reviewRestricted	Only the quality manager releases or rejects batches.	Solo el responsable de calidad libera o rechaza lotes.
-acknowledge	Acknowledge	Reconocer
-acknowledgeAlert	Acknowledge alert	Reconocer alerta
+acknowledge	Acknowledge	Registrar atención
+acknowledgeAlert	Acknowledge alert	Registrar atención
 acknowledgeConfirm	Confirm that you have reviewed this deviation.	Confirma que revisaste esta desviación.
 markAsResolved	Mark as resolved	Marcar como resuelta
 resolveConfirm	The alert will be closed with your resolution notes.	La alerta se cerrará con tus notas de resolución.
-alertAcknowledgedMessage	Alert acknowledged	Alerta reconocida
+alertAcknowledgedMessage	Alert acknowledged	Atención registrada
 alertResolvedMessage	Alert resolved	Alerta resuelta
 batchesTitle	Production Batches	Lotes de Producción
 batchesSubtitle	Traceability and quality control of production cycles	Trazabilidad y control de calidad de los ciclos de producción
@@ -522,8 +522,8 @@ homeStatusCritical	Needs attention: {count} critical alerts	Requiere atención: 
 homeStatusCriticalOne	Needs attention: 1 critical alert	Requiere atención: 1 alerta crítica
 homeStatusPending	There are items to review	Hay pendientes por revisar
 homeStatusAllClear	All in order	Todo en orden
-homeAlertsDetail	{unresolved} unresolved · {acknowledged} acknowledged	{unresolved} sin resolver · {acknowledged} reconocidas	unresolved:int,acknowledged:int
-homeAlertsDetailOneAcknowledged	{unresolved} unresolved · 1 acknowledged	{unresolved} sin resolver · 1 reconocida	unresolved:int
+homeAlertsDetail	{unresolved} unresolved · {acknowledged} acknowledged	{unresolved} sin atender · {acknowledged} en atención	unresolved:int,acknowledged:int
+homeAlertsDetailOneAcknowledged	{unresolved} unresolved · 1 acknowledged	{unresolved} sin atender · 1 en atención	unresolved:int
 homeDevicesToReview	{count} to review	{count} por revisar	count:int
 homeBatchesDetail	{pending} pending · {inProgress} in progress	{pending} pendientes · {inProgress} en proceso	pending:int,inProgress:int
 homeBatchesDetailOnePending	1 pending · {inProgress} in progress	1 pendiente · {inProgress} en proceso	inProgress:int
@@ -534,8 +534,8 @@ homeNothingPending	Nothing pending	Sin pendientes
 homeMostUrgent	Most urgent	Lo más urgente
 homeLayoutList	List	Lista
 homeLayoutDashboard	Dashboard	Tablero
-homeAcknowledgedCount	{count} acknowledged	{count} reconocidas	count:int
-homeAcknowledgedCountOne	1 acknowledged	1 reconocida
+homeAcknowledgedCount	{count} acknowledged	{count} en atención	count:int
+homeAcknowledgedCountOne	1 acknowledged	1 en atención
 homeAboveLimit	{value} above the limit	{value} sobre el límite	value:String
 homeBelowLimit	{value} below the limit	{value} bajo el límite	value:String
 filterMaterials	Filter materials	Filtrar materiales
