@@ -378,6 +378,7 @@ movementReceipt	Receipt	Recepción
 movementReview	Review	Revisión
 movementStorage	Storage	Almacenamiento
 neverCommunicated	Never	Nunca
+deviceSilentFor	No communication for {elapsed}	Sin comunicarse hace {elapsed}	elapsed:String
 newPassword	New password	Nueva contraseña
 noAutomaticActions	No automatic actions in the last 24 hours.	Sin acciones automáticas en las últimas 24 horas.
 noBatchesUsedIt	No batch has used this material.	Ningún lote ha usado este material.
