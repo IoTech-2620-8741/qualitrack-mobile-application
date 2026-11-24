@@ -55,10 +55,13 @@ class FilterSummaryCard<T> extends StatelessWidget {
               shrinkWrap: true,
               children: [
                 for (final item in items)
+                  // One label for the option and its count; the tap is declared here
+                  // because excluding the tile's semantics also drops its own.
                   Semantics(
                     button: true,
                     selected: item.value == selected,
                     label: item.count == null ? item.label : '${item.label}, ${item.count}',
+                    onTap: () => Navigator.of(sheet).pop(item.value),
                     excludeSemantics: true,
                     child: ListTile(
                       leading: Icon(item.icon),

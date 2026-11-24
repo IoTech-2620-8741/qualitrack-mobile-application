@@ -69,6 +69,17 @@ void main() {
     expect(find.bySemanticsLabel('Below minimum, 1'), findsNothing);
   });
 
+  testWidgets('screen readers can choose a filter in the sheet', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpLocalized(BlocProvider<InventoryBloc>.value(value: bloc, child: const InventoryScreen()));
+    await tester.tap(find.text('Filter'));
+    await tester.pumpAndSettle();
+
+    final option = tester.getSemantics(find.bySemanticsLabel('Below minimum, 1'));
+    expect(option.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+    handle.dispose();
+  });
+
   testWidgets('the filter button fits the summary card in Spanish at text scale 1.3', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
