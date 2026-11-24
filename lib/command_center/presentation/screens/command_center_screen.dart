@@ -465,6 +465,7 @@ class _AttentionRow extends StatelessWidget {
     required this.compact,
     this.total,
     this.detail,
+    this.hint,
     this.segments = const [],
     this.tile = false,
   });
@@ -478,6 +479,10 @@ class _AttentionRow extends StatelessWidget {
   final int? total;
   final String label;
   final String? detail;
+
+  /// What to do about the detail, after it in the list; unlike the parts of
+  /// the detail it may wrap anywhere. A tile has no room for it.
+  final String? hint;
 
   /// The count and the color of each part of the figure, for its bar.
   final List<(int, Color)> segments;
@@ -495,8 +500,10 @@ class _AttentionRow extends StatelessWidget {
     // A detail of several parts ("3 unresolved · 1 acknowledged") wraps only
     // between them: non-breaking spaces keep each part, and its separator, whole.
     final parts = detail?.split(' · ') ?? const <String>[];
-    final shownDetail =
+    final wholeDetail =
         parts.length < 2 ? detail : parts.map((part) => part.replaceAll(' ', '\u00a0')).join('\u00a0· ');
+    final shownHint = tile ? null : hint;
+    final shownDetail = shownHint == null ? wholeDetail : '$wholeDetail · $shownHint';
     final figureStyle = AppTypography.metric.copyWith(fontSize: 22, color: color);
     final badge = Container(
       width: tile ? 32 : 36,
@@ -546,6 +553,7 @@ class _AttentionRow extends StatelessWidget {
         total == null ? figure : '$figure ${context.i18n.ofTotal(total!)}',
         label,
         if (detail != null && detail!.isNotEmpty) detail,
+        if (!tile && hint != null) hint,
       ].join(', '),
       excludeSemantics: true,
       child:
@@ -697,6 +705,7 @@ class _TelemetryRow extends StatelessWidget {
       total: none ? null : eq.devices,
       label: eq == null ? _error(context, part.failure) : (none ? i18n.noIotDevices : i18n.iotDevicesOnline),
       detail: none ? null : (toReview > 0 ? i18n.homeDevicesToReview(toReview) : i18n.homeNothingPending),
+      hint: !none && eq.requiresReview > 0 ? i18n.devicesReviewHint : null,
       segments:
           none
               ? const []

@@ -321,7 +321,7 @@ void main() {
   testWidgets('devices without data show as to review, in grey', (tester) async {
     await pumpHome(tester, const Size(360, 800));
 
-    expect(find.text('3 to review'), findsOneWidget);
+    expect(readsAs('3 to review · Check that they are on and connected'), findsOneWidget);
     expect(tester.widget<Icon>(find.byIcon(Icons.signal_wifi_off)).color, BadgeTone.neutral.foreground);
   });
 
@@ -595,6 +595,21 @@ void main() {
 
     expect(find.text('Lotes abiertos'), findsOneWidget);
     expect(lineCount(tester, find.text('Lotes abiertos')), 1);
+  });
+
+  testWidgets('says what to check for the devices that require review', (tester) async {
+    await pumpHome(tester, const Size(360, 800));
+
+    expect(readsAs('3 to review · Check that they are on and connected'), findsOneWidget);
+  });
+
+  testWidgets('the hint for the devices to review is not cut in Spanish at 375 dp', (tester) async {
+    await pumpHome(tester, const Size(375, 812), locale: const Locale('es'));
+
+    final hint = find.byWidgetPredicate((widget) => widget is Text && (widget.data ?? '').contains('Revisa'));
+    expect(hint, findsOneWidget);
+    final paragraph = tester.renderObject<RenderParagraph>(find.descendant(of: hint, matching: find.byType(RichText)));
+    expect(paragraph.didExceedMaxLines, isFalse);
   });
 
   testWidgets('a count of one reads in the singular', (tester) async {
@@ -993,6 +1008,13 @@ void main() {
         r'^Critical, Temperature, 38\.6 °C, Limit 30 °C, 8\.6 °C above the limit, Equipment #10, Unresolved, ',
       );
       expect(find.bySemanticsLabel(card), findsOneWidget);
+    });
+
+    testWidgets('a tile leaves the hint for the devices to review to the list', (tester) async {
+      await pumpHome(tester, const Size(412, 915));
+
+      expect(readsAs('3 to review'), findsOneWidget);
+      expect(find.textContaining('Check that they are on'), findsNothing);
     });
 
     testWidgets('a count of one reads in the singular on the tiles', (tester) async {

@@ -524,6 +524,7 @@ homeStatusAllClear	All in order	Todo en orden
 homeAlertsDetail	{unresolved} unresolved · {acknowledged} acknowledged	{unresolved} sin atender · {acknowledged} en atención	unresolved:int,acknowledged:int
 homeAlertsDetailOneAcknowledged	{unresolved} unresolved · 1 acknowledged	{unresolved} sin atender · 1 en atención	unresolved:int
 homeDevicesToReview	{count} to review	{count} por revisar	count:int
+devicesReviewHint	Check that they are on and connected	Revisa que estén encendidos y conectados
 homeBatchesOpen	Open batches	Lotes abiertos
 homeBatchesDetail	{pending} pending · {inProgress} in progress	{pending} pendientes · {inProgress} en proceso	pending:int,inProgress:int
 homeBatchesDetailOnePending	1 pending · {inProgress} in progress	1 pendiente · {inProgress} en proceso	inProgress:int

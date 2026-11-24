@@ -647,6 +647,7 @@ class AppLocalizations {
       .replaceAll('{unresolved}', '$unresolved');
   String homeDevicesToReview(int count) => _t('homeDevicesToReview')
       .replaceAll('{count}', '$count');
+  String get devicesReviewHint => _t('devicesReviewHint');
   String get homeBatchesOpen => _t('homeBatchesOpen');
   String homeBatchesDetail(int pending, int inProgress) => _t('homeBatchesDetail')
       .replaceAll('{pending}', '$pending')
@@ -1201,6 +1202,7 @@ const Map<String, String> _en = {
   'homeAlertsDetail': '{unresolved} unresolved · {acknowledged} acknowledged',
   'homeAlertsDetailOneAcknowledged': '{unresolved} unresolved · 1 acknowledged',
   'homeDevicesToReview': '{count} to review',
+  'devicesReviewHint': 'Check that they are on and connected',
   'homeBatchesOpen': 'Open batches',
   'homeBatchesDetail': '{pending} pending · {inProgress} in progress',
   'homeBatchesDetailOnePending': '1 pending · {inProgress} in progress',
@@ -1748,6 +1750,7 @@ const Map<String, String> _es = {
   'homeAlertsDetail': '{unresolved} sin atender · {acknowledged} en atención',
   'homeAlertsDetailOneAcknowledged': '{unresolved} sin atender · 1 en atención',
   'homeDevicesToReview': '{count} por revisar',
+  'devicesReviewHint': 'Revisa que estén encendidos y conectados',
   'homeBatchesOpen': 'Lotes abiertos',
   'homeBatchesDetail': '{pending} pendientes · {inProgress} en proceso',
   'homeBatchesDetailOnePending': '1 pendiente · {inProgress} en proceso',
