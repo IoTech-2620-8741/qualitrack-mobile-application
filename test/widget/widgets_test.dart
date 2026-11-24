@@ -538,6 +538,39 @@ void main() {
 
       expect(find.text('5 deviations'), findsOneWidget);
     });
+
+    testWidgets('an alert card gives its location two lines', (tester) async {
+      await tester.pumpLocalized(
+        Scaffold(
+          body: AlertCard(
+            alert: alertFixture(),
+            deviceName: 'Contenedor PT-B1',
+            environmentName: 'Almacén de producto terminado',
+          ),
+        ),
+      );
+
+      expect(tester.widget<Text>(find.text('Contenedor PT-B1 · Almacén de producto terminado')).maxLines, 2);
+    });
+
+    testWidgets('an alert card fits in Spanish at text scale 1.3', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpLocalized(
+        Scaffold(
+          body: AlertCard(
+            alert: alertFixture(deviationCount: 12),
+            deviceName: 'Contenedor PT-B1',
+            environmentName: 'Almacén de producto terminado',
+            threshold: range,
+          ),
+        ),
+        locale: const Locale('es'),
+        size: const Size(375, 812),
+      );
+
+      expect(tester.takeException(), isNull);
+    });
   });
 
   group('Alert detail', () {

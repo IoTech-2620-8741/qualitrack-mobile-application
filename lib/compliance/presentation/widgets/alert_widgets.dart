@@ -178,7 +178,7 @@ class AlertCard extends StatelessWidget {
                         alignment: WrapAlignment.spaceBetween,
                         spacing: AppSpacing.sm,
                         children: [
-                          Text(where, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodySmall),
+                          Text(where, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.bodySmall),
                           if (limit != null) Text(limit, style: text.bodySmall),
                         ],
                       ),
