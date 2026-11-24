@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:qualitrack_mobile/compliance/domain/entities/alert_severity.dart';
 import 'package:qualitrack_mobile/compliance/domain/entities/alert_status.dart';
@@ -23,8 +24,10 @@ import 'package:qualitrack_mobile/common/presentation/labels.dart';
 import 'package:qualitrack_mobile/common/presentation/widgets/range_bar.dart';
 import 'package:qualitrack_mobile/common/presentation/widgets/status_badge.dart';
 import 'package:qualitrack_mobile/iam/presentation/bloc/change_password_bloc.dart';
+import 'package:qualitrack_mobile/iam/presentation/bloc/password_recovery_bloc.dart';
 import 'package:qualitrack_mobile/iam/presentation/bloc/sign_in_bloc.dart';
 import 'package:qualitrack_mobile/iam/presentation/screens/change_password_screen.dart';
+import 'package:qualitrack_mobile/iam/presentation/screens/password_recovery_screen.dart';
 import 'package:qualitrack_mobile/iam/presentation/screens/sign_in_screen.dart';
 import 'package:qualitrack_mobile/common/domain/failure.dart';
 import 'package:qualitrack_mobile/common/presentation/i18n/app_localizations.dart';
@@ -44,6 +47,9 @@ import '../helpers/pump_app.dart';
 
 class MockSignInBloc extends MockBloc<SignInEvent, SignInState> implements SignInBloc {}
 
+class MockPasswordRecoveryBloc extends MockBloc<PasswordRecoveryEvent, PasswordRecoveryState>
+    implements PasswordRecoveryBloc {}
+
 class MockChangePasswordBloc extends MockBloc<PasswordChangeSubmitted, ChangePasswordState>
     implements ChangePasswordBloc {}
 
@@ -57,6 +63,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(const SignInSubmitted(username: '', password: ''));
     registerFallbackValue(const PasswordChangeSubmitted(currentPassword: '', newPassword: ''));
+    registerFallbackValue(const PasswordRecoveryRequested(account: ''));
     registerFallbackValue(const AlertsRequested());
     registerFallbackValue(const AlertDetailRequested());
   });
@@ -112,6 +119,131 @@ void main() {
       await tester.pump();
       expect(find.text('Iniciar sesión'), findsWidgets);
       expect(find.text('Usuario'), findsOneWidget);
+    });
+
+    testWidgets('offers to recover the password and opens the recovery screen', (tester) async {
+      final recovery = MockPasswordRecoveryBloc();
+      when(() => recovery.state).thenReturn(const PasswordRecoveryState());
+      final router = GoRouter(
+        initialLocation: '/sign-in',
+        routes: [
+          GoRoute(
+            path: '/sign-in',
+            builder: (context, state) => BlocProvider<SignInBloc>.value(value: bloc, child: const SignInScreen()),
+          ),
+          GoRoute(
+            path: '/password-recovery',
+            builder: (context, state) =>
+                BlocProvider<PasswordRecoveryBloc>.value(value: recovery, child: const PasswordRecoveryScreen()),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpLocalizedRouter(router, size: const Size(360, 800));
+
+      await tester.tap(find.text('Forgot your password?'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PasswordRecoveryScreen), findsOneWidget);
+    });
+  });
+
+  group('Password recovery', () {
+    late MockPasswordRecoveryBloc bloc;
+
+    setUp(() => bloc = MockPasswordRecoveryBloc());
+
+    Future<void> pump(WidgetTester tester, {Locale locale = const Locale('en')}) => tester.pumpLocalized(
+      BlocProvider<PasswordRecoveryBloc>.value(value: bloc, child: const PasswordRecoveryScreen()),
+      locale: locale,
+    );
+
+    testWidgets('asks for the account and sends it', (tester) async {
+      when(() => bloc.state).thenReturn(const PasswordRecoveryState());
+      await pump(tester);
+
+      await tester.enterText(find.byKey(const Key('recovery.account')), 'ana@lab.test');
+      await tester.tap(find.byKey(const Key('recovery.send')));
+      await tester.pump();
+      verify(() => bloc.add(const PasswordRecoveryRequested(account: 'ana@lab.test'))).called(1);
+    });
+
+    testWidgets('says neutrally where the code went and asks for its 6 digits', (tester) async {
+      when(() => bloc.state).thenReturn(
+        const PasswordRecoveryState(step: PasswordRecoveryStep.reset, account: 'ana@lab.test', codeValidityMinutes: 15),
+      );
+      await pump(tester, locale: const Locale('es'));
+
+      expect(
+        find.text('Si la cuenta ana@lab.test tiene correo, te enviamos un código de 6 dígitos. Vence en 15 minutos.'),
+        findsOneWidget,
+      );
+      final code = tester.widget<TextField>(
+        find.descendant(of: find.byKey(const Key('recovery.code')), matching: find.byType(TextField)),
+      );
+      expect(code.maxLength, 6);
+      expect(code.keyboardType, TextInputType.number);
+    });
+
+    testWidgets('a wrong or expired code shows a translated error on the same step', (tester) async {
+      when(() => bloc.state).thenReturn(
+        const PasswordRecoveryState(
+          step: PasswordRecoveryStep.reset,
+          account: 'ana',
+          codeValidityMinutes: 15,
+          failure: BadRequestFailure(message: 'The verification code is not valid or has expired'),
+        ),
+      );
+      await pump(tester, locale: const Locale('es'));
+
+      expect(find.text('El código no es válido o venció. Revísalo o pide uno nuevo.'), findsOneWidget);
+      expect(find.byKey(const Key('recovery.code')), findsOneWidget);
+    });
+
+    testWidgets('once the password is changed it goes back to sign in and says so', (tester) async {
+      whenListen(
+        bloc,
+        Stream.fromIterable(const [
+          PasswordRecoveryState(step: PasswordRecoveryStep.done, account: 'ana', codeValidityMinutes: 15),
+        ]),
+        initialState: const PasswordRecoveryState(step: PasswordRecoveryStep.reset, account: 'ana', codeValidityMinutes: 15),
+      );
+      final router = GoRouter(
+        initialLocation: '/password-recovery',
+        routes: [
+          GoRoute(path: '/sign-in', builder: (context, state) => const Scaffold(body: Text('sign in'))),
+          GoRoute(
+            path: '/password-recovery',
+            builder: (context, state) =>
+                BlocProvider<PasswordRecoveryBloc>.value(value: bloc, child: const PasswordRecoveryScreen()),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpLocalizedRouter(router);
+      await tester.pumpAndSettle();
+
+      expect(find.text('sign in'), findsOneWidget);
+      expect(find.text('Your password was changed. Sign in with the new one.'), findsOneWidget);
+    });
+
+    testWidgets('sends the code and the new password only when both are valid', (tester) async {
+      when(() => bloc.state).thenReturn(
+        const PasswordRecoveryState(step: PasswordRecoveryStep.reset, account: 'ana', codeValidityMinutes: 15),
+      );
+      await pump(tester);
+
+      await tester.enterText(find.byKey(const Key('recovery.code')), '123');
+      await tester.enterText(find.byKey(const Key('recovery.newPassword')), 'short');
+      await tester.tap(find.byKey(const Key('recovery.reset')));
+      await tester.pump();
+      expect(find.text('Enter the 6 digits of the code'), findsOneWidget);
+      verifyNever(() => bloc.add(any()));
+
+      await tester.enterText(find.byKey(const Key('recovery.code')), '123456');
+      await tester.enterText(find.byKey(const Key('recovery.newPassword')), 'nueva1234');
+      await tester.tap(find.byKey(const Key('recovery.reset')));
+      await tester.pump();
+      verify(() => bloc.add(const PasswordResetSubmitted(code: '123456', newPassword: 'nueva1234'))).called(1);
     });
   });
 

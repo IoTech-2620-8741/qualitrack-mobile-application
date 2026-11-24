@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Identity and Access Management (iam): recover a forgotten password from the sign-in screen with a code sent by e-mail, as in QualiTrack Web.
+
 ### Changed
 
 - App (app): the launcher icon is the QualiTrack shield on a white background, adaptive on Android 8+ (the same icon as the test environment app).

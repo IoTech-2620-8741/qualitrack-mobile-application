@@ -25,8 +25,10 @@ import '../../equipment/presentation/screens/equipment_detail_screen.dart';
 import '../../equipment/presentation/screens/equipment_list_screen.dart';
 import '../../iam/application/session_controller.dart';
 import '../../iam/presentation/bloc/change_password_bloc.dart';
+import '../../iam/presentation/bloc/password_recovery_bloc.dart';
 import '../../iam/presentation/bloc/sign_in_bloc.dart';
 import '../../iam/presentation/screens/change_password_screen.dart';
+import '../../iam/presentation/screens/password_recovery_screen.dart';
 import '../../iam/presentation/screens/setup_required_screen.dart';
 import '../../iam/presentation/screens/sign_in_screen.dart';
 import '../../iam/presentation/screens/splash_screen.dart';
@@ -63,7 +65,8 @@ String? resolveRedirect(SessionStatus status, String location, {bool canManageQu
     case SessionStatus.unknown:
       return location == AppRoutes.splash ? null : AppRoutes.splash;
     case SessionStatus.unauthenticated:
-      return location == AppRoutes.signIn ? null : AppRoutes.signIn;
+      // Signed out, only the sign-in and the password recovery are open.
+      return location == AppRoutes.signIn || location == AppRoutes.passwordRecovery ? null : AppRoutes.signIn;
     case SessionStatus.passwordChangeRequired:
       return location == AppRoutes.changePassword ? null : AppRoutes.changePassword;
     case SessionStatus.setupRequired:
@@ -112,6 +115,11 @@ GoRouter createRouter(
           create: (_) => sl<SignInBloc>(),
           child: SignInScreen(sessionExpired: session.sessionExpired),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.passwordRecovery,
+        builder: (context, state) =>
+            BlocProvider(create: (_) => sl<PasswordRecoveryBloc>(), child: const PasswordRecoveryScreen()),
       ),
       GoRoute(path: AppRoutes.setupRequired, builder: (context, state) => SetupRequiredScreen(session: session)),
       GoRoute(

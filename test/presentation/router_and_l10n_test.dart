@@ -12,6 +12,7 @@ void main() {
     test('protected routes require a session', () {
       expect(resolveRedirect(SessionStatus.unauthenticated, '/alerts/3'), AppRoutes.signIn);
       expect(resolveRedirect(SessionStatus.unauthenticated, AppRoutes.signIn), isNull);
+      expect(resolveRedirect(SessionStatus.unauthenticated, AppRoutes.passwordRecovery), isNull);
       expect(resolveRedirect(SessionStatus.unknown, AppRoutes.home), AppRoutes.splash);
     });
 

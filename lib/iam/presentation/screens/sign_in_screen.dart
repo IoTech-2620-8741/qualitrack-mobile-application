@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../common/presentation/theme/app_colors.dart';
 import '../../../common/presentation/theme/app_radius.dart';
@@ -148,7 +149,15 @@ class _SignInFormState extends State<SignInForm> {
                   validator: (value) =>
                       (value == null || value.isEmpty) ? i18n.passwordRequired : null,
                 ),
-                const SizedBox(height: AppSpacing.xl),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    key: const Key('signIn.forgotPassword'),
+                    onPressed: submitting ? null : () => context.push('/password-recovery'),
+                    child: Text(i18n.forgotPassword),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
                 FilledButton(
                   key: const Key('signIn.submit'),
                   onPressed: submitting ? null : _submit,
