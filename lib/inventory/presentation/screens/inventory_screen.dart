@@ -17,8 +17,8 @@ import '../widgets/inventory_material_card.dart';
 ///
 /// Same pattern as alerts, batches and equipment: a compact summary card for
 /// the filter in use, a search bar and the matching materials. The stock
-/// filter is chosen from a FAB menu at the bottom-right corner, where each
-/// option shows how many materials it has.
+/// filter is chosen from the «Filter» button of the card, in a sheet where
+/// each option shows how many materials it has.
 class InventoryScreen extends StatelessWidget {
   const InventoryScreen({super.key});
 

@@ -20,8 +20,8 @@ import 'bloc/bloc.dart';
 /// Production batches of the laboratory.
 ///
 /// Same pattern as the alerts: a compact summary card for the status in use,
-/// a search bar and the matching batches. The status is chosen from a FAB
-/// menu at the bottom-right corner, where each option shows its count.
+/// a search bar and the matching batches. The status is chosen from the
+/// «Filter» button of the card, in a sheet where each option shows its count.
 class BatchListScreen extends StatelessWidget {
   const BatchListScreen({super.key});
 

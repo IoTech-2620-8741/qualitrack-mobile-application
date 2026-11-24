@@ -502,12 +502,9 @@ tabGeneral	General	General
 noOpenAlertsShort	No open alerts	Sin alertas abiertas
 viewAll	View all	Ver todas
 viewDetail	View detail	Ver detalle
-filterAlerts	Filter alerts	Filtrar alertas
 showingFilter	Showing: {filter}	Mostrando: {filter}	filter:String
 ofTotal	of {total}	de {total}	total:int
-filterBatches	Filter batches	Filtrar lotes
 searchAlerts	Search by variable, device or area	Buscar por variable, equipo o área
-filterEquipment	Filter equipment	Filtrar equipos
 moreOperations	Operations	Operación
 moreAccount	Account	Cuenta
 moreInventory	Inventory	Inventario
@@ -549,7 +546,6 @@ homeAcknowledgedCount	{count} acknowledged	{count} en atención	count:int
 homeAcknowledgedCountOne	1 acknowledged	1 en atención
 homeAboveLimit	{value} above the limit	{value} sobre el límite	value:String
 homeBelowLimit	{value} below the limit	{value} bajo el límite	value:String
-filterMaterials	Filter materials	Filtrar materiales
 batchCycle	Batch cycle	Ciclo del lote
 qaDecision	QA decision	Decisión QA
 traceMaterials	Raw materials	Materias primas

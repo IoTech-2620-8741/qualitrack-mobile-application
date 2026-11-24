@@ -32,8 +32,8 @@ const _variables = [
 ///
 /// A compact summary card for the filter in use, a search bar, buttons to
 /// narrow the list to one variable and the matching alerts. The status filter
-/// is chosen from a FAB menu at the bottom-right corner, where each option
-/// shows how many alerts of the chosen variable it has.
+/// is chosen from the «Filter» button of the card, in a sheet where each
+/// option shows how many alerts of the chosen variable it has.
 class AlertsScreen extends StatelessWidget {
   const AlertsScreen({super.key});
 
