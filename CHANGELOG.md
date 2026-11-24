@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Command Center (command-center): Home says what to check for the devices that require review.
 - Tracking & Telemetry (tracking): the telemetry dashboard says how long a device that requires review has been silent and what to check.
 - Equipment (equipment): the equipment detail says how long ago a device that requires review last communicated and what to check.
+- i18n: the quantity unit «units» shows in the language of the app, in the singular for one.
 
 ## [1.1.0] - 2026-11-28
 

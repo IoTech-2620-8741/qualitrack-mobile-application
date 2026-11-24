@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import '../../../common/presentation/i18n/app_localizations.dart';
+import '../../../common/presentation/labels.dart';
 
 import '../../../common/presentation/theme/app_spacing.dart';
 import '../../../common/presentation/widgets/layout_widgets.dart';
@@ -40,7 +41,7 @@ class MaterialStockSummary extends StatelessWidget {
                 label: i18n.unit,
                 value: material.unit.isEmpty
                     ? '—'
-                    : material.unit,
+                    : unitLabel(i18n, material.unit),
               ),
             ],
           ),

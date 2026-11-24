@@ -103,4 +103,23 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('shows the unit "units" in Spanish and keeps any other unit as it comes', (tester) async {
+    when(() => bloc.state).thenReturn(
+      InventoryState(
+        remote: RemoteState(
+          status: ViewStatus.success,
+          data: [materialFixture(name: 'Hierro', unit: 'kg'), materialFixture(id: 2, name: 'Cápsulas', unit: 'units')],
+        ),
+      ),
+    );
+    await tester.pumpLocalized(
+      BlocProvider<InventoryBloc>.value(value: bloc, child: const InventoryScreen()),
+      locale: const Locale('es'),
+    );
+
+    expect(find.textContaining(' kg'), findsWidgets);
+    expect(find.textContaining(' unidades'), findsWidgets);
+    expect(find.textContaining(' units'), findsNothing);
+  });
 }

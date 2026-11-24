@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../common/presentation/formatting/context_locale.dart';
 import '../../../common/presentation/formatting/formatters.dart';
 import '../../../common/presentation/i18n/app_localizations.dart';
+import '../../../common/presentation/labels.dart';
 import '../../../common/presentation/theme/app_colors.dart';
 import '../../../common/presentation/theme/app_radius.dart';
 import '../../../common/presentation/theme/app_spacing.dart';
@@ -23,7 +24,8 @@ class InventoryStockQuantities extends StatelessWidget {
     final i18n = context.i18n;
     final locale = context.localeName;
     final text = Theme.of(context).textTheme;
-    String quantity(double value) => '${Formatters.number(value, locale)} ${material.unit}'.trim();
+    String quantity(double value) =>
+        '${Formatters.number(value, locale)} ${unitLabel(i18n, material.unit, quantity: value)}'.trim();
 
     final scale = [material.physicalStock, material.minimumStock, material.usableStock, 1.0].reduce(
       (a, b) => a > b ? a : b,

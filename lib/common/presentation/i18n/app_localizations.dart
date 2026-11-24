@@ -455,6 +455,8 @@ class AppLocalizations {
   String get movementReview => _t('movementReview');
   String get movementStorage => _t('movementStorage');
   String get neverCommunicated => _t('neverCommunicated');
+  String get unitUnits => _t('unitUnits');
+  String get unitUnitsOne => _t('unitUnitsOne');
   String deviceSilentFor(String elapsed) => _t('deviceSilentFor')
       .replaceAll('{elapsed}', elapsed);
   String get newPassword => _t('newPassword');
@@ -1058,6 +1060,8 @@ const Map<String, String> _en = {
   'movementReview': 'Review',
   'movementStorage': 'Storage',
   'neverCommunicated': 'Never',
+  'unitUnits': 'units',
+  'unitUnitsOne': 'unit',
   'deviceSilentFor': 'No communication for {elapsed}',
   'newPassword': 'New password',
   'noAutomaticActions': 'No automatic actions in the last 24 hours.',
@@ -1607,6 +1611,8 @@ const Map<String, String> _es = {
   'movementReview': 'Revisión',
   'movementStorage': 'Almacenamiento',
   'neverCommunicated': 'Nunca',
+  'unitUnits': 'unidades',
+  'unitUnitsOne': 'unidad',
   'deviceSilentFor': 'Sin comunicarse hace {elapsed}',
   'newPassword': 'Nueva contraseña',
   'noAutomaticActions': 'Sin acciones automáticas en las últimas 24 horas.',

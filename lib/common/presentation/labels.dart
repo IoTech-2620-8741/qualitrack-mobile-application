@@ -62,3 +62,13 @@ String actuationLabel(AppLocalizations i18n, String action) => switch (action) {
   'SERVO_CLOSE' => i18n.actionServoClose,
   _ => action,
 };
+
+/// The quantity unit in the language of the app. The backend keeps the units
+/// of stock and batches as `kg`, `g`, `L`, `mL` or `units`; only `units` is a
+/// word, the rest are symbols shown as they come.
+String unitLabel(AppLocalizations i18n, String? unit, {num? quantity}) => switch (unit?.toLowerCase()) {
+  null => '',
+  'units' || 'unit' => quantity == 1 ? i18n.unitUnitsOne : i18n.unitUnits,
+  _ => unit!,
+};
+

@@ -378,6 +378,8 @@ movementReceipt	Receipt	Recepción
 movementReview	Review	Revisión
 movementStorage	Storage	Almacenamiento
 neverCommunicated	Never	Nunca
+unitUnits	units	unidades
+unitUnitsOne	unit	unidad
 deviceSilentFor	No communication for {elapsed}	Sin comunicarse hace {elapsed}	elapsed:String
 newPassword	New password	Nueva contraseña
 noAutomaticActions	No automatic actions in the last 24 hours.	Sin acciones automáticas en las últimas 24 horas.
