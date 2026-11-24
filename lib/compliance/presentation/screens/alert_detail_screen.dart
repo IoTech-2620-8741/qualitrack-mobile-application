@@ -7,6 +7,7 @@ import '../../../common/presentation/theme/app_colors.dart';
 import '../../../common/presentation/theme/app_spacing.dart';
 import '../../../common/presentation/formatting/context_locale.dart';
 import '../../../common/presentation/formatting/formatters.dart';
+import '../../../common/presentation/formatting/relative_time.dart';
 import '../../../common/presentation/i18n/app_localizations.dart';
 import '../../../common/presentation/widgets/confirm_dialog.dart';
 import '../../../common/presentation/widgets/failure_message.dart';
@@ -303,7 +304,10 @@ class _AlertHeader extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(where, style: text.bodySmall),
-          Text(when, style: text.bodySmall),
+          Text(i18n.alertLastDeviation(when), style: text.bodySmall),
+          // A resolved alert is no longer open.
+          if (alert.timestamp != null && alert.isOpen)
+            Text(i18n.alertOpenFor(elapsedPhrase(i18n, alert.timestamp!)), style: text.bodySmall),
         ],
       ),
     );

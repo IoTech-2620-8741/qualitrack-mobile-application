@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Inventory (inventory): long raw material names take two lines, and the stock badge sits under the code so the name is not cut.
+- Compliance & Alerting (compliance): the alert detail names the date of its header as the last deviation and says how long an open alert has been open.
 
 ## [1.1.0] - 2026-11-28
 

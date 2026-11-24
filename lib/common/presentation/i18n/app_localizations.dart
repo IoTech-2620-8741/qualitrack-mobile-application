@@ -100,6 +100,13 @@ class AppLocalizations {
       .replaceAll('{count}', '$count');
   String timeHoursAgo(int count) => _t('timeHoursAgo')
       .replaceAll('{count}', '$count');
+  String elapsedMinutes(int count) => _t('elapsedMinutes')
+      .replaceAll('{count}', '$count');
+  String elapsedHours(int count) => _t('elapsedHours')
+      .replaceAll('{count}', '$count');
+  String elapsedDays(int count) => _t('elapsedDays')
+      .replaceAll('{count}', '$count');
+  String get elapsedDaysOne => _t('elapsedDaysOne');
   String get updatedJustNow => _t('updatedJustNow');
   String updatedMinutesAgo(int count) => _t('updatedMinutesAgo')
       .replaceAll('{count}', '$count');
@@ -394,6 +401,10 @@ class AppLocalizations {
   String get deviations24h => _t('deviations24h');
   String deviationsCount(int count) => _t('deviationsCount')
       .replaceAll('{count}', '$count');
+  String alertLastDeviation(String when) => _t('alertLastDeviation')
+      .replaceAll('{when}', when);
+  String alertOpenFor(String elapsed) => _t('alertOpenFor')
+      .replaceAll('{elapsed}', elapsed);
   String get deviationsCountOne => _t('deviationsCountOne');
   String get deviationsLabel => _t('deviationsLabel');
   String get deviceIdentifier => _t('deviceIdentifier');
@@ -725,6 +736,10 @@ const Map<String, String> _en = {
   'timeJustNow': 'Just now',
   'timeMinutesAgo': '{count} min ago',
   'timeHoursAgo': '{count} h ago',
+  'elapsedMinutes': '{count} min',
+  'elapsedHours': '{count} h',
+  'elapsedDays': '{count} days',
+  'elapsedDaysOne': '1 day',
   'updatedJustNow': 'Updated just now',
   'updatedMinutesAgo': 'Updated {count} min ago',
   'updatedHoursAgo': 'Updated {count} h ago',
@@ -991,6 +1006,8 @@ const Map<String, String> _en = {
   'deviationIndicators7d': 'Deviation indicators (7 days)',
   'deviations24h': 'Deviations (24 h)',
   'deviationsCount': '{count} deviations',
+  'alertLastDeviation': 'Last deviation: {when}',
+  'alertOpenFor': 'Open for {elapsed}',
   'deviationsCountOne': '1 deviation',
   'deviationsLabel': 'Deviations',
   'deviceIdentifier': 'Device identifier',
@@ -1267,6 +1284,10 @@ const Map<String, String> _es = {
   'timeJustNow': 'Hace un momento',
   'timeMinutesAgo': 'Hace {count} min',
   'timeHoursAgo': 'Hace {count} h',
+  'elapsedMinutes': '{count} min',
+  'elapsedHours': '{count} h',
+  'elapsedDays': '{count} días',
+  'elapsedDaysOne': '1 día',
   'updatedJustNow': 'Actualizado ahora',
   'updatedMinutesAgo': 'Actualizado hace {count} min',
   'updatedHoursAgo': 'Actualizado hace {count} h',
@@ -1533,6 +1554,8 @@ const Map<String, String> _es = {
   'deviationIndicators7d': 'Indicadores de desviaciones (7 días)',
   'deviations24h': 'Desviaciones (24 h)',
   'deviationsCount': '{count} desviaciones',
+  'alertLastDeviation': 'Última desviación: {when}',
+  'alertOpenFor': 'Abierta hace {elapsed}',
   'deviationsCountOne': '1 desviación',
   'deviationsLabel': 'Desviaciones',
   'deviceIdentifier': 'Identificador del dispositivo',

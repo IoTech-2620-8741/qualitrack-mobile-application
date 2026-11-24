@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:qualitrack_mobile/compliance/domain/entities/alert_severity.dart';
 import 'package:qualitrack_mobile/compliance/domain/entities/alert_status.dart';
+import 'package:qualitrack_mobile/compliance/domain/entities/deviation_alert.dart';
 import 'package:qualitrack_mobile/compliance/presentation/bloc/alert_detail_bloc.dart';
 import 'package:qualitrack_mobile/compliance/presentation/bloc/alerts_bloc.dart';
 import 'package:qualitrack_mobile/compliance/presentation/bloc/notifications_bloc.dart';
@@ -291,6 +292,25 @@ void main() {
       expect(relativeTime(context, now.subtract(const Duration(hours: 3)), now: now), 'Hace 3 h');
       expect(relativeTime(context, now.subtract(const Duration(days: 2)), now: now), isNot(startsWith('Hace')));
       expect(relativeTime(context, null, now: now), '—');
+    });
+
+    testWidgets('elapsedPhrase counts minutes, hours and days', (tester) async {
+      late AppLocalizations i18n;
+      await tester.pumpLocalized(
+        Builder(
+          builder: (c) {
+            i18n = AppLocalizations.of(c);
+            return const SizedBox();
+          },
+        ),
+      );
+      final now = DateTime(2026, 11, 23, 12);
+      expect(elapsedPhrase(i18n, DateTime(2026, 11, 23, 11, 30), now: now), '30 min');
+      expect(elapsedPhrase(i18n, DateTime(2026, 11, 23, 2), now: now), '10 h');
+      expect(elapsedPhrase(i18n, DateTime(2026, 11, 22), now: now), '1 day');
+      expect(elapsedPhrase(i18n, DateTime(2026, 10, 5), now: now), '49 days');
+      // Under a minute, or a device clock ahead of the phone, still reads as a minute.
+      expect(elapsedPhrase(i18n, now.add(const Duration(seconds: 30)), now: now), '1 min');
     });
   });
 
@@ -608,6 +628,48 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.textContaining('Auditors consult alerts'), findsOneWidget);
+    });
+
+    AlertDetailState detailOf(DeviationAlert alert) => AlertDetailState(
+      alert: RemoteState(status: ViewStatus.success, data: alert),
+      context: const AlertContext(deviceName: 'Stability Chamber', environmentName: 'Cold storage'),
+    );
+
+    testWidgets('the alert detail names the date of its header and how long it is open', (tester) async {
+      when(() => bloc.state).thenReturn(
+        detailOf(alertFixture(lastDetectedAt: DateTime.utc(2026, 6, 15, 9), deviationCount: 3)),
+      );
+      await pump(tester, canAttend: true);
+
+      expect(find.text('Last deviation: ${Formatters.dateTime(DateTime.utc(2026, 6, 15, 9), 'en')}'), findsOneWidget);
+      expect(find.textContaining('Open for '), findsOneWidget);
+    });
+
+    testWidgets('a resolved alert does not say how long it is open', (tester) async {
+      when(() => bloc.state).thenReturn(detailOf(alertFixture(status: AlertStatus.resolved)));
+      await pump(tester, canAttend: true);
+
+      expect(find.textContaining('Last deviation: '), findsOneWidget);
+      expect(find.textContaining('Open for '), findsNothing);
+    });
+
+    testWidgets('an alert without a last detection labels its timestamp as the last deviation', (tester) async {
+      when(() => bloc.state).thenReturn(detailOf(alertFixture()));
+      await pump(tester, canAttend: true);
+
+      expect(find.text('Last deviation: ${Formatters.dateTime(DateTime.utc(2026, 6, 14, 15, 50), 'en')}'), findsOneWidget);
+    });
+
+    testWidgets('the alert detail fits in Spanish at text scale 1.3', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpLocalized(
+        BlocProvider<AlertDetailBloc>.value(value: bloc, child: const AlertDetailScreen(canAttend: true, currentUserId: 42)),
+        locale: const Locale('es'),
+        size: const Size(375, 812),
+      );
+
+      expect(tester.takeException(), isNull);
     });
   });
 

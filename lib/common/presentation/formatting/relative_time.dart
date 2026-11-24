@@ -39,3 +39,13 @@ String updatedText(BuildContext context, DateTime value, {DateTime? now}) {
     _ => i18n.updatedJustNow,
   };
 }
+
+/// How long it has been since [since], without "ago": "30 min", "10 h",
+/// "1 day", "49 days". Unlike [relativeTime] it keeps counting past a day,
+/// for "open for …" and "no communication for …".
+String elapsedPhrase(AppLocalizations i18n, DateTime since, {DateTime? now}) {
+  final elapsed = (now ?? DateTime.now()).difference(since);
+  if (elapsed.inHours < 1) return i18n.elapsedMinutes(elapsed.inMinutes < 1 ? 1 : elapsed.inMinutes);
+  if (elapsed.inHours < 24) return i18n.elapsedHours(elapsed.inHours);
+  return elapsed.inDays == 1 ? i18n.elapsedDaysOne : i18n.elapsedDays(elapsed.inDays);
+}
