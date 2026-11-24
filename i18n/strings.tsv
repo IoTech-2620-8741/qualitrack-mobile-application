@@ -12,6 +12,7 @@ unknown	Unknown	Desconocido
 noInformation	No information available	Sin información disponible
 noResults	No results match the current filters	No hay resultados para los filtros actuales
 filterAll	All	Todos
+filter	Filter	Filtrar
 previous	Previous	Anterior
 next	Next	Siguiente
 pageOf	Page {page} of {total}	Página {page} de {total}	page:int,total:int

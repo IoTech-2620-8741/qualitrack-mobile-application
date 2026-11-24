@@ -34,7 +34,7 @@ void main() {
     );
   });
 
-  testWidgets('filters the stock through a FAB menu with a summary card', (tester) async {
+  testWidgets('filters the stock from the summary card', (tester) async {
     await tester.pumpLocalized(BlocProvider<InventoryBloc>.value(value: bloc, child: const InventoryScreen()));
 
     expect(find.text('SHOWING: ALL'), findsOneWidget);
@@ -42,7 +42,7 @@ void main() {
     expect(find.byType(FilterChip), findsNothing);
     expect(tester.takeException(), isNull);
 
-    await tester.tap(find.byTooltip('Filter materials'));
+    await tester.tap(find.text('Filter'));
     await tester.pumpAndSettle();
     // "Hierro" is below its minimum and has blocked stock (3 usable of 10 physical).
     expect(find.bySemanticsLabel('Below minimum, 1'), findsOneWidget);
@@ -51,6 +51,34 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Below minimum, 1'));
     await tester.pumpAndSettle();
     verify(() => bloc.add(const InventoryFilterChanged(InventoryFilter.belowMinimum))).called(1);
+  });
+
+  testWidgets('opens the filter from a labeled button above the list and leaves no FAB', (tester) async {
+    await tester.pumpLocalized(BlocProvider<InventoryBloc>.value(value: bloc, child: const InventoryScreen()));
+
+    expect(find.byType(FloatingActionButton), findsNothing);
+    expect(find.text('Filter'), findsOneWidget);
+
+    await tester.tap(find.text('Filter'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Below minimum, 1'), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Below minimum, 1'));
+    await tester.pumpAndSettle();
+    verify(() => bloc.add(const InventoryFilterChanged(InventoryFilter.belowMinimum))).called(1);
+    expect(find.bySemanticsLabel('Below minimum, 1'), findsNothing);
+  });
+
+  testWidgets('the filter button fits the summary card in Spanish at text scale 1.3', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpLocalized(
+      BlocProvider<InventoryBloc>.value(value: bloc, child: const InventoryScreen()),
+      locale: const Locale('es'),
+    );
+
+    expect(find.text('Filtrar'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('counts a single material in the singular', (tester) async {

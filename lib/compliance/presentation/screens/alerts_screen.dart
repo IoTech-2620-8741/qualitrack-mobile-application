@@ -74,66 +74,57 @@ class AlertsScreen extends StatelessWidget {
             final filterLabel = variable == null
                 ? style.label(i18n)
                 : '${style.label(i18n)} · ${alertVariable(i18n, variable.code)}';
-            return FabMenuHost<AlertFilter>(
-              icon: Icons.filter_list,
-              tooltip: i18n.filterAlerts,
-              selected: state.filter,
-              onSelected: (f) => bloc.add(AlertsFilterChanged(f)),
-              items: [
-                for (final f in AlertFilter.values)
-                  FabMenuItem(
-                    value: f,
-                    label: _FilterStyle.of(f).label(i18n),
-                    icon: _FilterStyle.of(f).icon,
-                    count: _count(f, summary),
-                  ),
-              ],
-              child: RefreshIndicator(
-                onRefresh: () async => reload(),
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.lg,
-                    AppSpacing.lg,
-                    AppSpacing.lg,
-                    FabMenuHost.bottomClearance,
-                  ),
-                  children: [
-                    FilterSummaryCard(
-                      filterLabel: filterLabel,
-                      icon: style.icon,
-                      tone: style.tone,
-                      count: items.length,
-                      total: summary.total,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    SearchField(hint: i18n.searchAlerts, onChanged: (q) => bloc.add(AlertsQueryChanged(q))),
-                    const SizedBox(height: AppSpacing.sm),
-                    FilterChipBar<MonitoredMetric?>(
-                      key: const Key('alerts.variables'),
-                      options: const [null, ..._variables],
-                      selected: variable,
-                      labelOf: (m) => m == null ? i18n.filterAll : alertVariable(i18n, m.code),
-                      onSelected: (m) => bloc.add(AlertsVariableChanged(m)),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    if (items.isEmpty)
-                      SizedBox(height: 200, child: EmptyView(title: i18n.noResults))
-                    else
-                      for (final alert in items) ...[
-                        AlertCard(
-                          alert: alert,
-                          deviceName: data.deviceNames[alert.equipmentId],
-                          environmentName: data.environmentNames[alert.environmentId],
-                          threshold: data.thresholds[alert.id],
-                          onTap: () async {
-                            await context.push('/alerts/${alert.id}');
-                            reload();
-                          },
+            return RefreshIndicator(
+              onRefresh: () async => reload(),
+              child: ListView(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                children: [
+                  FilterSummaryCard<AlertFilter>(
+                    filterLabel: filterLabel,
+                    icon: style.icon,
+                    tone: style.tone,
+                    count: items.length,
+                    total: summary.total,
+                    selected: state.filter,
+                    onSelected: (f) => bloc.add(AlertsFilterChanged(f)),
+                    items: [
+                      for (final f in AlertFilter.values)
+                        FabMenuItem(
+                          value: f,
+                          label: _FilterStyle.of(f).label(i18n),
+                          icon: _FilterStyle.of(f).icon,
+                          count: _count(f, summary),
                         ),
-                        const SizedBox(height: AppSpacing.sm),
-                      ],
-                  ],
-                ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  SearchField(hint: i18n.searchAlerts, onChanged: (q) => bloc.add(AlertsQueryChanged(q))),
+                  const SizedBox(height: AppSpacing.sm),
+                  FilterChipBar<MonitoredMetric?>(
+                    key: const Key('alerts.variables'),
+                    options: const [null, ..._variables],
+                    selected: variable,
+                    labelOf: (m) => m == null ? i18n.filterAll : alertVariable(i18n, m.code),
+                    onSelected: (m) => bloc.add(AlertsVariableChanged(m)),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  if (items.isEmpty)
+                    SizedBox(height: 200, child: EmptyView(title: i18n.noResults))
+                  else
+                    for (final alert in items) ...[
+                      AlertCard(
+                        alert: alert,
+                        deviceName: data.deviceNames[alert.equipmentId],
+                        environmentName: data.environmentNames[alert.environmentId],
+                        threshold: data.thresholds[alert.id],
+                        onTap: () async {
+                          await context.push('/alerts/${alert.id}');
+                          reload();
+                        },
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                    ],
+                ],
               ),
             );
           },

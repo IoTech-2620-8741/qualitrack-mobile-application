@@ -51,6 +51,7 @@ class AppLocalizations {
   String get noInformation => _t('noInformation');
   String get noResults => _t('noResults');
   String get filterAll => _t('filterAll');
+  String get filter => _t('filter');
   String get previous => _t('previous');
   String get next => _t('next');
   String pageOf(int page, int total) => _t('pageOf')
@@ -700,6 +701,7 @@ const Map<String, String> _en = {
   'noInformation': 'No information available',
   'noResults': 'No results match the current filters',
   'filterAll': 'All',
+  'filter': 'Filter',
   'previous': 'Previous',
   'next': 'Next',
   'pageOf': 'Page {page} of {total}',
@@ -1257,6 +1259,7 @@ const Map<String, String> _es = {
   'noInformation': 'Sin información disponible',
   'noResults': 'No hay resultados para los filtros actuales',
   'filterAll': 'Todos',
+  'filter': 'Filtrar',
   'previous': 'Anterior',
   'next': 'Siguiente',
   'pageOf': 'Página {page} de {total}',

@@ -400,7 +400,7 @@ void main() {
       expect(find.text('SHOWING: OPEN'), findsOneWidget);
       expect(find.text('Resolved'), findsNothing);
 
-      await tester.tap(find.byTooltip('Filter alerts'));
+      await tester.tap(find.text('Filter'));
       await tester.pumpAndSettle();
       expect(find.text('Resolved'), findsOneWidget);
       expect(find.bySemanticsLabel('Resolved, 1'), findsOneWidget);
