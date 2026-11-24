@@ -215,7 +215,7 @@ alertResolvedMessage	Alert resolved	Alerta resuelta
 batchesTitle	Production Batches	Lotes de Producción
 batchesSubtitle	Traceability and quality control of production cycles	Trazabilidad y control de calidad de los ciclos de producción
 batchesEmpty	No production batches have been registered in QualiTrack Web yet.	Aún no se han registrado lotes de producción en QualiTrack Web.
-searchBatches	Search by batch number or product	Buscar por número de lote o producto
+searchBatches	Search batch or product	Buscar lote o producto
 batchPending	Pending	Pendiente
 batchInProgress	In progress	En proceso
 batchReleased	Released	Liberado
@@ -493,7 +493,7 @@ clearFilters	Clear filters	Limpiar filtros
 copySignatureHash	Copy hash	Copiar huella
 signatureHashCopied	Hash copied	Huella copiada
 clearSearch	Clear search	Borrar búsqueda
-tabMaintenance	Maintenance	Mantenimiento
+tabMaintenance	Maintenance	Mantto.
 tabEvents	Events	Eventos
 tabAudit	Audit	Auditoría
 tabMovements	Movements	Movimientos
