@@ -541,8 +541,9 @@ class _AttentionRow extends StatelessWidget {
         showDetail
             ? Text(
               shownDetail!,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+              // The hint says what to do, so it takes the lines it needs.
+              maxLines: shownHint == null ? 2 : null,
+              overflow: shownHint == null ? TextOverflow.ellipsis : null,
               style: text.bodySmall?.copyWith(color: alarming ? AppColors.critical : AppColors.textMuted),
             )
             : null;

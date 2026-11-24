@@ -612,6 +612,15 @@ void main() {
     expect(paragraph.didExceedMaxLines, isFalse);
   });
 
+  testWidgets('the hint for the devices to review is not cut with large text in Spanish at 375 dp', (tester) async {
+    await pumpHome(tester, const Size(375, 1200), textScale: 1.3, locale: const Locale('es'));
+
+    final hint = find.byWidgetPredicate((widget) => widget is Text && (widget.data ?? '').contains('Revisa'));
+    expect(hint, findsOneWidget);
+    final paragraph = tester.renderObject<RenderParagraph>(find.descendant(of: hint, matching: find.byType(RichText)));
+    expect(paragraph.didExceedMaxLines, isFalse);
+  });
+
   testWidgets('a count of one reads in the singular', (tester) async {
     stubSummary(_summary(open: [alertFixture(id: 1)], pending: 1, materials: [materialFixture()]));
     await pumpHome(tester, const Size(360, 800), locale: const Locale('es'));
