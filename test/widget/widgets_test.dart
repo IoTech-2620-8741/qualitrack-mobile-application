@@ -532,6 +532,12 @@ void main() {
       expect(find.textContaining('Limit'), findsNothing);
       expect(find.bySemanticsLabel(RegExp('Limit')), findsNothing);
     });
+
+    testWidgets('an alert card says what its count counts', (tester) async {
+      await tester.pumpLocalized(Scaffold(body: AlertCard(alert: alertFixture(deviationCount: 5))));
+
+      expect(find.text('5 deviations'), findsOneWidget);
+    });
   });
 
   group('Alert detail', () {

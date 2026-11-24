@@ -197,20 +197,26 @@ class AlertCard extends StatelessWidget {
                         spacing: AppSpacing.sm,
                         runSpacing: AppSpacing.xs,
                         children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
+                          // The count drops under the status when both do not fit.
+                          Wrap(
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.xs,
                             children: [
                               StatusBadge(
                                 label: alert.status.label(i18n),
                                 tone: alert.status.tone,
                                 icon: alert.status.icon,
                               ),
-                              if (alert.deviationCount > 1) ...[
-                                const SizedBox(width: AppSpacing.sm),
-                                const Icon(Icons.repeat, size: 14, color: AppColors.textMuted),
-                                const SizedBox(width: AppSpacing.xxs),
-                                Text('${alert.deviationCount}', style: text.bodySmall),
-                              ],
+                              if (alert.deviationCount > 1)
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(Icons.repeat, size: 14, color: AppColors.textMuted),
+                                    const SizedBox(width: AppSpacing.xxs),
+                                    Text(i18n.deviationsCount(alert.deviationCount), style: text.bodySmall),
+                                  ],
+                                ),
                             ],
                           ),
                           Tooltip(message: Formatters.dateTime(at, locale), child: Text(when, style: text.bodySmall)),
