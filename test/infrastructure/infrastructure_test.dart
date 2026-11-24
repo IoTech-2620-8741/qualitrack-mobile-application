@@ -262,6 +262,26 @@ void main() {
 
     setUp(() => client = MockApiClient());
 
+    test('requests a password recovery code without the token', () async {
+      when(
+        () => client.post('/authentication/password-recovery-requests', body: {'account': 'ana'}, authenticated: false),
+      ).thenAnswer((_) async => <String, Object>{'codeValidityMinutes': 10});
+
+      expect(await IamRemoteDataProvider(client).requestPasswordRecovery(' ana '), 10);
+    });
+
+    test('resets the password with the code', () async {
+      when(
+        () => client.post(
+          '/authentication/password-resets',
+          body: {'account': 'ana', 'code': '123456', 'newPassword': 'nueva1234'},
+          authenticated: false,
+        ),
+      ).thenAnswer((_) async => <String, Object>{'username': 'ana'});
+
+      expect(await IamRemoteDataProvider(client).resetPassword('ana', '123456', 'nueva1234'), 'ana');
+    });
+
     test('secure session repository round-trips the session', () async {
       final store = InMemorySecureStore();
       final repo = IamRepository(remoteDataProvider: IamRemoteDataProvider(MockApiClient()), localDataProvider: IamLocalDataProvider(store));

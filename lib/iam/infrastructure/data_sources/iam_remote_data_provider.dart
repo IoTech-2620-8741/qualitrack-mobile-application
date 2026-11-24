@@ -27,4 +27,25 @@ class IamRemoteDataProvider {
     '/users/me/password-changes',
     body: {'currentPassword': currentPassword, 'newPassword': newPassword},
   );
+
+  /// Asks IAM to e-mail a recovery code to the account. IAM answers the same
+  /// whether the account exists or not; returns how long the code is valid.
+  Future<int> requestPasswordRecovery(String account) async {
+    final data = await _client.post(
+      '/authentication/password-recovery-requests',
+      body: {'account': account.trim()},
+      authenticated: false,
+    );
+    return Json.requireInt(Json.asMap(data), 'codeValidityMinutes');
+  }
+
+  /// Replaces the password with the e-mailed code; returns the username.
+  Future<String> resetPassword(String account, String code, String newPassword) async {
+    final data = await _client.post(
+      '/authentication/password-resets',
+      body: {'account': account.trim(), 'code': code, 'newPassword': newPassword},
+      authenticated: false,
+    );
+    return Json.requireString(Json.asMap(data), 'username');
+  }
 }

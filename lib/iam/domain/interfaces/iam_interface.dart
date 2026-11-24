@@ -9,6 +9,12 @@ abstract interface class IamInterface {
   Future<OnboardingState> getOnboarding();
   Future<void> changePassword({required String currentPassword, required String newPassword});
 
+  /// E-mails a recovery code to the account; returns how many minutes it is valid.
+  Future<int> requestPasswordRecovery({required String account});
+
+  /// Replaces the password with the e-mailed code; returns the username.
+  Future<String> resetPassword({required String account, required String code, required String newPassword});
+
   /// The stored session, or null when there is none.
   Future<UserSession?> loadSession();
   Future<void> saveSession(UserSession session);
