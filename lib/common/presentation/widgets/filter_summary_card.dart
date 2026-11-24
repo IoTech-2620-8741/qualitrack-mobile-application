@@ -112,12 +112,8 @@ class FilterSummaryCard<T> extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      i18n.showingFilter(filterLabel).toUpperCase(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTypography.overline,
-                    ),
+                    // Never cut: the Filter button leaves "Showing: Critical open" little room.
+                    Text(i18n.showingFilter(filterLabel).toUpperCase(), style: AppTypography.overline),
                     Text.rich(
                       TextSpan(
                         children: [

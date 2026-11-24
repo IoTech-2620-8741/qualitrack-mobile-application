@@ -1,5 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -410,6 +411,31 @@ void main() {
       await tester.pumpAndSettle();
       verify(() => bloc.add(const AlertsFilterChanged(AlertFilter.resolved))).called(1);
       expect(find.text('Resolved'), findsNothing);
+    });
+
+    testWidgets('the summary shows the whole filter name beside the Filter button in Spanish at 375 dp', (tester) async {
+      await bell.refresh();
+      final bloc = MockAlertsBloc();
+      when(() => bloc.state).thenReturn(
+        AlertsState(
+          filter: AlertFilter.critical,
+          remote: RemoteState(
+            status: ViewStatus.success,
+            data: AlertsData(alerts: [alertFixture(id: 1)], deviceNames: const {}, environmentNames: const {}),
+          ),
+        ),
+      );
+
+      await tester.pumpLocalized(
+        BlocProvider<AlertsBloc>.value(value: bloc, child: const AlertsScreen()),
+        locale: const Locale('es'),
+        size: const Size(375, 812),
+      );
+
+      final label = find.text('MOSTRANDO: CRÍTICAS ABIERTAS');
+      expect(label, findsOneWidget);
+      final paragraph = tester.renderObject<RenderParagraph>(find.descendant(of: label, matching: find.byType(RichText)));
+      expect(paragraph.didExceedMaxLines, isFalse);
     });
 
     testWidgets('the variable buttons narrow the list and its counts to one variable', (tester) async {
