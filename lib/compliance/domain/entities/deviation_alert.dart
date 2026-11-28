@@ -25,6 +25,7 @@ class DeviationAlert extends Equatable {
     this.timestamp,
     this.deviationCount = 1,
     this.lastDetectedAt,
+    this.lastRecordedValue,
     this.normalizedAt,
     this.acknowledgedBy,
     this.acknowledgedAt,
@@ -52,6 +53,10 @@ class DeviationAlert extends Equatable {
   final AlertStatus status;
   final int deviationCount;
   final DateTime? lastDetectedAt;
+
+  /// Value of the latest deviation, which may differ from [recordedValue] (the one that set the severity); null for
+  /// alerts the platform stored before it kept it (platform 2.2.0).
+  final double? lastRecordedValue;
   final DateTime? normalizedAt;
   final int? acknowledgedBy;
   final DateTime? acknowledgedAt;
@@ -103,6 +108,7 @@ class DeviationAlert extends Equatable {
     status,
     deviationCount,
     lastDetectedAt,
+    lastRecordedValue,
     normalizedAt,
     acknowledgedBy,
     acknowledgedAt,

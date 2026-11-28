@@ -311,10 +311,10 @@ changePassword	Change password	Cambiar contraseña
 changePasswordForcedHint	You signed in with a temporary password. Choose your own password to continue.	Ingresaste con una contraseña temporal. Elige tu propia contraseña para continuar.
 changePasswordTitle	Choose your password	Elige tu contraseña
 changePhoto	Change photo	Cambiar foto
+chooseDevice	Choose a device	Elegir dispositivo
 conditionNormalized	The condition returned to normal on {date}; the alert stays open until someone resolves it.	La condición volvió a la normalidad el {date}; la alerta sigue abierta hasta que alguien la resuelva.	date:String
 confirmPassword	Confirm the new password	Confirma la nueva contraseña
 connected	Connected	Conectado
-connectedOfTotal	{connected} of {total} devices connected	{connected} de {total} dispositivos conectados	connected:int,total:int
 container	Container	Contenedor
 containerMonitor	Container monitor	Monitor de contenedor
 criticalRange	Critical range	Rango crítico
@@ -324,7 +324,6 @@ deviationIndicators7d	Deviation indicators (7 days)	Indicadores de desviaciones 
 deviations24h	Deviations (24 h)	Desviaciones (24 h)
 deviationsCount	{count} deviations	{count} desviaciones	count:int
 deviationsCountOne	1 deviation	1 desviación
-deviationsHint	Readings evaluated as warning or critical	Lecturas evaluadas como advertencia o críticas
 deviationsLabel	Deviations	Desviaciones
 deviceIdentifier	Device identifier	Identificador del dispositivo
 digitalSignature	Digital signature	Firma digital
@@ -339,6 +338,7 @@ environmentalDevice	Environmental device	Dispositivo ambiental
 equipmentUsed	Equipment used	Equipos usados
 firmware	Firmware	Firmware
 firstDetected	First detected	Primera detección
+lastDeviation	Last deviation	Última desviación
 fullName	Full name	Nombre completo
 fullNameInvalid	Enter between 2 and 120 characters.	Ingresa entre 2 y 120 caracteres.
 history	History	Historial
@@ -378,7 +378,6 @@ newPassword	New password	Nueva contraseña
 noAutomaticActions	No automatic actions in the last 24 hours.	Sin acciones automáticas en las últimas 24 horas.
 noBatchesUsedIt	No batch has used this material.	Ningún lote ha usado este material.
 noContainerAssigned	The batch has no container assigned.	El lote no tiene contenedor asignado.
-noDeviations	No deviations in the last 24 hours.	Sin desviaciones en las últimas 24 horas.
 noEquipmentUsed	No equipment registered for this batch.	No hay equipos registrados para este lote.
 noParticipatingStaff	No staff registered for this batch.	No hay personal registrado para este lote.
 noProfileConfigured	No ranges configured yet	Aún no hay rangos configurados
@@ -390,6 +389,7 @@ notEvaluated	Not evaluated	Sin evaluar
 notLocated	Not located	Sin ubicar
 noticeAlertAcknowledged	{actor} is attending the alert of {variable} in {environment}.	{actor} está atendiendo la alerta de {variable} en {environment}.	actor:String,variable:String,environment:String
 noticeAlertEscalated	The alert of {variable} in {environment} rose to {level}: {value} {unit}.	La alerta de {variable} en {environment} pasó a {level}: {value} {unit}.	variable:String,environment:String,level:String,value:String,unit:String
+noticeAlertRecurred	The alert of {variable} in {environment} deviated again ({level}): {value} {unit}.	La alerta de {variable} en {environment} volvió a desviarse ({level}): {value} {unit}.	variable:String,environment:String,level:String,value:String,unit:String
 noticeAlertOpened	New {severity} alert in {environment}: {variable} at {value} {unit}.	Nueva alerta {severity} en {environment}: {variable} en {value} {unit}.	severity:String,environment:String,variable:String,value:String,unit:String
 noticeAlertResolved	{actor} resolved the alert of {variable} in {environment}.	{actor} resolvió la alerta de {variable} en {environment}.	actor:String,variable:String,environment:String
 noticeBatchRejected	{actor} rejected batch {batch}: {note}	{actor} rechazó el lote {batch}: {note}	actor:String,batch:String,note:String
@@ -442,7 +442,6 @@ stateCritical	Critical	Crítico
 stateNormal	Normal	Normal
 stateWarning	Warning	Advertencia
 telemetryNoDevices	There are no IoT devices located in an environment yet.	Aún no hay dispositivos IoT ubicados en un ambiente.
-thresholdExceeded	Limit exceeded: {value}	Límite superado: {value}	value:String
 timeInRange	{value} in range	{value} en rango	value:String
 unread	Unread	Sin leer
 until	until {date}	hasta el {date}	date:String

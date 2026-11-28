@@ -18,6 +18,7 @@ import 'package:qualitrack_mobile/compliance/domain/entities/notification_type.d
 import 'package:qualitrack_mobile/equipment/presentation/widgets/equipment_labels.dart';
 import 'package:qualitrack_mobile/inventory/presentation/widgets/inventory_labels.dart';
 import 'package:qualitrack_mobile/common/presentation/labels.dart';
+import 'package:qualitrack_mobile/common/presentation/widgets/range_bar.dart';
 import 'package:qualitrack_mobile/common/presentation/widgets/status_badge.dart';
 import 'package:qualitrack_mobile/iam/presentation/bloc/change_password_bloc.dart';
 import 'package:qualitrack_mobile/iam/presentation/bloc/sign_in_bloc.dart';
@@ -295,6 +296,15 @@ void main() {
 
   group('Alerts', () {
     late UnreadNotificationsController bell;
+    // The temperature range of the profile of the alert fixtures' device.
+    const range = MetricThreshold(
+      metric: MonitoredMetric.temperature,
+      unit: '°C',
+      normalMin: 15,
+      normalMax: 30,
+      criticalMin: 10,
+      criticalMax: 36,
+    );
 
     setUp(() {
       final repo = MockComplianceRepository();
@@ -316,6 +326,8 @@ void main() {
               alerts: [alertFixture(id: 1), alertFixture(id: 2, status: AlertStatus.resolved, severity: AlertSeverity.low)],
               deviceNames: const {10: 'Stability Chamber with a very long descriptive name'},
               environmentNames: const {3: 'Cold storage'},
+              // Only the first alert's device profile was read.
+              thresholds: const {1: range},
             ),
           ),
         ),
@@ -323,6 +335,7 @@ void main() {
 
       await tester.pumpLocalized(BlocProvider<AlertsBloc>.value(value: bloc, child: const AlertsScreen()));
 
+      expect(find.byType(RangeBar), findsOneWidget);
       expect(find.text('Temperature'), findsWidgets);
       expect(find.textContaining('Cold storage'), findsWidgets);
       expect(find.textContaining('38.6'), findsWidgets);
@@ -330,7 +343,7 @@ void main() {
       expect(
         find.bySemanticsLabel(
           RegExp(
-            r'^Critical, Temperature, 38\.6 °C, Limit 30 °C, '
+            r'^Critical, Temperature, 38\.6 °C, Limit 30 °C, normal 15–30 °C, '
             r'Stability Chamber with a very long descriptive name · Cold storage, Unresolved, ',
           ),
         ),
@@ -373,6 +386,54 @@ void main() {
       expect(find.text('Resolved'), findsNothing);
     });
 
+    testWidgets('the variable buttons narrow the list and its counts to one variable', (tester) async {
+      await bell.refresh();
+      final bloc = MockAlertsBloc();
+      final alerts = [
+        alertFixture(id: 1),
+        alertFixture(id: 2, parameterName: 'HUMIDITY', unit: '%RH', recordedValue: 71, thresholdValue: 70),
+      ];
+      AlertsState withVariable(MonitoredMetric? variable) => AlertsState(
+        variable: variable,
+        remote: RemoteState(
+          status: ViewStatus.success,
+          data: AlertsData(alerts: alerts, deviceNames: const {}, environmentNames: const {}),
+        ),
+      );
+      final screen = BlocProvider<AlertsBloc>.value(value: bloc, child: const AlertsScreen());
+      when(() => bloc.state).thenReturn(withVariable(null));
+
+      await tester.pumpLocalized(screen);
+
+      final buttons = find.byKey(const Key('alerts.variables'));
+      for (final label in ['All', 'Air quality', 'Humidity', 'Temperature', 'Luminosity']) {
+        expect(find.descendant(of: buttons, matching: find.text(label)), findsOneWidget, reason: label);
+      }
+      expect(find.bySemanticsLabel('Showing: Open, 2 of 2'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      // The buttons scroll sideways on a small phone.
+      final humidity = find.descendant(of: buttons, matching: find.text('Humidity'));
+      await tester.ensureVisible(humidity);
+      await tester.pumpAndSettle();
+      await tester.tap(humidity);
+      verify(() => bloc.add(const AlertsVariableChanged(MonitoredMetric.humidity))).called(1);
+      // Luminosity alerts come from the containers and, since the platform 2.1.0, from the environment.
+      final luminosity = find.descendant(of: buttons, matching: find.text('Luminosity'));
+      await tester.ensureVisible(luminosity);
+      await tester.pumpAndSettle();
+      await tester.tap(luminosity);
+      verify(() => bloc.add(const AlertsVariableChanged(MonitoredMetric.luminosity))).called(1);
+
+      when(() => bloc.state).thenReturn(withVariable(MonitoredMetric.humidity));
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpLocalized(screen);
+
+      expect(find.bySemanticsLabel('Showing: Open · Humidity, 1 of 1'), findsOneWidget);
+      expect(find.byType(AlertCard), findsOneWidget);
+      expect(find.text('71 %RH'), findsOneWidget);
+    });
+
     testWidgets('the search matches the variable, the device and the area', (tester) async {
       await bell.refresh();
       final bloc = MockAlertsBloc();
@@ -409,6 +470,40 @@ void main() {
       expect(find.text('Limit ${formatAlertValue(30, '°C', 'en')}'), findsOneWidget);
       // Screen readers hear the limit right after the value.
       expect(find.bySemanticsLabel(RegExp(r'38\.6 °C, Limit 30 °C, ')), findsOneWidget);
+      // Without the profile of its device there are no zones to draw.
+      expect(find.byType(RangeBar), findsNothing);
+    });
+
+    testWidgets("an alert card draws its value against the zones of its device's profile", (tester) async {
+      await tester.pumpLocalized(Scaffold(body: AlertCard(alert: alertFixture(), threshold: range)));
+
+      final bar = tester.widget<RangeBar>(find.byType(RangeBar));
+      expect([for (final zone in bar.scale.zones) zone.kind], [
+        RangeZoneKind.critical,
+        RangeZoneKind.warning,
+        RangeZoneKind.normal,
+        RangeZoneKind.warning,
+        RangeZoneKind.critical,
+      ]);
+      expect(bar.markTone, BadgeTone.critical);
+      // The limit stays in text; screen readers also hear the normal range the bar shows.
+      expect(find.text('Limit 30 °C'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(r'38\.6 °C, Limit 30 °C, normal 15–30 °C, ')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      // A resolved alert marks its value in navy, as it writes it in the text color.
+      await tester.pumpLocalized(
+        Scaffold(body: AlertCard(alert: alertFixture(status: AlertStatus.resolved), threshold: range)),
+      );
+      expect(tester.widget<RangeBar>(find.byType(RangeBar)).markTone, isNull);
+    });
+
+    testWidgets('an alert card draws no bar for a profile without a normal range', (tester) async {
+      const onlyCritical = MetricThreshold(metric: MonitoredMetric.temperature, unit: '°C', criticalMax: 36);
+      await tester.pumpLocalized(Scaffold(body: AlertCard(alert: alertFixture(), threshold: onlyCritical)));
+
+      expect(find.byType(RangeBar), findsNothing);
+      expect(find.bySemanticsLabel(RegExp('normal')), findsNothing);
     });
 
     testWidgets('an alert without a limit leaves the limit out', (tester) async {
@@ -469,6 +564,33 @@ void main() {
       verify(() => bloc.add(const AlertResolveSubmitted('Door closed, temperature back in range'))).called(1);
     });
 
+    testWidgets('shows the latest deviation of an incident with several', (tester) async {
+      when(() => bloc.state).thenReturn(
+        AlertDetailState(
+          alert: RemoteState(
+            status: ViewStatus.success,
+            data: alertFixture(
+              id: 1,
+              deviationCount: 3,
+              lastDetectedAt: DateTime.utc(2026, 6, 14, 18),
+              lastRecordedValue: 31.5,
+            ),
+          ),
+          context: const AlertContext(deviceName: 'Stability Chamber', environmentName: 'Cold storage'),
+        ),
+      );
+      await pump(tester, canAttend: false);
+      final row = find.byKey(const Key('alert.lastDeviation'));
+      await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
+      expect(find.descendant(of: row, matching: find.text('Last deviation')), findsOneWidget);
+      expect(find.descendant(of: row, matching: find.textContaining('31.5')), findsOneWidget);
+    });
+
+    testWidgets('does not repeat the deviation of an alert with only one', (tester) async {
+      await pump(tester, canAttend: false);
+      expect(find.byKey(const Key('alert.lastDeviation')), findsNothing);
+    });
+
     testWidgets('titles the alert and links the device as a row', (tester) async {
       await pump(tester, canAttend: false);
       expect(find.text('Alert #1'), findsOneWidget);
@@ -519,6 +641,37 @@ void main() {
       expect(find.text('Notifications'), findsOneWidget);
       expect(find.byIcon(Icons.report_problem_outlined), findsOneWidget);
       expect(find.byIcon(Icons.warning_amber_rounded), findsNothing);
+    });
+
+    testWidgets('a recurrence is told with its level, value and the alert icon', (tester) async {
+      final bloc = MockNotificationsBloc();
+      when(() => bloc.state).thenReturn(
+        NotificationsState(
+          remote: RemoteState(
+            status: ViewStatus.success,
+            data: [
+              AppNotification(
+                id: 1,
+                type: NotificationType.alertRecurred,
+                subjectType: 'ALERT',
+                subjectId: 8,
+                severity: AlertSeverity.critical,
+                environmentName: 'Raw materials',
+                parameterName: 'AIR_QUALITY',
+                recordedValue: 2821.8,
+                unit: 'ppm',
+                occurredAt: DateTime(2026, 11, 28, 4),
+              ),
+            ],
+          ),
+        ),
+      );
+
+      await tester.pumpLocalized(BlocProvider<NotificationsBloc>.value(value: bloc, child: const NotificationsScreen()));
+
+      expect(find.textContaining('deviated again'), findsOneWidget);
+      expect(find.textContaining('2,821.8 ppm'), findsOneWidget);
+      expect(find.byIcon(Icons.report_problem_outlined), findsOneWidget);
     });
 
     testWidgets('unread notices are marked by the badge and bold text only', (tester) async {

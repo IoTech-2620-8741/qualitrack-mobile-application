@@ -1,6 +1,6 @@
 /// `MonitoredMetric` of Tracking & Telemetry. Environmental devices measure
-/// air quality and motion; container monitors measure temperature, humidity,
-/// luminosity and read RFID tags.
+/// air quality, luminosity (since the platform 2.1.0) and motion; container
+/// monitors measure temperature, humidity, luminosity and read RFID tags.
 enum MonitoredMetric {
   airQuality('AIR_QUALITY'),
   motion('MOTION'),

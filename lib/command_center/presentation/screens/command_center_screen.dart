@@ -86,16 +86,17 @@ class CommandCenterScreen extends StatelessWidget {
               alignment: AlignmentDirectional.centerEnd,
               child: SegmentedButton<HomeLayout>(
                 showSelectedIcon: false,
+                // Icons only; the tooltip names each one, and TalkBack reads it.
                 segments: [
                   ButtonSegment(
                     value: HomeLayout.list,
                     icon: const Icon(Icons.view_agenda_outlined),
-                    label: Text(context.i18n.homeLayoutList),
+                    tooltip: context.i18n.homeLayoutList,
                   ),
                   ButtonSegment(
                     value: HomeLayout.cards,
                     icon: const Icon(Icons.grid_view_outlined),
-                    label: Text(context.i18n.homeLayoutDashboard),
+                    tooltip: context.i18n.homeLayoutDashboard,
                   ),
                 ],
                 selected: {layout.value},
@@ -993,6 +994,7 @@ class _LatestAlerts extends StatelessWidget {
             alert,
             deviceName: summary.equipmentNames[alert.equipmentId],
             environmentName: summary.environmentNames[alert.environmentId],
+            threshold: summary.alerts.value?.thresholds[alert.id],
             onTap: () => context.push('/alerts/${alert.id}'),
           )
         else if (acknowledged(alert))

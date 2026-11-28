@@ -379,13 +379,11 @@ class AppLocalizations {
   String get changePasswordForcedHint => _t('changePasswordForcedHint');
   String get changePasswordTitle => _t('changePasswordTitle');
   String get changePhoto => _t('changePhoto');
+  String get chooseDevice => _t('chooseDevice');
   String conditionNormalized(String date) => _t('conditionNormalized')
       .replaceAll('{date}', date);
   String get confirmPassword => _t('confirmPassword');
   String get connected => _t('connected');
-  String connectedOfTotal(int connected, int total) => _t('connectedOfTotal')
-      .replaceAll('{connected}', '$connected')
-      .replaceAll('{total}', '$total');
   String get container => _t('container');
   String get containerMonitor => _t('containerMonitor');
   String get criticalRange => _t('criticalRange');
@@ -397,7 +395,6 @@ class AppLocalizations {
   String deviationsCount(int count) => _t('deviationsCount')
       .replaceAll('{count}', '$count');
   String get deviationsCountOne => _t('deviationsCountOne');
-  String get deviationsHint => _t('deviationsHint');
   String get deviationsLabel => _t('deviationsLabel');
   String get deviceIdentifier => _t('deviceIdentifier');
   String get digitalSignature => _t('digitalSignature');
@@ -412,6 +409,7 @@ class AppLocalizations {
   String get equipmentUsed => _t('equipmentUsed');
   String get firmware => _t('firmware');
   String get firstDetected => _t('firstDetected');
+  String get lastDeviation => _t('lastDeviation');
   String get fullName => _t('fullName');
   String get fullNameInvalid => _t('fullNameInvalid');
   String get history => _t('history');
@@ -453,7 +451,6 @@ class AppLocalizations {
   String get noAutomaticActions => _t('noAutomaticActions');
   String get noBatchesUsedIt => _t('noBatchesUsedIt');
   String get noContainerAssigned => _t('noContainerAssigned');
-  String get noDeviations => _t('noDeviations');
   String get noEquipmentUsed => _t('noEquipmentUsed');
   String get noParticipatingStaff => _t('noParticipatingStaff');
   String get noProfileConfigured => _t('noProfileConfigured');
@@ -469,6 +466,12 @@ class AppLocalizations {
       .replaceAll('{variable}', variable)
       .replaceAll('{environment}', environment);
   String noticeAlertEscalated(String variable, String environment, String level, String value, String unit) => _t('noticeAlertEscalated')
+      .replaceAll('{variable}', variable)
+      .replaceAll('{environment}', environment)
+      .replaceAll('{level}', level)
+      .replaceAll('{value}', value)
+      .replaceAll('{unit}', unit);
+  String noticeAlertRecurred(String variable, String environment, String level, String value, String unit) => _t('noticeAlertRecurred')
       .replaceAll('{variable}', variable)
       .replaceAll('{environment}', environment)
       .replaceAll('{level}', level)
@@ -541,8 +544,6 @@ class AppLocalizations {
   String get stateNormal => _t('stateNormal');
   String get stateWarning => _t('stateWarning');
   String get telemetryNoDevices => _t('telemetryNoDevices');
-  String thresholdExceeded(String value) => _t('thresholdExceeded')
-      .replaceAll('{value}', value);
   String timeInRange(String value) => _t('timeInRange')
       .replaceAll('{value}', value);
   String get unread => _t('unread');
@@ -978,10 +979,10 @@ const Map<String, String> _en = {
   'changePasswordForcedHint': 'You signed in with a temporary password. Choose your own password to continue.',
   'changePasswordTitle': 'Choose your password',
   'changePhoto': 'Change photo',
+  'chooseDevice': 'Choose a device',
   'conditionNormalized': 'The condition returned to normal on {date}; the alert stays open until someone resolves it.',
   'confirmPassword': 'Confirm the new password',
   'connected': 'Connected',
-  'connectedOfTotal': '{connected} of {total} devices connected',
   'container': 'Container',
   'containerMonitor': 'Container monitor',
   'criticalRange': 'Critical range',
@@ -991,7 +992,6 @@ const Map<String, String> _en = {
   'deviations24h': 'Deviations (24 h)',
   'deviationsCount': '{count} deviations',
   'deviationsCountOne': '1 deviation',
-  'deviationsHint': 'Readings evaluated as warning or critical',
   'deviationsLabel': 'Deviations',
   'deviceIdentifier': 'Device identifier',
   'digitalSignature': 'Digital signature',
@@ -1006,6 +1006,7 @@ const Map<String, String> _en = {
   'equipmentUsed': 'Equipment used',
   'firmware': 'Firmware',
   'firstDetected': 'First detected',
+  'lastDeviation': 'Last deviation',
   'fullName': 'Full name',
   'fullNameInvalid': 'Enter between 2 and 120 characters.',
   'history': 'History',
@@ -1045,7 +1046,6 @@ const Map<String, String> _en = {
   'noAutomaticActions': 'No automatic actions in the last 24 hours.',
   'noBatchesUsedIt': 'No batch has used this material.',
   'noContainerAssigned': 'The batch has no container assigned.',
-  'noDeviations': 'No deviations in the last 24 hours.',
   'noEquipmentUsed': 'No equipment registered for this batch.',
   'noParticipatingStaff': 'No staff registered for this batch.',
   'noProfileConfigured': 'No ranges configured yet',
@@ -1057,6 +1057,7 @@ const Map<String, String> _en = {
   'notLocated': 'Not located',
   'noticeAlertAcknowledged': '{actor} is attending the alert of {variable} in {environment}.',
   'noticeAlertEscalated': 'The alert of {variable} in {environment} rose to {level}: {value} {unit}.',
+  'noticeAlertRecurred': 'The alert of {variable} in {environment} deviated again ({level}): {value} {unit}.',
   'noticeAlertOpened': 'New {severity} alert in {environment}: {variable} at {value} {unit}.',
   'noticeAlertResolved': '{actor} resolved the alert of {variable} in {environment}.',
   'noticeBatchRejected': '{actor} rejected batch {batch}: {note}',
@@ -1109,7 +1110,6 @@ const Map<String, String> _en = {
   'stateNormal': 'Normal',
   'stateWarning': 'Warning',
   'telemetryNoDevices': 'There are no IoT devices located in an environment yet.',
-  'thresholdExceeded': 'Limit exceeded: {value}',
   'timeInRange': '{value} in range',
   'unread': 'Unread',
   'until': 'until {date}',
@@ -1521,10 +1521,10 @@ const Map<String, String> _es = {
   'changePasswordForcedHint': 'Ingresaste con una contraseña temporal. Elige tu propia contraseña para continuar.',
   'changePasswordTitle': 'Elige tu contraseña',
   'changePhoto': 'Cambiar foto',
+  'chooseDevice': 'Elegir dispositivo',
   'conditionNormalized': 'La condición volvió a la normalidad el {date}; la alerta sigue abierta hasta que alguien la resuelva.',
   'confirmPassword': 'Confirma la nueva contraseña',
   'connected': 'Conectado',
-  'connectedOfTotal': '{connected} de {total} dispositivos conectados',
   'container': 'Contenedor',
   'containerMonitor': 'Monitor de contenedor',
   'criticalRange': 'Rango crítico',
@@ -1534,7 +1534,6 @@ const Map<String, String> _es = {
   'deviations24h': 'Desviaciones (24 h)',
   'deviationsCount': '{count} desviaciones',
   'deviationsCountOne': '1 desviación',
-  'deviationsHint': 'Lecturas evaluadas como advertencia o críticas',
   'deviationsLabel': 'Desviaciones',
   'deviceIdentifier': 'Identificador del dispositivo',
   'digitalSignature': 'Firma digital',
@@ -1549,6 +1548,7 @@ const Map<String, String> _es = {
   'equipmentUsed': 'Equipos usados',
   'firmware': 'Firmware',
   'firstDetected': 'Primera detección',
+  'lastDeviation': 'Última desviación',
   'fullName': 'Nombre completo',
   'fullNameInvalid': 'Ingresa entre 2 y 120 caracteres.',
   'history': 'Historial',
@@ -1588,7 +1588,6 @@ const Map<String, String> _es = {
   'noAutomaticActions': 'Sin acciones automáticas en las últimas 24 horas.',
   'noBatchesUsedIt': 'Ningún lote ha usado este material.',
   'noContainerAssigned': 'El lote no tiene contenedor asignado.',
-  'noDeviations': 'Sin desviaciones en las últimas 24 horas.',
   'noEquipmentUsed': 'No hay equipos registrados para este lote.',
   'noParticipatingStaff': 'No hay personal registrado para este lote.',
   'noProfileConfigured': 'Aún no hay rangos configurados',
@@ -1600,6 +1599,7 @@ const Map<String, String> _es = {
   'notLocated': 'Sin ubicar',
   'noticeAlertAcknowledged': '{actor} está atendiendo la alerta de {variable} en {environment}.',
   'noticeAlertEscalated': 'La alerta de {variable} en {environment} pasó a {level}: {value} {unit}.',
+  'noticeAlertRecurred': 'La alerta de {variable} en {environment} volvió a desviarse ({level}): {value} {unit}.',
   'noticeAlertOpened': 'Nueva alerta {severity} en {environment}: {variable} en {value} {unit}.',
   'noticeAlertResolved': '{actor} resolvió la alerta de {variable} en {environment}.',
   'noticeBatchRejected': '{actor} rechazó el lote {batch}: {note}',
@@ -1652,7 +1652,6 @@ const Map<String, String> _es = {
   'stateNormal': 'Normal',
   'stateWarning': 'Advertencia',
   'telemetryNoDevices': 'Aún no hay dispositivos IoT ubicados en un ambiente.',
-  'thresholdExceeded': 'Límite superado: {value}',
   'timeInRange': '{value} en rango',
   'unread': 'Sin leer',
   'until': 'hasta el {date}',
