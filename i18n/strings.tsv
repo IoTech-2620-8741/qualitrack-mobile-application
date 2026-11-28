@@ -315,7 +315,6 @@ chooseDevice	Choose a device	Elegir dispositivo
 conditionNormalized	The condition returned to normal on {date}; the alert stays open until someone resolves it.	La condición volvió a la normalidad el {date}; la alerta sigue abierta hasta que alguien la resuelva.	date:String
 confirmPassword	Confirm the new password	Confirma la nueva contraseña
 connected	Connected	Conectado
-connectedOfTotal	{connected} of {total} devices connected	{connected} de {total} dispositivos conectados	connected:int,total:int
 container	Container	Contenedor
 containerMonitor	Container monitor	Monitor de contenedor
 criticalRange	Critical range	Rango crítico

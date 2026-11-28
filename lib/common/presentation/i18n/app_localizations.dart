@@ -384,9 +384,6 @@ class AppLocalizations {
       .replaceAll('{date}', date);
   String get confirmPassword => _t('confirmPassword');
   String get connected => _t('connected');
-  String connectedOfTotal(int connected, int total) => _t('connectedOfTotal')
-      .replaceAll('{connected}', '$connected')
-      .replaceAll('{total}', '$total');
   String get container => _t('container');
   String get containerMonitor => _t('containerMonitor');
   String get criticalRange => _t('criticalRange');
@@ -986,7 +983,6 @@ const Map<String, String> _en = {
   'conditionNormalized': 'The condition returned to normal on {date}; the alert stays open until someone resolves it.',
   'confirmPassword': 'Confirm the new password',
   'connected': 'Connected',
-  'connectedOfTotal': '{connected} of {total} devices connected',
   'container': 'Container',
   'containerMonitor': 'Container monitor',
   'criticalRange': 'Critical range',
@@ -1529,7 +1525,6 @@ const Map<String, String> _es = {
   'conditionNormalized': 'La condición volvió a la normalidad el {date}; la alerta sigue abierta hasta que alguien la resuelva.',
   'confirmPassword': 'Confirma la nueva contraseña',
   'connected': 'Conectado',
-  'connectedOfTotal': '{connected} de {total} dispositivos conectados',
   'container': 'Contenedor',
   'containerMonitor': 'Monitor de contenedor',
   'criticalRange': 'Rango crítico',
