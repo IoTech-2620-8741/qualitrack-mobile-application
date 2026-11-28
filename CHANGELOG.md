@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-28
+
 ### Added
 
 - Compliance & Alerting (compliance): the notifications tell when the condition of an open alert returned to normal and deviated again (`ALERT_RECURRED`, qualitrack-platform 2.2.0), with its severity, value and the alert icon, in English and Spanish. The alert detail of an incident with several deviations shows the value and time of the latest one (`lastRecordedValue`, optional, so the alerts stored before it keep working) (#44).
@@ -15,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Release: the version is 1.1.0 (build 2) in `pubspec.yaml` and in the About screen.
 - Tracking & Telemetry (tracking): the device is chosen from a card and its readings are shown with their range; the deviations list leaves the telemetry dashboard (#38).
 - Compliance & Alerting (compliance) and Command Center (command-center): each alert is drawn against the normal range of its device's profile with a range bar shared by the alerts of the Home, and each telemetry reading is read on its own (#40).
 - Command Center (command-center): the view switch of the Home shows only its icons, named for screen readers (#41, #42).
@@ -57,6 +60,7 @@ First stable version of QualiTrack Mobile from the official repository. Every st
 
 - First version of the QualiTrack Flutter companion app in this repository, migrated from the previous organization repository: the bounded contexts iam, laboratory, inventory, equipment, tracking (telemetry with 15 s live polling), compliance (alerts to acknowledge and resolve), batch (traceability, release and rejection), command_center, reporting and subscription; English and Spanish strings, `go_router` navigation, `get_it` dependency injection, the tests, the verify scripts, the documentation and a workflow that builds the APK of `v*` tags (#1).
 
-[Unreleased]: https://github.com/IoTech-2620-8741/qualitrack-mobile-application/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/IoTech-2620-8741/qualitrack-mobile-application/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/IoTech-2620-8741/qualitrack-mobile-application/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/IoTech-2620-8741/qualitrack-mobile-application/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/IoTech-2620-8741/qualitrack-mobile-application/releases/tag/v0.1.0
