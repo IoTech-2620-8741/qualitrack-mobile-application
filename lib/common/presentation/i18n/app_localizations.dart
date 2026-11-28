@@ -412,6 +412,7 @@ class AppLocalizations {
   String get equipmentUsed => _t('equipmentUsed');
   String get firmware => _t('firmware');
   String get firstDetected => _t('firstDetected');
+  String get lastDeviation => _t('lastDeviation');
   String get fullName => _t('fullName');
   String get fullNameInvalid => _t('fullNameInvalid');
   String get history => _t('history');
@@ -468,6 +469,12 @@ class AppLocalizations {
       .replaceAll('{variable}', variable)
       .replaceAll('{environment}', environment);
   String noticeAlertEscalated(String variable, String environment, String level, String value, String unit) => _t('noticeAlertEscalated')
+      .replaceAll('{variable}', variable)
+      .replaceAll('{environment}', environment)
+      .replaceAll('{level}', level)
+      .replaceAll('{value}', value)
+      .replaceAll('{unit}', unit);
+  String noticeAlertRecurred(String variable, String environment, String level, String value, String unit) => _t('noticeAlertRecurred')
       .replaceAll('{variable}', variable)
       .replaceAll('{environment}', environment)
       .replaceAll('{level}', level)
@@ -1003,6 +1010,7 @@ const Map<String, String> _en = {
   'equipmentUsed': 'Equipment used',
   'firmware': 'Firmware',
   'firstDetected': 'First detected',
+  'lastDeviation': 'Last deviation',
   'fullName': 'Full name',
   'fullNameInvalid': 'Enter between 2 and 120 characters.',
   'history': 'History',
@@ -1053,6 +1061,7 @@ const Map<String, String> _en = {
   'notLocated': 'Not located',
   'noticeAlertAcknowledged': '{actor} is attending the alert of {variable} in {environment}.',
   'noticeAlertEscalated': 'The alert of {variable} in {environment} rose to {level}: {value} {unit}.',
+  'noticeAlertRecurred': 'The alert of {variable} in {environment} deviated again ({level}): {value} {unit}.',
   'noticeAlertOpened': 'New {severity} alert in {environment}: {variable} at {value} {unit}.',
   'noticeAlertResolved': '{actor} resolved the alert of {variable} in {environment}.',
   'noticeBatchRejected': '{actor} rejected batch {batch}: {note}',
@@ -1544,6 +1553,7 @@ const Map<String, String> _es = {
   'equipmentUsed': 'Equipos usados',
   'firmware': 'Firmware',
   'firstDetected': 'Primera detección',
+  'lastDeviation': 'Última desviación',
   'fullName': 'Nombre completo',
   'fullNameInvalid': 'Ingresa entre 2 y 120 caracteres.',
   'history': 'Historial',
@@ -1594,6 +1604,7 @@ const Map<String, String> _es = {
   'notLocated': 'Sin ubicar',
   'noticeAlertAcknowledged': '{actor} está atendiendo la alerta de {variable} en {environment}.',
   'noticeAlertEscalated': 'La alerta de {variable} en {environment} pasó a {level}: {value} {unit}.',
+  'noticeAlertRecurred': 'La alerta de {variable} en {environment} volvió a desviarse ({level}): {value} {unit}.',
   'noticeAlertOpened': 'Nueva alerta {severity} en {environment}: {variable} en {value} {unit}.',
   'noticeAlertResolved': '{actor} resolvió la alerta de {variable} en {environment}.',
   'noticeBatchRejected': '{actor} rechazó el lote {batch}: {note}',

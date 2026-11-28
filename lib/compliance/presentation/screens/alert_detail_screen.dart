@@ -129,6 +129,16 @@ class _AlertDetailBody extends StatelessWidget {
             children: [
               DetailRow(label: i18n.deviationsLabel, value: '${alert.deviationCount}'),
               DetailRow(label: i18n.firstDetected, value: Formatters.dateTime(alert.timestamp, locale)),
+              // The latest deviation of an incident with several: it may differ from the value that set its severity.
+              if (alert.deviationCount > 1 && alert.lastRecordedValue != null)
+                DetailRow(
+                  key: const Key('alert.lastDeviation'),
+                  label: i18n.lastDeviation,
+                  value: [
+                    formatAlertValue(alert.lastRecordedValue, alert.unit, locale),
+                    if (alert.lastDetectedAt != null) Formatters.dateTime(alert.lastDetectedAt, locale),
+                  ].join(' · '),
+                ),
               if (names.environmentName != null) DetailRow(label: i18n.environment, value: names.environmentName!),
               _LinkRow(
                 key: const Key('alert.deviceLink'),
