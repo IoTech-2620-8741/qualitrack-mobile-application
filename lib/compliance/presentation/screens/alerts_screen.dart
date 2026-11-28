@@ -19,8 +19,14 @@ import '../../domain/entities/deviation_alert.dart';
 import '../bloc/alerts_bloc.dart';
 import '../widgets/alert_widgets.dart';
 
-/// The variables the alerts can be narrowed to, below the search bar.
-const _variables = [MonitoredMetric.airQuality, MonitoredMetric.humidity, MonitoredMetric.temperature];
+/// The variables the alerts can be narrowed to, below the search bar: the metrics with thresholds, luminosity
+/// included (containers, and the environment since the platform 2.1.0).
+const _variables = [
+  MonitoredMetric.airQuality,
+  MonitoredMetric.humidity,
+  MonitoredMetric.temperature,
+  MonitoredMetric.luminosity,
+];
 
 /// Deviation alerts of the laboratory.
 ///

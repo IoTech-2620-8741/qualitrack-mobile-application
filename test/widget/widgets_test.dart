@@ -406,7 +406,7 @@ void main() {
       await tester.pumpLocalized(screen);
 
       final buttons = find.byKey(const Key('alerts.variables'));
-      for (final label in ['All', 'Air quality', 'Humidity', 'Temperature']) {
+      for (final label in ['All', 'Air quality', 'Humidity', 'Temperature', 'Luminosity']) {
         expect(find.descendant(of: buttons, matching: find.text(label)), findsOneWidget, reason: label);
       }
       expect(find.bySemanticsLabel('Showing: Open, 2 of 2'), findsOneWidget);
@@ -418,6 +418,12 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(humidity);
       verify(() => bloc.add(const AlertsVariableChanged(MonitoredMetric.humidity))).called(1);
+      // Luminosity alerts come from the containers and, since the platform 2.1.0, from the environment.
+      final luminosity = find.descendant(of: buttons, matching: find.text('Luminosity'));
+      await tester.ensureVisible(luminosity);
+      await tester.pumpAndSettle();
+      await tester.tap(luminosity);
+      verify(() => bloc.add(const AlertsVariableChanged(MonitoredMetric.luminosity))).called(1);
 
       when(() => bloc.state).thenReturn(withVariable(MonitoredMetric.humidity));
       await tester.pumpWidget(const SizedBox());
