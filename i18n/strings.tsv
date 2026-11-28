@@ -315,7 +315,6 @@ chooseDevice	Choose a device	Elegir dispositivo
 conditionNormalized	The condition returned to normal on {date}; the alert stays open until someone resolves it.	La condición volvió a la normalidad el {date}; la alerta sigue abierta hasta que alguien la resuelva.	date:String
 confirmPassword	Confirm the new password	Confirma la nueva contraseña
 connected	Connected	Conectado
-connectedOfTotal	{connected} of {total} devices connected	{connected} de {total} dispositivos conectados	connected:int,total:int
 container	Container	Contenedor
 containerMonitor	Container monitor	Monitor de contenedor
 criticalRange	Critical range	Rango crítico
@@ -339,6 +338,7 @@ environmentalDevice	Environmental device	Dispositivo ambiental
 equipmentUsed	Equipment used	Equipos usados
 firmware	Firmware	Firmware
 firstDetected	First detected	Primera detección
+lastDeviation	Last deviation	Última desviación
 fullName	Full name	Nombre completo
 fullNameInvalid	Enter between 2 and 120 characters.	Ingresa entre 2 y 120 caracteres.
 history	History	Historial
@@ -389,6 +389,7 @@ notEvaluated	Not evaluated	Sin evaluar
 notLocated	Not located	Sin ubicar
 noticeAlertAcknowledged	{actor} is attending the alert of {variable} in {environment}.	{actor} está atendiendo la alerta de {variable} en {environment}.	actor:String,variable:String,environment:String
 noticeAlertEscalated	The alert of {variable} in {environment} rose to {level}: {value} {unit}.	La alerta de {variable} en {environment} pasó a {level}: {value} {unit}.	variable:String,environment:String,level:String,value:String,unit:String
+noticeAlertRecurred	The alert of {variable} in {environment} deviated again ({level}): {value} {unit}.	La alerta de {variable} en {environment} volvió a desviarse ({level}): {value} {unit}.	variable:String,environment:String,level:String,value:String,unit:String
 noticeAlertOpened	New {severity} alert in {environment}: {variable} at {value} {unit}.	Nueva alerta {severity} en {environment}: {variable} en {value} {unit}.	severity:String,environment:String,variable:String,value:String,unit:String
 noticeAlertResolved	{actor} resolved the alert of {variable} in {environment}.	{actor} resolvió la alerta de {variable} en {environment}.	actor:String,variable:String,environment:String
 noticeBatchRejected	{actor} rejected batch {batch}: {note}	{actor} rechazó el lote {batch}: {note}	actor:String,batch:String,note:String

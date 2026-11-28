@@ -406,7 +406,7 @@ void main() {
       await tester.pumpLocalized(screen);
 
       final buttons = find.byKey(const Key('alerts.variables'));
-      for (final label in ['All', 'Air quality', 'Humidity', 'Temperature']) {
+      for (final label in ['All', 'Air quality', 'Humidity', 'Temperature', 'Luminosity']) {
         expect(find.descendant(of: buttons, matching: find.text(label)), findsOneWidget, reason: label);
       }
       expect(find.bySemanticsLabel('Showing: Open, 2 of 2'), findsOneWidget);
@@ -418,6 +418,12 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(humidity);
       verify(() => bloc.add(const AlertsVariableChanged(MonitoredMetric.humidity))).called(1);
+      // Luminosity alerts come from the containers and, since the platform 2.1.0, from the environment.
+      final luminosity = find.descendant(of: buttons, matching: find.text('Luminosity'));
+      await tester.ensureVisible(luminosity);
+      await tester.pumpAndSettle();
+      await tester.tap(luminosity);
+      verify(() => bloc.add(const AlertsVariableChanged(MonitoredMetric.luminosity))).called(1);
 
       when(() => bloc.state).thenReturn(withVariable(MonitoredMetric.humidity));
       await tester.pumpWidget(const SizedBox());
@@ -558,6 +564,33 @@ void main() {
       verify(() => bloc.add(const AlertResolveSubmitted('Door closed, temperature back in range'))).called(1);
     });
 
+    testWidgets('shows the latest deviation of an incident with several', (tester) async {
+      when(() => bloc.state).thenReturn(
+        AlertDetailState(
+          alert: RemoteState(
+            status: ViewStatus.success,
+            data: alertFixture(
+              id: 1,
+              deviationCount: 3,
+              lastDetectedAt: DateTime.utc(2026, 6, 14, 18),
+              lastRecordedValue: 31.5,
+            ),
+          ),
+          context: const AlertContext(deviceName: 'Stability Chamber', environmentName: 'Cold storage'),
+        ),
+      );
+      await pump(tester, canAttend: false);
+      final row = find.byKey(const Key('alert.lastDeviation'));
+      await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
+      expect(find.descendant(of: row, matching: find.text('Last deviation')), findsOneWidget);
+      expect(find.descendant(of: row, matching: find.textContaining('31.5')), findsOneWidget);
+    });
+
+    testWidgets('does not repeat the deviation of an alert with only one', (tester) async {
+      await pump(tester, canAttend: false);
+      expect(find.byKey(const Key('alert.lastDeviation')), findsNothing);
+    });
+
     testWidgets('titles the alert and links the device as a row', (tester) async {
       await pump(tester, canAttend: false);
       expect(find.text('Alert #1'), findsOneWidget);
@@ -608,6 +641,37 @@ void main() {
       expect(find.text('Notifications'), findsOneWidget);
       expect(find.byIcon(Icons.report_problem_outlined), findsOneWidget);
       expect(find.byIcon(Icons.warning_amber_rounded), findsNothing);
+    });
+
+    testWidgets('a recurrence is told with its level, value and the alert icon', (tester) async {
+      final bloc = MockNotificationsBloc();
+      when(() => bloc.state).thenReturn(
+        NotificationsState(
+          remote: RemoteState(
+            status: ViewStatus.success,
+            data: [
+              AppNotification(
+                id: 1,
+                type: NotificationType.alertRecurred,
+                subjectType: 'ALERT',
+                subjectId: 8,
+                severity: AlertSeverity.critical,
+                environmentName: 'Raw materials',
+                parameterName: 'AIR_QUALITY',
+                recordedValue: 2821.8,
+                unit: 'ppm',
+                occurredAt: DateTime(2026, 11, 28, 4),
+              ),
+            ],
+          ),
+        ),
+      );
+
+      await tester.pumpLocalized(BlocProvider<NotificationsBloc>.value(value: bloc, child: const NotificationsScreen()));
+
+      expect(find.textContaining('deviated again'), findsOneWidget);
+      expect(find.textContaining('2,821.8 ppm'), findsOneWidget);
+      expect(find.byIcon(Icons.report_problem_outlined), findsOneWidget);
     });
 
     testWidgets('unread notices are marked by the badge and bold text only', (tester) async {

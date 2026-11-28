@@ -61,6 +61,9 @@ DeviationAlert alertFixture({
   double? thresholdValue = 30,
   String parameterName = 'TEMPERATURE',
   String unit = '°C',
+  int deviationCount = 1,
+  DateTime? lastDetectedAt,
+  double? lastRecordedValue,
 }) => DeviationAlert(
   id: id,
   environmentId: environmentId,
@@ -73,6 +76,9 @@ DeviationAlert alertFixture({
   status: status,
   severity: severity,
   timestamp: timestamp ?? DateTime.utc(2026, 6, 14, 15, 50),
+  deviationCount: deviationCount,
+  lastDetectedAt: lastDetectedAt,
+  lastRecordedValue: lastRecordedValue,
 );
 
 Equipment equipmentFixture({
@@ -168,6 +174,7 @@ const Map<String, dynamic> alertJson = {
   'status': 'UNRESOLVED',
   'deviationCount': 3,
   'lastDetectedAt': '2026-09-03T17:21:24Z',
+  'lastRecordedValue': 9.1,
   'normalizedAt': null,
   'acknowledgedBy': null,
   'acknowledgedAt': null,

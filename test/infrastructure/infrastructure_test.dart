@@ -159,6 +159,7 @@ void main() {
       expect(alert.environmentId, 3);
       expect(alert.deviationCount, 3);
       expect(alert.lastDetectedAt, DateTime.utc(2026, 9, 3, 17, 21, 24));
+      expect(alert.lastRecordedValue, 9.1);
       expect(alert.relatedActuations.single.action, 'COOLING_ON');
     });
 

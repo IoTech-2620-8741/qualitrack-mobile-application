@@ -128,3 +128,9 @@ match the `version` in `pubspec.yaml`. The workflow needs the secrets
 `FIREBASE_APP_ID` and `FIREBASE_SERVICE_ACCOUNT` and the variable
 `API_BASE_URL`. Notifications are shown inside
 the app (bell); push notifications with Firebase are pending.
+
+## Changelog and license
+
+- [`CHANGELOG.md`](CHANGELOG.md) lists the changes of every version, following
+  Keep a Changelog.
+- QualiTrack is proprietary software of IoTech; see [`LICENSE.md`](LICENSE.md).

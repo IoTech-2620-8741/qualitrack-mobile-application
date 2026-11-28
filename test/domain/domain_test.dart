@@ -175,6 +175,7 @@ void main() {
       expect(AlertSeverity.fromCode(null), AlertSeverity.unknown);
       expect(AlertOrigin.fromCode('ENVIRONMENT'), AlertOrigin.environment);
       expect(NotificationType.fromCode('BATCH_RELEASED'), NotificationType.batchReleased);
+      expect(NotificationType.fromCode('ALERT_RECURRED'), NotificationType.alertRecurred);
     });
   });
 

@@ -104,6 +104,7 @@ String notificationText(AppLocalizations i18n, AppNotification n, String locale)
   final text = switch (n.type) {
     NotificationType.alertOpened => i18n.noticeAlertOpened(_severityWord(i18n, n.severity), environment, variable, value, unit),
     NotificationType.alertEscalated => i18n.noticeAlertEscalated(variable, environment, _levelWord(i18n, n.severity), value, unit),
+    NotificationType.alertRecurred => i18n.noticeAlertRecurred(variable, environment, _levelWord(i18n, n.severity), value, unit),
     NotificationType.alertAcknowledged => i18n.noticeAlertAcknowledged(actor, variable, environment),
     NotificationType.alertResolved => i18n.noticeAlertResolved(actor, variable, environment),
     NotificationType.batchReleased => i18n.noticeBatchReleased(actor, n.subjectName ?? '#${n.subjectId}'),
@@ -134,7 +135,8 @@ class _NotificationTile extends StatelessWidget {
 
   IconData get _icon => switch (notification.type) {
     // Same icon as the alerts everywhere else (More menu, navigation).
-    NotificationType.alertOpened || NotificationType.alertEscalated => Icons.report_problem_outlined,
+    NotificationType.alertOpened || NotificationType.alertEscalated || NotificationType.alertRecurred =>
+      Icons.report_problem_outlined,
     NotificationType.alertAcknowledged => Icons.visibility_outlined,
     NotificationType.alertResolved => Icons.task_alt,
     NotificationType.batchReleased => Icons.verified_outlined,
@@ -143,7 +145,7 @@ class _NotificationTile extends StatelessWidget {
   };
 
   Color get _color => switch (notification.type) {
-    NotificationType.alertOpened || NotificationType.alertEscalated =>
+    NotificationType.alertOpened || NotificationType.alertEscalated || NotificationType.alertRecurred =>
       notification.severity == AlertSeverity.critical ? AppColors.critical : AppColors.warning,
     NotificationType.alertResolved || NotificationType.batchReleased => AppColors.success,
     NotificationType.batchRejected => AppColors.critical,

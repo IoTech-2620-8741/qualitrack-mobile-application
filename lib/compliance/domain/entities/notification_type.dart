@@ -2,6 +2,7 @@
 enum NotificationType {
   alertOpened('ALERT_OPENED'),
   alertEscalated('ALERT_ESCALATED'),
+  alertRecurred('ALERT_RECURRED'),
   alertAcknowledged('ALERT_ACKNOWLEDGED'),
   alertResolved('ALERT_RESOLVED'),
   batchReleased('BATCH_RELEASED'),

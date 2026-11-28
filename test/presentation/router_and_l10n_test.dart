@@ -59,7 +59,7 @@ void main() {
     test('placeholders are replaced', () {
       final es = AppLocalizations(const Locale('es'));
       expect(es.pageOf(1, 3), 'Página 1 de 3');
-      expect(es.connectedOfTotal(2, 3), '2 de 3 dispositivos conectados');
+      expect(es.notificationsUnread(2), 'Notificaciones, 2 sin leer');
       expect(
         AppLocalizations(const Locale('en')).noticeBatchReleased('Billy', 'LOT-1'),
         'Billy released batch LOT-1.',

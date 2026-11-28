@@ -384,9 +384,6 @@ class AppLocalizations {
       .replaceAll('{date}', date);
   String get confirmPassword => _t('confirmPassword');
   String get connected => _t('connected');
-  String connectedOfTotal(int connected, int total) => _t('connectedOfTotal')
-      .replaceAll('{connected}', '$connected')
-      .replaceAll('{total}', '$total');
   String get container => _t('container');
   String get containerMonitor => _t('containerMonitor');
   String get criticalRange => _t('criticalRange');
@@ -412,6 +409,7 @@ class AppLocalizations {
   String get equipmentUsed => _t('equipmentUsed');
   String get firmware => _t('firmware');
   String get firstDetected => _t('firstDetected');
+  String get lastDeviation => _t('lastDeviation');
   String get fullName => _t('fullName');
   String get fullNameInvalid => _t('fullNameInvalid');
   String get history => _t('history');
@@ -468,6 +466,12 @@ class AppLocalizations {
       .replaceAll('{variable}', variable)
       .replaceAll('{environment}', environment);
   String noticeAlertEscalated(String variable, String environment, String level, String value, String unit) => _t('noticeAlertEscalated')
+      .replaceAll('{variable}', variable)
+      .replaceAll('{environment}', environment)
+      .replaceAll('{level}', level)
+      .replaceAll('{value}', value)
+      .replaceAll('{unit}', unit);
+  String noticeAlertRecurred(String variable, String environment, String level, String value, String unit) => _t('noticeAlertRecurred')
       .replaceAll('{variable}', variable)
       .replaceAll('{environment}', environment)
       .replaceAll('{level}', level)
@@ -979,7 +983,6 @@ const Map<String, String> _en = {
   'conditionNormalized': 'The condition returned to normal on {date}; the alert stays open until someone resolves it.',
   'confirmPassword': 'Confirm the new password',
   'connected': 'Connected',
-  'connectedOfTotal': '{connected} of {total} devices connected',
   'container': 'Container',
   'containerMonitor': 'Container monitor',
   'criticalRange': 'Critical range',
@@ -1003,6 +1006,7 @@ const Map<String, String> _en = {
   'equipmentUsed': 'Equipment used',
   'firmware': 'Firmware',
   'firstDetected': 'First detected',
+  'lastDeviation': 'Last deviation',
   'fullName': 'Full name',
   'fullNameInvalid': 'Enter between 2 and 120 characters.',
   'history': 'History',
@@ -1053,6 +1057,7 @@ const Map<String, String> _en = {
   'notLocated': 'Not located',
   'noticeAlertAcknowledged': '{actor} is attending the alert of {variable} in {environment}.',
   'noticeAlertEscalated': 'The alert of {variable} in {environment} rose to {level}: {value} {unit}.',
+  'noticeAlertRecurred': 'The alert of {variable} in {environment} deviated again ({level}): {value} {unit}.',
   'noticeAlertOpened': 'New {severity} alert in {environment}: {variable} at {value} {unit}.',
   'noticeAlertResolved': '{actor} resolved the alert of {variable} in {environment}.',
   'noticeBatchRejected': '{actor} rejected batch {batch}: {note}',
@@ -1520,7 +1525,6 @@ const Map<String, String> _es = {
   'conditionNormalized': 'La condición volvió a la normalidad el {date}; la alerta sigue abierta hasta que alguien la resuelva.',
   'confirmPassword': 'Confirma la nueva contraseña',
   'connected': 'Conectado',
-  'connectedOfTotal': '{connected} de {total} dispositivos conectados',
   'container': 'Contenedor',
   'containerMonitor': 'Monitor de contenedor',
   'criticalRange': 'Rango crítico',
@@ -1544,6 +1548,7 @@ const Map<String, String> _es = {
   'equipmentUsed': 'Equipos usados',
   'firmware': 'Firmware',
   'firstDetected': 'Primera detección',
+  'lastDeviation': 'Última desviación',
   'fullName': 'Nombre completo',
   'fullNameInvalid': 'Ingresa entre 2 y 120 caracteres.',
   'history': 'Historial',
@@ -1594,6 +1599,7 @@ const Map<String, String> _es = {
   'notLocated': 'Sin ubicar',
   'noticeAlertAcknowledged': '{actor} está atendiendo la alerta de {variable} en {environment}.',
   'noticeAlertEscalated': 'La alerta de {variable} en {environment} pasó a {level}: {value} {unit}.',
+  'noticeAlertRecurred': 'La alerta de {variable} en {environment} volvió a desviarse ({level}): {value} {unit}.',
   'noticeAlertOpened': 'Nueva alerta {severity} en {environment}: {variable} en {value} {unit}.',
   'noticeAlertResolved': '{actor} resolvió la alerta de {variable} en {environment}.',
   'noticeBatchRejected': '{actor} rechazó el lote {batch}: {note}',
