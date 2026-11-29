@@ -89,53 +89,44 @@ class EquipmentListScreen extends StatelessWidget {
               builder: (context, all) {
                 final items = state.visible;
                 // Same pattern as alerts and batches: compact summary card,
-                // search, and the filter in a FAB menu with each count.
-                return FabMenuHost<EquipmentFilter>(
-                  icon: Icons.filter_list,
-                  tooltip: i18n.filterEquipment,
-                  selected: state.filter,
-                  onSelected: (f) => context.read<EquipmentListBloc>().add(EquipmentFilterChanged(f)),
-                  items: [
-                    for (final f in EquipmentFilter.values)
-                      FabMenuItem(
-                        value: f,
-                        label: _filterLabel(context, f),
-                        icon: _filterIcon(f),
-                        count: state.countFor(f),
+                // search, and the filter in a sheet from the card, with each count.
+                return RefreshIndicator(
+                  onRefresh: () async => reload(),
+                  child: ListView(
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    children: [
+                      FilterSummaryCard<EquipmentFilter>(
+                        filterLabel: _filterLabel(context, state.filter),
+                        icon: _filterIcon(state.filter),
+                        tone: _filterTone(state.filter),
+                        count: items.length,
+                        total: all.length,
+                        selected: state.filter,
+                        onSelected: (f) => context.read<EquipmentListBloc>().add(EquipmentFilterChanged(f)),
+                        items: [
+                          for (final f in EquipmentFilter.values)
+                            FabMenuItem(
+                              value: f,
+                              label: _filterLabel(context, f),
+                              icon: _filterIcon(f),
+                              count: state.countFor(f),
+                            ),
+                        ],
                       ),
-                  ],
-                  child: RefreshIndicator(
-                    onRefresh: () async => reload(),
-                    child: ListView(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.lg,
-                        AppSpacing.lg,
-                        AppSpacing.lg,
-                        FabMenuHost.bottomClearance,
+                      const SizedBox(height: AppSpacing.md),
+                      SearchField(
+                        hint: i18n.searchEquipment,
+                        onChanged: (q) => context.read<EquipmentListBloc>().add(EquipmentQueryChanged(q)),
                       ),
-                      children: [
-                        FilterSummaryCard(
-                          filterLabel: _filterLabel(context, state.filter),
-                          icon: _filterIcon(state.filter),
-                          tone: _filterTone(state.filter),
-                          count: items.length,
-                          total: all.length,
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        SearchField(
-                          hint: i18n.searchEquipment,
-                          onChanged: (q) => context.read<EquipmentListBloc>().add(EquipmentQueryChanged(q)),
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        if (items.isEmpty)
-                          SizedBox(height: 220, child: EmptyView(title: i18n.noResults))
-                        else
-                          for (final item in items) ...[
-                            EquipmentCard(item: item),
-                            const SizedBox(height: AppSpacing.sm),
-                          ],
-                      ],
-                    ),
+                      const SizedBox(height: AppSpacing.md),
+                      if (items.isEmpty)
+                        SizedBox(height: 220, child: EmptyView(title: i18n.noResults))
+                      else
+                        for (final item in items) ...[
+                          EquipmentCard(item: item),
+                          const SizedBox(height: AppSpacing.sm),
+                        ],
+                    ],
                   ),
                 );
               },

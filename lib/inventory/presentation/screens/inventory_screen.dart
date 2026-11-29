@@ -17,8 +17,8 @@ import '../widgets/inventory_material_card.dart';
 ///
 /// Same pattern as alerts, batches and equipment: a compact summary card for
 /// the filter in use, a search bar and the matching materials. The stock
-/// filter is chosen from a FAB menu at the bottom-right corner, where each
-/// option shows how many materials it has.
+/// filter is chosen from the «Filter» button of the card, in a sheet where
+/// each option shows how many materials it has.
 class InventoryScreen extends StatelessWidget {
   const InventoryScreen({super.key});
 
@@ -53,52 +53,43 @@ class InventoryScreen extends StatelessWidget {
               InventoryFilter.belowMinimum => state.belowMinimumCount,
               InventoryFilter.blockedStock => all.where((m) => m.hasBlockedStock).length,
             };
-            return FabMenuHost<InventoryFilter>(
-              icon: Icons.filter_list,
-              tooltip: i18n.filterMaterials,
-              selected: state.filter,
-              onSelected: (f) => bloc.add(InventoryFilterChanged(f)),
-              items: [
-                for (final f in InventoryFilter.values)
-                  FabMenuItem(
-                    value: f,
-                    label: _FilterStyle.of(f).label(i18n),
-                    icon: _FilterStyle.of(f).icon,
-                    count: count(f),
-                  ),
-              ],
-              child: RefreshIndicator(
-                onRefresh: () async => reload(),
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.lg,
-                    AppSpacing.lg,
-                    AppSpacing.lg,
-                    FabMenuHost.bottomClearance,
-                  ),
-                  children: [
-                    FilterSummaryCard(
-                      filterLabel: style.label(i18n),
-                      icon: style.icon,
-                      tone: style.tone,
-                      count: items.length,
-                      total: all.length,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    SearchField(hint: i18n.searchMaterials, onChanged: (q) => bloc.add(InventoryQueryChanged(q))),
-                    const SizedBox(height: AppSpacing.md),
-                    if (items.isEmpty)
-                      SizedBox(height: 200, child: EmptyView(title: i18n.noResults))
-                    else
-                      for (final material in items) ...[
-                        InventoryMaterialCard(
-                          material: material,
-                          environmentName: state.environmentNames[material.environmentId],
+            return RefreshIndicator(
+              onRefresh: () async => reload(),
+              child: ListView(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                children: [
+                  FilterSummaryCard<InventoryFilter>(
+                    filterLabel: style.label(i18n),
+                    icon: style.icon,
+                    tone: style.tone,
+                    count: items.length,
+                    total: all.length,
+                    selected: state.filter,
+                    onSelected: (f) => bloc.add(InventoryFilterChanged(f)),
+                    items: [
+                      for (final f in InventoryFilter.values)
+                        FabMenuItem(
+                          value: f,
+                          label: _FilterStyle.of(f).label(i18n),
+                          icon: _FilterStyle.of(f).icon,
+                          count: count(f),
                         ),
-                        const SizedBox(height: AppSpacing.sm),
-                      ],
-                  ],
-                ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  SearchField(hint: i18n.searchMaterials, onChanged: (q) => bloc.add(InventoryQueryChanged(q))),
+                  const SizedBox(height: AppSpacing.md),
+                  if (items.isEmpty)
+                    SizedBox(height: 200, child: EmptyView(title: i18n.noResults))
+                  else
+                    for (final material in items) ...[
+                      InventoryMaterialCard(
+                        material: material,
+                        environmentName: state.environmentNames[material.environmentId],
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                    ],
+                ],
               ),
             );
           },

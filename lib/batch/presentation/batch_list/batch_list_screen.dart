@@ -20,8 +20,8 @@ import 'bloc/bloc.dart';
 /// Production batches of the laboratory.
 ///
 /// Same pattern as the alerts: a compact summary card for the status in use,
-/// a search bar and the matching batches. The status is chosen from a FAB
-/// menu at the bottom-right corner, where each option shows its count.
+/// a search bar and the matching batches. The status is chosen from the
+/// «Filter» button of the card, in a sheet where each option shows its count.
 class BatchListScreen extends StatelessWidget {
   const BatchListScreen({super.key});
 
@@ -56,61 +56,52 @@ class BatchListScreen extends StatelessWidget {
             final summary = state.summary;
             final items = state.visible;
             final style = _FilterStyle.of(state.filter);
-            return FabMenuHost<BatchFilter>(
-              icon: Icons.filter_list,
-              tooltip: i18n.filterBatches,
-              selected: state.filter,
-              onSelected: (f) => bloc.add(BatchListFilterChanged(f)),
-              items: [
-                for (final f in BatchFilter.values)
-                  FabMenuItem(
-                    value: f,
-                    label: _FilterStyle.of(f).label(i18n),
-                    icon: _FilterStyle.of(f).icon,
-                    count: _count(f, summary),
-                  ),
-              ],
-              child: RefreshIndicator(
-                onRefresh: () async => reload(),
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.lg,
-                    AppSpacing.lg,
-                    AppSpacing.lg,
-                    FabMenuHost.bottomClearance,
-                  ),
-                  children: [
-                    FilterSummaryCard(
-                      key: const Key('batch.summary'),
-                      filterLabel: style.label(i18n),
-                      icon: style.icon,
-                      tone: style.tone,
-                      count: items.length,
-                      total: summary.total,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    SearchField(
-                      // A new field, empty, after the filters are cleared.
-                      key: ValueKey('batch.search.${state.clearCount}'),
-                      hint: i18n.searchBatches,
-                      onChanged: (q) => bloc.add(BatchListQueryChanged(q)),
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    if (items.isEmpty)
-                      _NoMatches(onClear: () => bloc.add(const BatchListFiltersCleared()))
-                    else
-                      for (final batch in items) ...[
-                        BatchCard(
-                          batch: batch,
-                          onTap: () async {
-                            await context.push('/batches/${batch.id}');
-                            reload();
-                          },
+            return RefreshIndicator(
+              onRefresh: () async => reload(),
+              child: ListView(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                children: [
+                  FilterSummaryCard<BatchFilter>(
+                    key: const Key('batch.summary'),
+                    filterLabel: style.label(i18n),
+                    icon: style.icon,
+                    tone: style.tone,
+                    count: items.length,
+                    total: summary.total,
+                    selected: state.filter,
+                    onSelected: (f) => bloc.add(BatchListFilterChanged(f)),
+                    items: [
+                      for (final f in BatchFilter.values)
+                        FabMenuItem(
+                          value: f,
+                          label: _FilterStyle.of(f).label(i18n),
+                          icon: _FilterStyle.of(f).icon,
+                          count: _count(f, summary),
                         ),
-                        const SizedBox(height: AppSpacing.sm),
-                      ],
-                  ],
-                ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  SearchField(
+                    // A new field, empty, after the filters are cleared.
+                    key: ValueKey('batch.search.${state.clearCount}'),
+                    hint: i18n.searchBatches,
+                    onChanged: (q) => bloc.add(BatchListQueryChanged(q)),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  if (items.isEmpty)
+                    _NoMatches(onClear: () => bloc.add(const BatchListFiltersCleared()))
+                  else
+                    for (final batch in items) ...[
+                      BatchCard(
+                        batch: batch,
+                        onTap: () async {
+                          await context.push('/batches/${batch.id}');
+                          reload();
+                        },
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                    ],
+                ],
               ),
             );
           },

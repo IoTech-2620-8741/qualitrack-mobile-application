@@ -51,6 +51,7 @@ class AppLocalizations {
   String get noInformation => _t('noInformation');
   String get noResults => _t('noResults');
   String get filterAll => _t('filterAll');
+  String get filter => _t('filter');
   String get previous => _t('previous');
   String get next => _t('next');
   String pageOf(int page, int total) => _t('pageOf')
@@ -618,14 +619,11 @@ class AppLocalizations {
   String get noOpenAlertsShort => _t('noOpenAlertsShort');
   String get viewAll => _t('viewAll');
   String get viewDetail => _t('viewDetail');
-  String get filterAlerts => _t('filterAlerts');
   String showingFilter(String filter) => _t('showingFilter')
       .replaceAll('{filter}', filter);
   String ofTotal(int total) => _t('ofTotal')
       .replaceAll('{total}', '$total');
-  String get filterBatches => _t('filterBatches');
   String get searchAlerts => _t('searchAlerts');
-  String get filterEquipment => _t('filterEquipment');
   String get moreOperations => _t('moreOperations');
   String get moreAccount => _t('moreAccount');
   String get moreInventory => _t('moreInventory');
@@ -679,7 +677,6 @@ class AppLocalizations {
       .replaceAll('{value}', value);
   String homeBelowLimit(String value) => _t('homeBelowLimit')
       .replaceAll('{value}', value);
-  String get filterMaterials => _t('filterMaterials');
   String get batchCycle => _t('batchCycle');
   String get qaDecision => _t('qaDecision');
   String get traceMaterials => _t('traceMaterials');
@@ -700,6 +697,7 @@ const Map<String, String> _en = {
   'noInformation': 'No information available',
   'noResults': 'No results match the current filters',
   'filterAll': 'All',
+  'filter': 'Filter',
   'previous': 'Previous',
   'next': 'Next',
   'pageOf': 'Page {page} of {total}',
@@ -1189,12 +1187,9 @@ const Map<String, String> _en = {
   'noOpenAlertsShort': 'No open alerts',
   'viewAll': 'View all',
   'viewDetail': 'View detail',
-  'filterAlerts': 'Filter alerts',
   'showingFilter': 'Showing: {filter}',
   'ofTotal': 'of {total}',
-  'filterBatches': 'Filter batches',
   'searchAlerts': 'Search by variable, device or area',
-  'filterEquipment': 'Filter equipment',
   'moreOperations': 'Operations',
   'moreAccount': 'Account',
   'moreInventory': 'Inventory',
@@ -1236,7 +1231,6 @@ const Map<String, String> _en = {
   'homeAcknowledgedCountOne': '1 acknowledged',
   'homeAboveLimit': '{value} above the limit',
   'homeBelowLimit': '{value} below the limit',
-  'filterMaterials': 'Filter materials',
   'batchCycle': 'Batch cycle',
   'qaDecision': 'QA decision',
   'traceMaterials': 'Raw materials',
@@ -1257,6 +1251,7 @@ const Map<String, String> _es = {
   'noInformation': 'Sin información disponible',
   'noResults': 'No hay resultados para los filtros actuales',
   'filterAll': 'Todos',
+  'filter': 'Filtrar',
   'previous': 'Anterior',
   'next': 'Siguiente',
   'pageOf': 'Página {page} de {total}',
@@ -1746,12 +1741,9 @@ const Map<String, String> _es = {
   'noOpenAlertsShort': 'Sin alertas abiertas',
   'viewAll': 'Ver todas',
   'viewDetail': 'Ver detalle',
-  'filterAlerts': 'Filtrar alertas',
   'showingFilter': 'Mostrando: {filter}',
   'ofTotal': 'de {total}',
-  'filterBatches': 'Filtrar lotes',
   'searchAlerts': 'Buscar por variable, equipo o área',
-  'filterEquipment': 'Filtrar equipos',
   'moreOperations': 'Operación',
   'moreAccount': 'Cuenta',
   'moreInventory': 'Inventario',
@@ -1793,7 +1785,6 @@ const Map<String, String> _es = {
   'homeAcknowledgedCountOne': '1 en atención',
   'homeAboveLimit': '{value} sobre el límite',
   'homeBelowLimit': '{value} bajo el límite',
-  'filterMaterials': 'Filtrar materiales',
   'batchCycle': 'Ciclo del lote',
   'qaDecision': 'Decisión QA',
   'traceMaterials': 'Materias primas',

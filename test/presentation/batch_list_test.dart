@@ -83,12 +83,12 @@ void main() {
       expect(find.textContaining('units'), findsNothing);
     });
 
-    testWidgets('the FAB menu filters by status and lists each count', (tester) async {
+    testWidgets('the filter sheet filters by status and lists each count', (tester) async {
       final bloc = await pump(tester, loaded());
 
       expect(find.text('SHOWING: ALL'), findsOneWidget);
       expect(find.byType(FilterChip), findsNothing);
-      await tester.tap(find.byTooltip('Filter batches'));
+      await tester.tap(find.text('Filter'));
       await tester.pumpAndSettle();
       expect(find.bySemanticsLabel('Released, 1'), findsOneWidget);
       expect(tester.takeException(), isNull);

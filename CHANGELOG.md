@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - App (app): the launcher icon is the QualiTrack shield on a white background, adaptive on Android 8+ (the same icon as the test environment app).
 - Compliance & Alerting (compliance): the alerts use the same Spanish words as QualiTrack Web: «Registrar atención», «Sin atender» and «En atención».
 - Command Center (command-center): Home calls the pending and in-progress batches «Open batches» instead of «Awaiting QA release».
+- Common (common): the lists open their filters from a «Filter» button in the summary card, instead of a floating button that covered the last item.
 
 ### Fixed
 
