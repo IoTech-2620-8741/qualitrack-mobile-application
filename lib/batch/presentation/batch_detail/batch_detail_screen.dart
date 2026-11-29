@@ -10,6 +10,7 @@ import '../../../common/presentation/theme/app_typography.dart';
 import '../../../common/presentation/formatting/context_locale.dart';
 import '../../../common/presentation/formatting/formatters.dart';
 import '../../../common/presentation/i18n/app_localizations.dart';
+import '../../../common/presentation/labels.dart';
 import '../../../common/presentation/widgets/failure_message.dart';
 import '../../../common/presentation/widgets/layout_widgets.dart';
 import '../../../common/presentation/widgets/remote_state_view.dart';
@@ -193,7 +194,7 @@ class _GeneralTab extends StatelessWidget {
                   Expanded(
                     child: KeyValue(
                       label: i18n.quantity,
-                      value: '${Formatters.number(batch.quantity, locale)} ${batch.unit ?? ''}'.trim(),
+                      value: '${Formatters.number(batch.quantity, locale)} ${unitLabel(i18n, batch.unit, quantity: batch.quantity)}'.trim(),
                     ),
                   ),
                   Expanded(child: KeyValue(label: i18n.startDate, value: Formatters.rawDate(batch.startDate, locale))),
@@ -514,7 +515,7 @@ class _TraceabilityTab extends StatelessWidget {
                     ),
                 ].join('\n'),
                 trailing: Text(
-                  '${Formatters.number(u.quantityUsed, locale)} ${u.unit ?? ''}'.trim(),
+                  '${Formatters.number(u.quantityUsed, locale)} ${unitLabel(i18n, u.unit, quantity: u.quantityUsed)}'.trim(),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),

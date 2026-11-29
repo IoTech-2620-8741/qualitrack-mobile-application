@@ -20,6 +20,7 @@ import 'package:qualitrack_mobile/iam/application/session_controller.dart';
 import 'package:qualitrack_mobile/iam/domain/entities/onboarding_state.dart';
 import 'package:qualitrack_mobile/iam/domain/entities/onboarding_step.dart';
 import 'package:qualitrack_mobile/iam/presentation/bloc/change_password_bloc.dart';
+import 'package:qualitrack_mobile/iam/presentation/bloc/password_recovery_bloc.dart';
 import 'package:qualitrack_mobile/iam/presentation/bloc/sign_in_bloc.dart';
 import 'package:qualitrack_mobile/laboratory/api/index.dart';
 import 'package:qualitrack_mobile/laboratory/application/laboratory_facade_service.dart';
@@ -191,6 +192,49 @@ void main() {
         isA<ChangePasswordState>()
             .having((s) => s.status, 'status', ChangePasswordStatus.failure)
             .having((s) => s.failure?.message, 'message', 'The current password is incorrect'),
+      ],
+    );
+  });
+
+  group('PasswordRecoveryBloc', () {
+    blocTest<PasswordRecoveryBloc, PasswordRecoveryState>(
+      'asks for the code, then resets the password',
+      build: () {
+        final iam = MockIamRepository();
+        when(() => iam.requestPasswordRecovery(account: 'ana')).thenAnswer((_) async => 15);
+        when(() => iam.resetPassword(account: 'ana', code: '123456', newPassword: 'nueva1234'))
+            .thenAnswer((_) async => 'ana');
+        return PasswordRecoveryBloc(iamService: IamFacadeService(repository: iam));
+      },
+      act: (bloc) async {
+        bloc.add(const PasswordRecoveryRequested(account: 'ana'));
+        await Future<void>.delayed(Duration.zero);
+        bloc.add(const PasswordResetSubmitted(code: '123456', newPassword: 'nueva1234'));
+      },
+      expect: () => const [
+        PasswordRecoveryState(submitting: true, account: 'ana'),
+        PasswordRecoveryState(step: PasswordRecoveryStep.reset, account: 'ana', codeValidityMinutes: 15),
+        PasswordRecoveryState(step: PasswordRecoveryStep.reset, submitting: true, account: 'ana', codeValidityMinutes: 15),
+        PasswordRecoveryState(step: PasswordRecoveryStep.done, account: 'ana', codeValidityMinutes: 15),
+      ],
+    );
+
+    blocTest<PasswordRecoveryBloc, PasswordRecoveryState>(
+      'stays on the step and shows the error when the code is wrong',
+      build: () {
+        final iam = MockIamRepository();
+        when(() => iam.resetPassword(account: 'ana', code: '000000', newPassword: 'nueva1234'))
+            .thenThrow(const BadRequestFailure(message: 'The verification code is not valid or has expired'));
+        return PasswordRecoveryBloc(iamService: IamFacadeService(repository: iam));
+      },
+      seed: () => const PasswordRecoveryState(step: PasswordRecoveryStep.reset, account: 'ana', codeValidityMinutes: 15),
+      act: (bloc) => bloc.add(const PasswordResetSubmitted(code: '000000', newPassword: 'nueva1234')),
+      skip: 1,
+      expect: () => [
+        isA<PasswordRecoveryState>()
+            .having((s) => s.step, 'step', PasswordRecoveryStep.reset)
+            .having((s) => s.submitting, 'submitting', false)
+            .having((s) => s.failure, 'failure', isA<BadRequestFailure>()),
       ],
     );
   });

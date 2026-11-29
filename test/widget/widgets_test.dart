@@ -1,10 +1,13 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:qualitrack_mobile/compliance/domain/entities/alert_severity.dart';
 import 'package:qualitrack_mobile/compliance/domain/entities/alert_status.dart';
+import 'package:qualitrack_mobile/compliance/domain/entities/deviation_alert.dart';
 import 'package:qualitrack_mobile/compliance/presentation/bloc/alert_detail_bloc.dart';
 import 'package:qualitrack_mobile/compliance/presentation/bloc/alerts_bloc.dart';
 import 'package:qualitrack_mobile/compliance/presentation/bloc/notifications_bloc.dart';
@@ -21,8 +24,10 @@ import 'package:qualitrack_mobile/common/presentation/labels.dart';
 import 'package:qualitrack_mobile/common/presentation/widgets/range_bar.dart';
 import 'package:qualitrack_mobile/common/presentation/widgets/status_badge.dart';
 import 'package:qualitrack_mobile/iam/presentation/bloc/change_password_bloc.dart';
+import 'package:qualitrack_mobile/iam/presentation/bloc/password_recovery_bloc.dart';
 import 'package:qualitrack_mobile/iam/presentation/bloc/sign_in_bloc.dart';
 import 'package:qualitrack_mobile/iam/presentation/screens/change_password_screen.dart';
+import 'package:qualitrack_mobile/iam/presentation/screens/password_recovery_screen.dart';
 import 'package:qualitrack_mobile/iam/presentation/screens/sign_in_screen.dart';
 import 'package:qualitrack_mobile/common/domain/failure.dart';
 import 'package:qualitrack_mobile/common/presentation/i18n/app_localizations.dart';
@@ -42,6 +47,9 @@ import '../helpers/pump_app.dart';
 
 class MockSignInBloc extends MockBloc<SignInEvent, SignInState> implements SignInBloc {}
 
+class MockPasswordRecoveryBloc extends MockBloc<PasswordRecoveryEvent, PasswordRecoveryState>
+    implements PasswordRecoveryBloc {}
+
 class MockChangePasswordBloc extends MockBloc<PasswordChangeSubmitted, ChangePasswordState>
     implements ChangePasswordBloc {}
 
@@ -55,6 +63,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(const SignInSubmitted(username: '', password: ''));
     registerFallbackValue(const PasswordChangeSubmitted(currentPassword: '', newPassword: ''));
+    registerFallbackValue(const PasswordRecoveryRequested(account: ''));
     registerFallbackValue(const AlertsRequested());
     registerFallbackValue(const AlertDetailRequested());
   });
@@ -110,6 +119,131 @@ void main() {
       await tester.pump();
       expect(find.text('Iniciar sesión'), findsWidgets);
       expect(find.text('Usuario'), findsOneWidget);
+    });
+
+    testWidgets('offers to recover the password and opens the recovery screen', (tester) async {
+      final recovery = MockPasswordRecoveryBloc();
+      when(() => recovery.state).thenReturn(const PasswordRecoveryState());
+      final router = GoRouter(
+        initialLocation: '/sign-in',
+        routes: [
+          GoRoute(
+            path: '/sign-in',
+            builder: (context, state) => BlocProvider<SignInBloc>.value(value: bloc, child: const SignInScreen()),
+          ),
+          GoRoute(
+            path: '/password-recovery',
+            builder: (context, state) =>
+                BlocProvider<PasswordRecoveryBloc>.value(value: recovery, child: const PasswordRecoveryScreen()),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpLocalizedRouter(router, size: const Size(360, 800));
+
+      await tester.tap(find.text('Forgot your password?'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PasswordRecoveryScreen), findsOneWidget);
+    });
+  });
+
+  group('Password recovery', () {
+    late MockPasswordRecoveryBloc bloc;
+
+    setUp(() => bloc = MockPasswordRecoveryBloc());
+
+    Future<void> pump(WidgetTester tester, {Locale locale = const Locale('en')}) => tester.pumpLocalized(
+      BlocProvider<PasswordRecoveryBloc>.value(value: bloc, child: const PasswordRecoveryScreen()),
+      locale: locale,
+    );
+
+    testWidgets('asks for the account and sends it', (tester) async {
+      when(() => bloc.state).thenReturn(const PasswordRecoveryState());
+      await pump(tester);
+
+      await tester.enterText(find.byKey(const Key('recovery.account')), 'ana@lab.test');
+      await tester.tap(find.byKey(const Key('recovery.send')));
+      await tester.pump();
+      verify(() => bloc.add(const PasswordRecoveryRequested(account: 'ana@lab.test'))).called(1);
+    });
+
+    testWidgets('says neutrally where the code went and asks for its 6 digits', (tester) async {
+      when(() => bloc.state).thenReturn(
+        const PasswordRecoveryState(step: PasswordRecoveryStep.reset, account: 'ana@lab.test', codeValidityMinutes: 15),
+      );
+      await pump(tester, locale: const Locale('es'));
+
+      expect(
+        find.text('Si la cuenta ana@lab.test tiene correo, te enviamos un código de 6 dígitos. Vence en 15 minutos.'),
+        findsOneWidget,
+      );
+      final code = tester.widget<TextField>(
+        find.descendant(of: find.byKey(const Key('recovery.code')), matching: find.byType(TextField)),
+      );
+      expect(code.maxLength, 6);
+      expect(code.keyboardType, TextInputType.number);
+    });
+
+    testWidgets('a wrong or expired code shows a translated error on the same step', (tester) async {
+      when(() => bloc.state).thenReturn(
+        const PasswordRecoveryState(
+          step: PasswordRecoveryStep.reset,
+          account: 'ana',
+          codeValidityMinutes: 15,
+          failure: BadRequestFailure(message: 'The verification code is not valid or has expired'),
+        ),
+      );
+      await pump(tester, locale: const Locale('es'));
+
+      expect(find.text('El código no es válido o venció. Revísalo o pide uno nuevo.'), findsOneWidget);
+      expect(find.byKey(const Key('recovery.code')), findsOneWidget);
+    });
+
+    testWidgets('once the password is changed it goes back to sign in and says so', (tester) async {
+      whenListen(
+        bloc,
+        Stream.fromIterable(const [
+          PasswordRecoveryState(step: PasswordRecoveryStep.done, account: 'ana', codeValidityMinutes: 15),
+        ]),
+        initialState: const PasswordRecoveryState(step: PasswordRecoveryStep.reset, account: 'ana', codeValidityMinutes: 15),
+      );
+      final router = GoRouter(
+        initialLocation: '/password-recovery',
+        routes: [
+          GoRoute(path: '/sign-in', builder: (context, state) => const Scaffold(body: Text('sign in'))),
+          GoRoute(
+            path: '/password-recovery',
+            builder: (context, state) =>
+                BlocProvider<PasswordRecoveryBloc>.value(value: bloc, child: const PasswordRecoveryScreen()),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpLocalizedRouter(router);
+      await tester.pumpAndSettle();
+
+      expect(find.text('sign in'), findsOneWidget);
+      expect(find.text('Your password was changed. Sign in with the new one.'), findsOneWidget);
+    });
+
+    testWidgets('sends the code and the new password only when both are valid', (tester) async {
+      when(() => bloc.state).thenReturn(
+        const PasswordRecoveryState(step: PasswordRecoveryStep.reset, account: 'ana', codeValidityMinutes: 15),
+      );
+      await pump(tester);
+
+      await tester.enterText(find.byKey(const Key('recovery.code')), '123');
+      await tester.enterText(find.byKey(const Key('recovery.newPassword')), 'short');
+      await tester.tap(find.byKey(const Key('recovery.reset')));
+      await tester.pump();
+      expect(find.text('Enter the 6 digits of the code'), findsOneWidget);
+      verifyNever(() => bloc.add(any()));
+
+      await tester.enterText(find.byKey(const Key('recovery.code')), '123456');
+      await tester.enterText(find.byKey(const Key('recovery.newPassword')), 'nueva1234');
+      await tester.tap(find.byKey(const Key('recovery.reset')));
+      await tester.pump();
+      verify(() => bloc.add(const PasswordResetSubmitted(code: '123456', newPassword: 'nueva1234'))).called(1);
     });
   });
 
@@ -172,6 +306,12 @@ void main() {
 
       expect(equipmentFixture().typeLabel(context.i18n), 'Container monitor');
       expect(equipmentFixture(deviceType: null).typeLabel(context.i18n), 'Chamber');
+      expect(equipmentFixture(deviceType: null, type: 'HPLC System').typeLabel(context.i18n), 'HPLC System');
+      expect(unitLabel(context.i18n, 'UNITS'), 'units');
+      expect(unitLabel(context.i18n, 'units', quantity: 1), 'unit');
+      expect(unitLabel(context.i18n, 'kg', quantity: 1), 'kg');
+      expect(unitLabel(context.i18n, null), '');
+      expect(equipmentTypeLabel(context.i18n, 'Spectrometer'), 'Spectrometer');
       expect(
         rangeText(
           context,
@@ -292,6 +432,25 @@ void main() {
       expect(relativeTime(context, now.subtract(const Duration(days: 2)), now: now), isNot(startsWith('Hace')));
       expect(relativeTime(context, null, now: now), '—');
     });
+
+    testWidgets('elapsedPhrase counts minutes, hours and days', (tester) async {
+      late AppLocalizations i18n;
+      await tester.pumpLocalized(
+        Builder(
+          builder: (c) {
+            i18n = AppLocalizations.of(c);
+            return const SizedBox();
+          },
+        ),
+      );
+      final now = DateTime(2026, 11, 23, 12);
+      expect(elapsedPhrase(i18n, DateTime(2026, 11, 23, 11, 30), now: now), '30 min');
+      expect(elapsedPhrase(i18n, DateTime(2026, 11, 23, 2), now: now), '10 h');
+      expect(elapsedPhrase(i18n, DateTime(2026, 11, 22), now: now), '1 day');
+      expect(elapsedPhrase(i18n, DateTime(2026, 10, 5), now: now), '49 days');
+      // Under a minute, or a device clock ahead of the phone, still reads as a minute.
+      expect(elapsedPhrase(i18n, now.add(const Duration(seconds: 30)), now: now), '1 min');
+    });
   });
 
   group('Alerts', () {
@@ -374,7 +533,7 @@ void main() {
       expect(find.text('SHOWING: OPEN'), findsOneWidget);
       expect(find.text('Resolved'), findsNothing);
 
-      await tester.tap(find.byTooltip('Filter alerts'));
+      await tester.tap(find.text('Filter'));
       await tester.pumpAndSettle();
       expect(find.text('Resolved'), findsOneWidget);
       expect(find.bySemanticsLabel('Resolved, 1'), findsOneWidget);
@@ -384,6 +543,31 @@ void main() {
       await tester.pumpAndSettle();
       verify(() => bloc.add(const AlertsFilterChanged(AlertFilter.resolved))).called(1);
       expect(find.text('Resolved'), findsNothing);
+    });
+
+    testWidgets('the summary shows the whole filter name beside the Filter button in Spanish at 375 dp', (tester) async {
+      await bell.refresh();
+      final bloc = MockAlertsBloc();
+      when(() => bloc.state).thenReturn(
+        AlertsState(
+          filter: AlertFilter.critical,
+          remote: RemoteState(
+            status: ViewStatus.success,
+            data: AlertsData(alerts: [alertFixture(id: 1)], deviceNames: const {}, environmentNames: const {}),
+          ),
+        ),
+      );
+
+      await tester.pumpLocalized(
+        BlocProvider<AlertsBloc>.value(value: bloc, child: const AlertsScreen()),
+        locale: const Locale('es'),
+        size: const Size(375, 812),
+      );
+
+      final label = find.text('MOSTRANDO: CRÍTICAS ABIERTAS');
+      expect(label, findsOneWidget);
+      final paragraph = tester.renderObject<RenderParagraph>(find.descendant(of: label, matching: find.byType(RichText)));
+      expect(paragraph.didExceedMaxLines, isFalse);
     });
 
     testWidgets('the variable buttons narrow the list and its counts to one variable', (tester) async {
@@ -512,6 +696,45 @@ void main() {
       expect(find.textContaining('Limit'), findsNothing);
       expect(find.bySemanticsLabel(RegExp('Limit')), findsNothing);
     });
+
+    testWidgets('an alert card says what its count counts', (tester) async {
+      await tester.pumpLocalized(Scaffold(body: AlertCard(alert: alertFixture(deviationCount: 5))));
+
+      expect(find.text('5 deviations'), findsOneWidget);
+    });
+
+    testWidgets('an alert card gives its location two lines', (tester) async {
+      await tester.pumpLocalized(
+        Scaffold(
+          body: AlertCard(
+            alert: alertFixture(),
+            deviceName: 'Contenedor PT-B1',
+            environmentName: 'Almacén de producto terminado',
+          ),
+        ),
+      );
+
+      expect(tester.widget<Text>(find.text('Contenedor PT-B1 · Almacén de producto terminado')).maxLines, 2);
+    });
+
+    testWidgets('an alert card fits in Spanish at text scale 1.3', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpLocalized(
+        Scaffold(
+          body: AlertCard(
+            alert: alertFixture(deviationCount: 12),
+            deviceName: 'Contenedor PT-B1',
+            environmentName: 'Almacén de producto terminado',
+            threshold: range,
+          ),
+        ),
+        locale: const Locale('es'),
+        size: const Size(375, 812),
+      );
+
+      expect(tester.takeException(), isNull);
+    });
   });
 
   group('Alert detail', () {
@@ -608,6 +831,53 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.textContaining('Auditors consult alerts'), findsOneWidget);
+    });
+
+    AlertDetailState detailOf(DeviationAlert alert) => AlertDetailState(
+      alert: RemoteState(status: ViewStatus.success, data: alert),
+      context: const AlertContext(deviceName: 'Stability Chamber', environmentName: 'Cold storage'),
+    );
+
+    testWidgets('the alert detail header says how long the alert is open, not its latest deviation', (tester) async {
+      when(() => bloc.state).thenReturn(
+        detailOf(alertFixture(lastDetectedAt: DateTime.utc(2026, 6, 15, 9), deviationCount: 3, lastRecordedValue: 31.5)),
+      );
+      await pump(tester, canAttend: true);
+
+      expect(find.textContaining('Open for '), findsOneWidget);
+      // The latest deviation is told once, in the technical inspection.
+      expect(find.textContaining('Last deviation: '), findsNothing);
+    });
+
+    testWidgets('a resolved alert does not say how long it is open', (tester) async {
+      when(() => bloc.state).thenReturn(detailOf(alertFixture(status: AlertStatus.resolved)));
+      await pump(tester, canAttend: true);
+
+      expect(find.textContaining('Open for '), findsNothing);
+    });
+
+    testWidgets('uses the Web vocabulary for alerts in Spanish', (tester) async {
+      await tester.pumpLocalized(Scaffold(body: AlertCard(alert: alertFixture())), locale: const Locale('es'));
+      expect(find.text('Sin atender'), findsOneWidget);
+
+      await tester.pumpLocalized(
+        BlocProvider<AlertDetailBloc>.value(value: bloc, child: const AlertDetailScreen(canAttend: true, currentUserId: 42)),
+        locale: const Locale('es'),
+        size: const Size(390, 844),
+      );
+      expect(find.text('Registrar atención'), findsOneWidget);
+    });
+
+    testWidgets('the alert detail fits in Spanish at text scale 1.3', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpLocalized(
+        BlocProvider<AlertDetailBloc>.value(value: bloc, child: const AlertDetailScreen(canAttend: true, currentUserId: 42)),
+        locale: const Locale('es'),
+        size: const Size(375, 812),
+      );
+
+      expect(tester.takeException(), isNull);
     });
   });
 

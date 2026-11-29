@@ -52,7 +52,7 @@ class InventoryMaterialCard extends StatelessWidget {
                       children: [
                         Text(
                           material.name,
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                         ),
@@ -65,10 +65,11 @@ class InventoryMaterialCard extends StatelessWidget {
                           ),
                           style: theme.textTheme.bodySmall,
                         ),
+                        const SizedBox(height: AppSpacing.xs),
+                        StatusBadge(label: material.stockLabel(i18n), tone: material.stockTone),
                       ],
                     ),
                   ),
-                  StatusBadge(label: material.stockLabel(i18n), tone: material.stockTone),
                   const Icon(Icons.chevron_right, color: AppColors.textMuted),
                 ],
               ),

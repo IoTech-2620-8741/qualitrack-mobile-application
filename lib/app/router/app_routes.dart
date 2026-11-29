@@ -4,6 +4,7 @@ abstract final class AppRoutes {
   static const String signIn = '/sign-in';
   static const String setupRequired = '/setup-required';
   static const String changePassword = '/change-password';
+  static const String passwordRecovery = '/password-recovery';
 
   static const String home = '/home';
   static const String telemetry = '/telemetry';
@@ -23,5 +24,5 @@ abstract final class AppRoutes {
   static const String profileNotifications = '/profile/notifications';
   static const String about = '/about';
 
-  static const Set<String> public = {splash, signIn, setupRequired, changePassword};
+  static const Set<String> public = {splash, signIn, setupRequired, changePassword, passwordRecovery};
 }

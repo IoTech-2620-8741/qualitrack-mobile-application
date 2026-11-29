@@ -51,6 +51,7 @@ class AppLocalizations {
   String get noInformation => _t('noInformation');
   String get noResults => _t('noResults');
   String get filterAll => _t('filterAll');
+  String get filter => _t('filter');
   String get previous => _t('previous');
   String get next => _t('next');
   String pageOf(int page, int total) => _t('pageOf')
@@ -100,6 +101,13 @@ class AppLocalizations {
       .replaceAll('{count}', '$count');
   String timeHoursAgo(int count) => _t('timeHoursAgo')
       .replaceAll('{count}', '$count');
+  String elapsedMinutes(int count) => _t('elapsedMinutes')
+      .replaceAll('{count}', '$count');
+  String elapsedHours(int count) => _t('elapsedHours')
+      .replaceAll('{count}', '$count');
+  String elapsedDays(int count) => _t('elapsedDays')
+      .replaceAll('{count}', '$count');
+  String get elapsedDaysOne => _t('elapsedDaysOne');
   String get updatedJustNow => _t('updatedJustNow');
   String updatedMinutesAgo(int count) => _t('updatedMinutesAgo')
       .replaceAll('{count}', '$count');
@@ -135,6 +143,21 @@ class AppLocalizations {
   String get password => _t('password');
   String get passwordHint => _t('passwordHint');
   String get passwordRequired => _t('passwordRequired');
+  String get forgotPassword => _t('forgotPassword');
+  String get passwordRecoveryTitle => _t('passwordRecoveryTitle');
+  String recoveryStep(int step) => _t('recoveryStep')
+      .replaceAll('{step}', '$step');
+  String get recoveryAccount => _t('recoveryAccount');
+  String get sendRecoveryCode => _t('sendRecoveryCode');
+  String recoveryCodeSent(String account, int minutes) => _t('recoveryCodeSent')
+      .replaceAll('{account}', account)
+      .replaceAll('{minutes}', '$minutes');
+  String get recoveryCode => _t('recoveryCode');
+  String get recoveryCodeInvalid => _t('recoveryCodeInvalid');
+  String get recoveryCodeRejected => _t('recoveryCodeRejected');
+  String get resetPassword => _t('resetPassword');
+  String get passwordResetDone => _t('passwordResetDone');
+  String get backToSignIn => _t('backToSignIn');
   String get showPassword => _t('showPassword');
   String get hidePassword => _t('hidePassword');
   String get signIn => _t('signIn');
@@ -276,7 +299,6 @@ class AppLocalizations {
   String get batchReleased => _t('batchReleased');
   String get batchRejected => _t('batchRejected');
   String get product => _t('product');
-  String get awaitingQaRelease => _t('awaitingQaRelease');
   String get batchDetail => _t('batchDetail');
   String get rawMaterialsUsed => _t('rawMaterialsUsed');
   String get traceability => _t('traceability');
@@ -394,6 +416,8 @@ class AppLocalizations {
   String get deviations24h => _t('deviations24h');
   String deviationsCount(int count) => _t('deviationsCount')
       .replaceAll('{count}', '$count');
+  String alertOpenFor(String elapsed) => _t('alertOpenFor')
+      .replaceAll('{elapsed}', elapsed);
   String get deviationsCountOne => _t('deviationsCountOne');
   String get deviationsLabel => _t('deviationsLabel');
   String get deviceIdentifier => _t('deviceIdentifier');
@@ -447,6 +471,16 @@ class AppLocalizations {
   String get movementReview => _t('movementReview');
   String get movementStorage => _t('movementStorage');
   String get neverCommunicated => _t('neverCommunicated');
+  String get unitUnits => _t('unitUnits');
+  String get unitUnitsOne => _t('unitUnitsOne');
+  String get equipmentTypeAutoclave => _t('equipmentTypeAutoclave');
+  String get equipmentTypeCentrifuge => _t('equipmentTypeCentrifuge');
+  String get equipmentTypeIncubator => _t('equipmentTypeIncubator');
+  String get equipmentTypeMixer => _t('equipmentTypeMixer');
+  String get equipmentTypeRefrigerator => _t('equipmentTypeRefrigerator');
+  String get equipmentTypeHplc => _t('equipmentTypeHplc');
+  String deviceSilentFor(String elapsed) => _t('deviceSilentFor')
+      .replaceAll('{elapsed}', elapsed);
   String get newPassword => _t('newPassword');
   String get noAutomaticActions => _t('noAutomaticActions');
   String get noBatchesUsedIt => _t('noBatchesUsedIt');
@@ -600,14 +634,11 @@ class AppLocalizations {
   String get noOpenAlertsShort => _t('noOpenAlertsShort');
   String get viewAll => _t('viewAll');
   String get viewDetail => _t('viewDetail');
-  String get filterAlerts => _t('filterAlerts');
   String showingFilter(String filter) => _t('showingFilter')
       .replaceAll('{filter}', filter);
   String ofTotal(int total) => _t('ofTotal')
       .replaceAll('{total}', '$total');
-  String get filterBatches => _t('filterBatches');
   String get searchAlerts => _t('searchAlerts');
-  String get filterEquipment => _t('filterEquipment');
   String get moreOperations => _t('moreOperations');
   String get moreAccount => _t('moreAccount');
   String get moreInventory => _t('moreInventory');
@@ -639,6 +670,8 @@ class AppLocalizations {
       .replaceAll('{unresolved}', '$unresolved');
   String homeDevicesToReview(int count) => _t('homeDevicesToReview')
       .replaceAll('{count}', '$count');
+  String get devicesReviewHint => _t('devicesReviewHint');
+  String get homeBatchesOpen => _t('homeBatchesOpen');
   String homeBatchesDetail(int pending, int inProgress) => _t('homeBatchesDetail')
       .replaceAll('{pending}', '$pending')
       .replaceAll('{inProgress}', '$inProgress');
@@ -659,7 +692,6 @@ class AppLocalizations {
       .replaceAll('{value}', value);
   String homeBelowLimit(String value) => _t('homeBelowLimit')
       .replaceAll('{value}', value);
-  String get filterMaterials => _t('filterMaterials');
   String get batchCycle => _t('batchCycle');
   String get qaDecision => _t('qaDecision');
   String get traceMaterials => _t('traceMaterials');
@@ -680,6 +712,7 @@ const Map<String, String> _en = {
   'noInformation': 'No information available',
   'noResults': 'No results match the current filters',
   'filterAll': 'All',
+  'filter': 'Filter',
   'previous': 'Previous',
   'next': 'Next',
   'pageOf': 'Page {page} of {total}',
@@ -725,6 +758,10 @@ const Map<String, String> _en = {
   'timeJustNow': 'Just now',
   'timeMinutesAgo': '{count} min ago',
   'timeHoursAgo': '{count} h ago',
+  'elapsedMinutes': '{count} min',
+  'elapsedHours': '{count} h',
+  'elapsedDays': '{count} days',
+  'elapsedDaysOne': '1 day',
   'updatedJustNow': 'Updated just now',
   'updatedMinutesAgo': 'Updated {count} min ago',
   'updatedHoursAgo': 'Updated {count} h ago',
@@ -757,6 +794,18 @@ const Map<String, String> _en = {
   'password': 'Password',
   'passwordHint': 'Your password',
   'passwordRequired': 'Password is required',
+  'forgotPassword': 'Forgot your password?',
+  'passwordRecoveryTitle': 'Recover password',
+  'recoveryStep': 'Step {step} of 2',
+  'recoveryAccount': 'Username or e-mail',
+  'sendRecoveryCode': 'Send code',
+  'recoveryCodeSent': 'If the account {account} has an e-mail, we sent it a 6-digit code. It expires in {minutes} minutes.',
+  'recoveryCode': 'Verification code',
+  'recoveryCodeInvalid': 'Enter the 6 digits of the code',
+  'recoveryCodeRejected': 'The code is not valid or has expired. Check it or ask for a new one.',
+  'resetPassword': 'Change password',
+  'passwordResetDone': 'Your password was changed. Sign in with the new one.',
+  'backToSignIn': 'Back to sign in',
   'showPassword': 'Show password',
   'hidePassword': 'Hide password',
   'signIn': 'Sign In',
@@ -878,13 +927,12 @@ const Map<String, String> _en = {
   'batchesTitle': 'Production Batches',
   'batchesSubtitle': 'Traceability and quality control of production cycles',
   'batchesEmpty': 'No production batches have been registered in QualiTrack Web yet.',
-  'searchBatches': 'Search by batch number or product',
+  'searchBatches': 'Search batch or product',
   'batchPending': 'Pending',
   'batchInProgress': 'In progress',
   'batchReleased': 'Released',
   'batchRejected': 'Rejected',
   'product': 'Product',
-  'awaitingQaRelease': 'Awaiting QA release',
   'batchDetail': 'Batch detail',
   'rawMaterialsUsed': 'Raw materials used',
   'traceability': 'Traceability',
@@ -991,6 +1039,7 @@ const Map<String, String> _en = {
   'deviationIndicators7d': 'Deviation indicators (7 days)',
   'deviations24h': 'Deviations (24 h)',
   'deviationsCount': '{count} deviations',
+  'alertOpenFor': 'Open for {elapsed}',
   'deviationsCountOne': '1 deviation',
   'deviationsLabel': 'Deviations',
   'deviceIdentifier': 'Device identifier',
@@ -1042,6 +1091,15 @@ const Map<String, String> _en = {
   'movementReview': 'Review',
   'movementStorage': 'Storage',
   'neverCommunicated': 'Never',
+  'unitUnits': 'units',
+  'unitUnitsOne': 'unit',
+  'equipmentTypeAutoclave': 'Autoclave',
+  'equipmentTypeCentrifuge': 'Centrifuge',
+  'equipmentTypeIncubator': 'Incubator',
+  'equipmentTypeMixer': 'Mixer',
+  'equipmentTypeRefrigerator': 'Refrigerator',
+  'equipmentTypeHplc': 'HPLC System',
+  'deviceSilentFor': 'No communication for {elapsed}',
   'newPassword': 'New password',
   'noAutomaticActions': 'No automatic actions in the last 24 hours.',
   'noBatchesUsedIt': 'No batch has used this material.',
@@ -1156,12 +1214,9 @@ const Map<String, String> _en = {
   'noOpenAlertsShort': 'No open alerts',
   'viewAll': 'View all',
   'viewDetail': 'View detail',
-  'filterAlerts': 'Filter alerts',
   'showingFilter': 'Showing: {filter}',
   'ofTotal': 'of {total}',
-  'filterBatches': 'Filter batches',
   'searchAlerts': 'Search by variable, device or area',
-  'filterEquipment': 'Filter equipment',
   'moreOperations': 'Operations',
   'moreAccount': 'Account',
   'moreInventory': 'Inventory',
@@ -1188,6 +1243,8 @@ const Map<String, String> _en = {
   'homeAlertsDetail': '{unresolved} unresolved · {acknowledged} acknowledged',
   'homeAlertsDetailOneAcknowledged': '{unresolved} unresolved · 1 acknowledged',
   'homeDevicesToReview': '{count} to review',
+  'devicesReviewHint': 'Check that they are on and connected',
+  'homeBatchesOpen': 'Open batches',
   'homeBatchesDetail': '{pending} pending · {inProgress} in progress',
   'homeBatchesDetailOnePending': '1 pending · {inProgress} in progress',
   'homeBatchesInProgress': 'Batches in progress',
@@ -1201,7 +1258,6 @@ const Map<String, String> _en = {
   'homeAcknowledgedCountOne': '1 acknowledged',
   'homeAboveLimit': '{value} above the limit',
   'homeBelowLimit': '{value} below the limit',
-  'filterMaterials': 'Filter materials',
   'batchCycle': 'Batch cycle',
   'qaDecision': 'QA decision',
   'traceMaterials': 'Raw materials',
@@ -1222,6 +1278,7 @@ const Map<String, String> _es = {
   'noInformation': 'Sin información disponible',
   'noResults': 'No hay resultados para los filtros actuales',
   'filterAll': 'Todos',
+  'filter': 'Filtrar',
   'previous': 'Anterior',
   'next': 'Siguiente',
   'pageOf': 'Página {page} de {total}',
@@ -1267,6 +1324,10 @@ const Map<String, String> _es = {
   'timeJustNow': 'Hace un momento',
   'timeMinutesAgo': 'Hace {count} min',
   'timeHoursAgo': 'Hace {count} h',
+  'elapsedMinutes': '{count} min',
+  'elapsedHours': '{count} h',
+  'elapsedDays': '{count} días',
+  'elapsedDaysOne': '1 día',
   'updatedJustNow': 'Actualizado ahora',
   'updatedMinutesAgo': 'Actualizado hace {count} min',
   'updatedHoursAgo': 'Actualizado hace {count} h',
@@ -1299,6 +1360,18 @@ const Map<String, String> _es = {
   'password': 'Contraseña',
   'passwordHint': 'Tu contraseña',
   'passwordRequired': 'La contraseña es obligatoria',
+  'forgotPassword': '¿Olvidaste tu contraseña?',
+  'passwordRecoveryTitle': 'Recuperar contraseña',
+  'recoveryStep': 'Paso {step} de 2',
+  'recoveryAccount': 'Usuario o correo',
+  'sendRecoveryCode': 'Enviar código',
+  'recoveryCodeSent': 'Si la cuenta {account} tiene correo, te enviamos un código de 6 dígitos. Vence en {minutes} minutos.',
+  'recoveryCode': 'Código de verificación',
+  'recoveryCodeInvalid': 'Ingresa los 6 dígitos del código',
+  'recoveryCodeRejected': 'El código no es válido o venció. Revísalo o pide uno nuevo.',
+  'resetPassword': 'Cambiar contraseña',
+  'passwordResetDone': 'Tu contraseña se cambió. Inicia sesión con la nueva.',
+  'backToSignIn': 'Volver a iniciar sesión',
   'showPassword': 'Mostrar contraseña',
   'hidePassword': 'Ocultar contraseña',
   'signIn': 'Iniciar sesión',
@@ -1389,8 +1462,8 @@ const Map<String, String> _es = {
   'alertsEmptyTitle': 'Sin alertas de desviación',
   'alertsEmptyMessage': 'Todos los parámetros monitoreados están dentro de los límites.',
   'criticalOpen': 'Críticas abiertas',
-  'alertUnresolved': 'Sin resolver',
-  'alertAcknowledged': 'Reconocida',
+  'alertUnresolved': 'Sin atender',
+  'alertAcknowledged': 'En atención',
   'alertResolved': 'Resuelta',
   'severity': 'Severidad',
   'severityLow': 'Baja',
@@ -1404,29 +1477,28 @@ const Map<String, String> _es = {
   'technicalInspection': 'Inspección técnica',
   'thresholdValue': 'Valor umbral',
   'alertLimitValue': 'Límite {value}',
-  'acknowledgedBy': 'Reconocida por',
+  'acknowledgedBy': 'En atención por',
   'resolvedBy': 'Resuelta por',
   'resolutionNotes': 'Notas de resolución',
   'resolutionNotesHint': 'Describe la acción correctiva y su verificación',
   'resolutionNotesRequired': 'Las notas de resolución son obligatorias',
   'reviewRestricted': 'Solo el responsable de calidad libera o rechaza lotes.',
-  'acknowledge': 'Reconocer',
-  'acknowledgeAlert': 'Reconocer alerta',
+  'acknowledge': 'Registrar atención',
+  'acknowledgeAlert': 'Registrar atención',
   'acknowledgeConfirm': 'Confirma que revisaste esta desviación.',
   'markAsResolved': 'Marcar como resuelta',
   'resolveConfirm': 'La alerta se cerrará con tus notas de resolución.',
-  'alertAcknowledgedMessage': 'Alerta reconocida',
+  'alertAcknowledgedMessage': 'Atención registrada',
   'alertResolvedMessage': 'Alerta resuelta',
   'batchesTitle': 'Lotes de Producción',
   'batchesSubtitle': 'Trazabilidad y control de calidad de los ciclos de producción',
   'batchesEmpty': 'Aún no se han registrado lotes de producción en QualiTrack Web.',
-  'searchBatches': 'Buscar por número de lote o producto',
+  'searchBatches': 'Buscar lote o producto',
   'batchPending': 'Pendiente',
   'batchInProgress': 'En proceso',
   'batchReleased': 'Liberado',
   'batchRejected': 'Rechazado',
   'product': 'Producto',
-  'awaitingQaRelease': 'En espera de QA',
   'batchDetail': 'Detalle del lote',
   'rawMaterialsUsed': 'Materias primas usadas',
   'traceability': 'Trazabilidad',
@@ -1533,6 +1605,7 @@ const Map<String, String> _es = {
   'deviationIndicators7d': 'Indicadores de desviaciones (7 días)',
   'deviations24h': 'Desviaciones (24 h)',
   'deviationsCount': '{count} desviaciones',
+  'alertOpenFor': 'Abierta hace {elapsed}',
   'deviationsCountOne': '1 desviación',
   'deviationsLabel': 'Desviaciones',
   'deviceIdentifier': 'Identificador del dispositivo',
@@ -1584,6 +1657,15 @@ const Map<String, String> _es = {
   'movementReview': 'Revisión',
   'movementStorage': 'Almacenamiento',
   'neverCommunicated': 'Nunca',
+  'unitUnits': 'unidades',
+  'unitUnitsOne': 'unidad',
+  'equipmentTypeAutoclave': 'Autoclave',
+  'equipmentTypeCentrifuge': 'Centrífuga',
+  'equipmentTypeIncubator': 'Incubadora',
+  'equipmentTypeMixer': 'Mezcladora',
+  'equipmentTypeRefrigerator': 'Refrigerador',
+  'equipmentTypeHplc': 'Sistema HPLC',
+  'deviceSilentFor': 'Sin comunicarse hace {elapsed}',
   'newPassword': 'Nueva contraseña',
   'noAutomaticActions': 'Sin acciones automáticas en las últimas 24 horas.',
   'noBatchesUsedIt': 'Ningún lote ha usado este material.',
@@ -1689,7 +1771,7 @@ const Map<String, String> _es = {
   'copySignatureHash': 'Copiar huella',
   'signatureHashCopied': 'Huella copiada',
   'clearSearch': 'Borrar búsqueda',
-  'tabMaintenance': 'Mantenimiento',
+  'tabMaintenance': 'Mantto.',
   'tabEvents': 'Eventos',
   'tabAudit': 'Auditoría',
   'tabMovements': 'Movimientos',
@@ -1698,12 +1780,9 @@ const Map<String, String> _es = {
   'noOpenAlertsShort': 'Sin alertas abiertas',
   'viewAll': 'Ver todas',
   'viewDetail': 'Ver detalle',
-  'filterAlerts': 'Filtrar alertas',
   'showingFilter': 'Mostrando: {filter}',
   'ofTotal': 'de {total}',
-  'filterBatches': 'Filtrar lotes',
   'searchAlerts': 'Buscar por variable, equipo o área',
-  'filterEquipment': 'Filtrar equipos',
   'moreOperations': 'Operación',
   'moreAccount': 'Cuenta',
   'moreInventory': 'Inventario',
@@ -1727,9 +1806,11 @@ const Map<String, String> _es = {
   'homeStatusCriticalOne': 'Requiere atención: 1 alerta crítica',
   'homeStatusPending': 'Hay pendientes por revisar',
   'homeStatusAllClear': 'Todo en orden',
-  'homeAlertsDetail': '{unresolved} sin resolver · {acknowledged} reconocidas',
-  'homeAlertsDetailOneAcknowledged': '{unresolved} sin resolver · 1 reconocida',
+  'homeAlertsDetail': '{unresolved} sin atender · {acknowledged} en atención',
+  'homeAlertsDetailOneAcknowledged': '{unresolved} sin atender · 1 en atención',
   'homeDevicesToReview': '{count} por revisar',
+  'devicesReviewHint': 'Revisa que estén encendidos y conectados',
+  'homeBatchesOpen': 'Lotes abiertos',
   'homeBatchesDetail': '{pending} pendientes · {inProgress} en proceso',
   'homeBatchesDetailOnePending': '1 pendiente · {inProgress} en proceso',
   'homeBatchesInProgress': 'Lotes en proceso',
@@ -1739,11 +1820,10 @@ const Map<String, String> _es = {
   'homeMostUrgent': 'Lo más urgente',
   'homeLayoutList': 'Lista',
   'homeLayoutDashboard': 'Tablero',
-  'homeAcknowledgedCount': '{count} reconocidas',
-  'homeAcknowledgedCountOne': '1 reconocida',
+  'homeAcknowledgedCount': '{count} en atención',
+  'homeAcknowledgedCountOne': '1 en atención',
   'homeAboveLimit': '{value} sobre el límite',
   'homeBelowLimit': '{value} bajo el límite',
-  'filterMaterials': 'Filtrar materiales',
   'batchCycle': 'Ciclo del lote',
   'qaDecision': 'Decisión QA',
   'traceMaterials': 'Materias primas',

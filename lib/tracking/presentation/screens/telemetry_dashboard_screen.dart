@@ -21,6 +21,8 @@ import '../../../common/presentation/widgets/state_views.dart';
 import '../../../common/presentation/widgets/status_badge.dart';
 import '../../../equipment/api/index.dart';
 import '../../domain/entities/actuation_event.dart';
+import '../../domain/entities/connection_status.dart';
+import '../../domain/entities/device_connection.dart';
 import '../../domain/entities/environmental_state.dart';
 import '../../domain/entities/measurement.dart';
 import '../../domain/entities/metric_reading.dart';
@@ -475,7 +477,7 @@ class _StatusRow extends StatelessWidget {
         ? i18n.neverCommunicated
         : relativeTime(context, connection.lastCommunicationAt);
     final tone = connection.isConnected ? BadgeTone.success : BadgeTone.warning;
-    return ResponsiveGrid(
+    final grid = ResponsiveGrid(
       minItemWidth: 150,
       children: [
         InfoCard(
@@ -524,6 +526,46 @@ class _StatusRow extends StatelessWidget {
           ),
         ),
       ],
+    );
+    if (connection.status != ConnectionStatus.requiresReview) return grid;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [grid, const SizedBox(height: AppSpacing.sm), _ReviewNotice(connection: connection)],
+    );
+  }
+}
+
+/// What to check when the device has not communicated within its expected
+/// period: the backend does not say why, so the notice gives the usual causes.
+class _ReviewNotice extends StatelessWidget {
+  const _ReviewNotice({required this.connection});
+
+  final DeviceConnection connection;
+
+  @override
+  Widget build(BuildContext context) {
+    final i18n = context.i18n;
+    final style = Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.warning);
+    final since = connection.lastCommunicationAt;
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(color: AppColors.warningContainer, borderRadius: BorderRadius.circular(12)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.wifi_off, size: 18, color: AppColors.warning),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (since != null) Text(i18n.deviceSilentFor(elapsedPhrase(i18n, since)), style: style),
+                Text(i18n.telemetryHelpReview, style: style),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

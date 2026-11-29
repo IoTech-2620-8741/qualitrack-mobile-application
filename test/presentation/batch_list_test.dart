@@ -63,12 +63,43 @@ void main() {
       filter: filter,
     );
 
-    testWidgets('the FAB menu filters by status and lists each count', (tester) async {
+    testWidgets('shows the quantity unit "units" in Spanish, in the singular for one', (tester) async {
+      final bloc = MockBatchListBloc();
+      when(() => bloc.state).thenReturn(
+        BatchListState(
+          remote: RemoteState(
+            status: ViewStatus.success,
+            data: [batchFixture(id: 1, quantity: 100), batchFixture(id: 2, batchNumber: 'LOT-2026-124', quantity: 1)],
+          ),
+        ),
+      );
+      await tester.pumpLocalized(
+        BlocProvider<BatchListBloc>.value(value: bloc, child: const BatchListScreen()),
+        locale: const Locale('es'),
+      );
+
+      expect(find.textContaining('100 unidades'), findsOneWidget);
+      expect(find.textContaining('1 unidad'), findsOneWidget);
+      expect(find.textContaining('units'), findsNothing);
+    });
+
+    testWidgets('the Spanish search hint fits its field', (tester) async {
+      final bloc = MockBatchListBloc();
+      when(() => bloc.state).thenReturn(loaded());
+      await tester.pumpLocalized(
+        BlocProvider<BatchListBloc>.value(value: bloc, child: const BatchListScreen()),
+        locale: const Locale('es'),
+      );
+
+      expect(find.text('Buscar lote o producto'), findsOneWidget);
+    });
+
+    testWidgets('the filter sheet filters by status and lists each count', (tester) async {
       final bloc = await pump(tester, loaded());
 
       expect(find.text('SHOWING: ALL'), findsOneWidget);
       expect(find.byType(FilterChip), findsNothing);
-      await tester.tap(find.byTooltip('Filter batches'));
+      await tester.tap(find.text('Filter'));
       await tester.pumpAndSettle();
       expect(find.bySemanticsLabel('Released, 1'), findsOneWidget);
       expect(tester.takeException(), isNull);

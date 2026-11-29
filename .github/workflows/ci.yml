@@ -1,13 +1,13 @@
-# Analyzes and tests every pull request from a feature branch into develop.
+# Analyzes and tests every pull request into develop or main: the ruleset of
+# both branches requires this `verify` check, release and hotfix branches included.
 name: CI
 
 on:
   pull_request:
-    branches: [develop]
+    branches: [develop, main]
 
 jobs:
   verify:
-    if: startsWith(github.head_ref, 'feature/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

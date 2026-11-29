@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../common/presentation/formatting/context_locale.dart';
 import '../../../common/presentation/formatting/formatters.dart';
 import '../../../common/presentation/i18n/app_localizations.dart';
+import '../../../common/presentation/labels.dart';
 import '../../../common/presentation/theme/app_colors.dart';
 import '../../../common/presentation/theme/app_spacing.dart';
 import '../../../common/presentation/widgets/status_badge.dart';
@@ -24,7 +25,7 @@ class BatchCard extends StatelessWidget {
     final locale = context.localeName;
     final text = Theme.of(context).textTheme;
     final tone = batch.status.tone;
-    final quantity = '${Formatters.number(batch.quantity, locale)} ${batch.unit ?? ''}'.trim();
+    final quantity = '${Formatters.number(batch.quantity, locale)} ${unitLabel(i18n, batch.unit, quantity: batch.quantity)}'.trim();
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(

@@ -177,7 +177,7 @@ class _TimelineEntry extends StatelessWidget {
       case BatchHistoryKind.rawMaterialUsed:
         final quantity = double.tryParse(values['quantityUsed'] ?? '');
         final amount =
-            quantity == null ? null : '${Formatters.number(quantity, locale)} ${values['unit'] ?? ''}'.trim();
+            quantity == null ? null : '${Formatters.number(quantity, locale)} ${unitLabel(i18n, values['unit'], quantity: quantity)}'.trim();
         final parts = [values['rawMaterialName'], amount].whereType<String>();
         return parts.isEmpty ? null : parts.join(' · ');
       case BatchHistoryKind.equipmentRegistered || BatchHistoryKind.staffRegistered:

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../common/presentation/i18n/app_localizations.dart';
+import '../../../common/presentation/labels.dart';
 import '../../../common/presentation/widgets/status_badge.dart';
 import '../../domain/entities/equipment.dart';
 import '../../domain/entities/equipment_status.dart';
@@ -32,7 +33,7 @@ extension EquipmentLabel on Equipment {
   /// stores the role code (`CONTAINER_MONITOR`) as their type.
   /// An Edge Gateway is named "Edge Gateway" instead of its type code.
   String? typeLabel(AppLocalizations i18n) =>
-      deviceType?.label(i18n) ?? (isEdgeGateway ? i18n.edgeGateway : type);
+      deviceType?.label(i18n) ?? (isEdgeGateway ? i18n.edgeGateway : (type == null ? null : equipmentTypeLabel(i18n, type!)));
 }
 
 /// Icon of the kind of equipment, the same in the list and the detail.

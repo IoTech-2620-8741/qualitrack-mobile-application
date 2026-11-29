@@ -12,6 +12,7 @@ unknown	Unknown	Desconocido
 noInformation	No information available	Sin información disponible
 noResults	No results match the current filters	No hay resultados para los filtros actuales
 filterAll	All	Todos
+filter	Filter	Filtrar
 previous	Previous	Anterior
 next	Next	Siguiente
 pageOf	Page {page} of {total}	Página {page} de {total}	page:int,total:int
@@ -57,6 +58,10 @@ generalInformation	General information	Información general
 timeJustNow	Just now	Hace un momento
 timeMinutesAgo	{count} min ago	Hace {count} min	count:int
 timeHoursAgo	{count} h ago	Hace {count} h	count:int
+elapsedMinutes	{count} min	{count} min	count:int
+elapsedHours	{count} h	{count} h	count:int
+elapsedDays	{count} days	{count} días	count:int
+elapsedDaysOne	1 day	1 día
 updatedJustNow	Updated just now	Actualizado ahora
 updatedMinutesAgo	Updated {count} min ago	Actualizado hace {count} min	count:int
 updatedHoursAgo	Updated {count} h ago	Actualizado hace {count} h	count:int
@@ -89,6 +94,18 @@ usernameRequired	Username is required	El usuario es obligatorio
 password	Password	Contraseña
 passwordHint	Your password	Tu contraseña
 passwordRequired	Password is required	La contraseña es obligatoria
+forgotPassword	Forgot your password?	¿Olvidaste tu contraseña?
+passwordRecoveryTitle	Recover password	Recuperar contraseña
+recoveryStep	Step {step} of 2	Paso {step} de 2	step:int
+recoveryAccount	Username or e-mail	Usuario o correo
+sendRecoveryCode	Send code	Enviar código
+recoveryCodeSent	If the account {account} has an e-mail, we sent it a 6-digit code. It expires in {minutes} minutes.	Si la cuenta {account} tiene correo, te enviamos un código de 6 dígitos. Vence en {minutes} minutos.	account:String,minutes:int
+recoveryCode	Verification code	Código de verificación
+recoveryCodeInvalid	Enter the 6 digits of the code	Ingresa los 6 dígitos del código
+recoveryCodeRejected	The code is not valid or has expired. Check it or ask for a new one.	El código no es válido o venció. Revísalo o pide uno nuevo.
+resetPassword	Change password	Cambiar contraseña
+passwordResetDone	Your password was changed. Sign in with the new one.	Tu contraseña se cambió. Inicia sesión con la nueva.
+backToSignIn	Back to sign in	Volver a iniciar sesión
 showPassword	Show password	Mostrar contraseña
 hidePassword	Hide password	Ocultar contraseña
 signIn	Sign In	Iniciar sesión
@@ -179,8 +196,8 @@ alertsSubtitle	Deviations to attend	Desviaciones por atender
 alertsEmptyTitle	No deviation alerts	Sin alertas de desviación
 alertsEmptyMessage	All monitored parameters are within limits.	Todos los parámetros monitoreados están dentro de los límites.
 criticalOpen	Critical open	Críticas abiertas
-alertUnresolved	Unresolved	Sin resolver
-alertAcknowledged	Acknowledged	Reconocida
+alertUnresolved	Unresolved	Sin atender
+alertAcknowledged	Acknowledged	En atención
 alertResolved	Resolved	Resuelta
 severity	Severity	Severidad
 severityLow	Low	Baja
@@ -194,29 +211,28 @@ deviationDetails	Alert details	Detalle de alerta
 technicalInspection	Technical inspection	Inspección técnica
 thresholdValue	Threshold value	Valor umbral
 alertLimitValue	Limit {value}	Límite {value}	value:String
-acknowledgedBy	Acknowledged by	Reconocida por
+acknowledgedBy	Acknowledged by	En atención por
 resolvedBy	Resolved by	Resuelta por
 resolutionNotes	Resolution notes	Notas de resolución
 resolutionNotesHint	Describe the corrective action and verification	Describe la acción correctiva y su verificación
 resolutionNotesRequired	Resolution notes are required	Las notas de resolución son obligatorias
 reviewRestricted	Only the quality manager releases or rejects batches.	Solo el responsable de calidad libera o rechaza lotes.
-acknowledge	Acknowledge	Reconocer
-acknowledgeAlert	Acknowledge alert	Reconocer alerta
+acknowledge	Acknowledge	Registrar atención
+acknowledgeAlert	Acknowledge alert	Registrar atención
 acknowledgeConfirm	Confirm that you have reviewed this deviation.	Confirma que revisaste esta desviación.
 markAsResolved	Mark as resolved	Marcar como resuelta
 resolveConfirm	The alert will be closed with your resolution notes.	La alerta se cerrará con tus notas de resolución.
-alertAcknowledgedMessage	Alert acknowledged	Alerta reconocida
+alertAcknowledgedMessage	Alert acknowledged	Atención registrada
 alertResolvedMessage	Alert resolved	Alerta resuelta
 batchesTitle	Production Batches	Lotes de Producción
 batchesSubtitle	Traceability and quality control of production cycles	Trazabilidad y control de calidad de los ciclos de producción
 batchesEmpty	No production batches have been registered in QualiTrack Web yet.	Aún no se han registrado lotes de producción en QualiTrack Web.
-searchBatches	Search by batch number or product	Buscar por número de lote o producto
+searchBatches	Search batch or product	Buscar lote o producto
 batchPending	Pending	Pendiente
 batchInProgress	In progress	En proceso
 batchReleased	Released	Liberado
 batchRejected	Rejected	Rechazado
 product	Product	Producto
-awaitingQaRelease	Awaiting QA release	En espera de QA
 batchDetail	Batch detail	Detalle del lote
 rawMaterialsUsed	Raw materials used	Materias primas usadas
 traceability	Traceability	Trazabilidad
@@ -323,6 +339,7 @@ currentPassword	Current password	Contraseña actual
 deviationIndicators7d	Deviation indicators (7 days)	Indicadores de desviaciones (7 días)
 deviations24h	Deviations (24 h)	Desviaciones (24 h)
 deviationsCount	{count} deviations	{count} desviaciones	count:int
+alertOpenFor	Open for {elapsed}	Abierta hace {elapsed}	elapsed:String
 deviationsCountOne	1 deviation	1 desviación
 deviationsLabel	Deviations	Desviaciones
 deviceIdentifier	Device identifier	Identificador del dispositivo
@@ -374,6 +391,15 @@ movementReceipt	Receipt	Recepción
 movementReview	Review	Revisión
 movementStorage	Storage	Almacenamiento
 neverCommunicated	Never	Nunca
+unitUnits	units	unidades
+unitUnitsOne	unit	unidad
+equipmentTypeAutoclave	Autoclave	Autoclave
+equipmentTypeCentrifuge	Centrifuge	Centrífuga
+equipmentTypeIncubator	Incubator	Incubadora
+equipmentTypeMixer	Mixer	Mezcladora
+equipmentTypeRefrigerator	Refrigerator	Refrigerador
+equipmentTypeHplc	HPLC System	Sistema HPLC
+deviceSilentFor	No communication for {elapsed}	Sin comunicarse hace {elapsed}	elapsed:String
 newPassword	New password	Nueva contraseña
 noAutomaticActions	No automatic actions in the last 24 hours.	Sin acciones automáticas en las últimas 24 horas.
 noBatchesUsedIt	No batch has used this material.	Ningún lote ha usado este material.
@@ -479,7 +505,7 @@ clearFilters	Clear filters	Limpiar filtros
 copySignatureHash	Copy hash	Copiar huella
 signatureHashCopied	Hash copied	Huella copiada
 clearSearch	Clear search	Borrar búsqueda
-tabMaintenance	Maintenance	Mantenimiento
+tabMaintenance	Maintenance	Mantto.
 tabEvents	Events	Eventos
 tabAudit	Audit	Auditoría
 tabMovements	Movements	Movimientos
@@ -488,12 +514,9 @@ tabGeneral	General	General
 noOpenAlertsShort	No open alerts	Sin alertas abiertas
 viewAll	View all	Ver todas
 viewDetail	View detail	Ver detalle
-filterAlerts	Filter alerts	Filtrar alertas
 showingFilter	Showing: {filter}	Mostrando: {filter}	filter:String
 ofTotal	of {total}	de {total}	total:int
-filterBatches	Filter batches	Filtrar lotes
 searchAlerts	Search by variable, device or area	Buscar por variable, equipo o área
-filterEquipment	Filter equipment	Filtrar equipos
 moreOperations	Operations	Operación
 moreAccount	Account	Cuenta
 moreInventory	Inventory	Inventario
@@ -517,9 +540,11 @@ homeStatusCritical	Needs attention: {count} critical alerts	Requiere atención: 
 homeStatusCriticalOne	Needs attention: 1 critical alert	Requiere atención: 1 alerta crítica
 homeStatusPending	There are items to review	Hay pendientes por revisar
 homeStatusAllClear	All in order	Todo en orden
-homeAlertsDetail	{unresolved} unresolved · {acknowledged} acknowledged	{unresolved} sin resolver · {acknowledged} reconocidas	unresolved:int,acknowledged:int
-homeAlertsDetailOneAcknowledged	{unresolved} unresolved · 1 acknowledged	{unresolved} sin resolver · 1 reconocida	unresolved:int
+homeAlertsDetail	{unresolved} unresolved · {acknowledged} acknowledged	{unresolved} sin atender · {acknowledged} en atención	unresolved:int,acknowledged:int
+homeAlertsDetailOneAcknowledged	{unresolved} unresolved · 1 acknowledged	{unresolved} sin atender · 1 en atención	unresolved:int
 homeDevicesToReview	{count} to review	{count} por revisar	count:int
+devicesReviewHint	Check that they are on and connected	Revisa que estén encendidos y conectados
+homeBatchesOpen	Open batches	Lotes abiertos
 homeBatchesDetail	{pending} pending · {inProgress} in progress	{pending} pendientes · {inProgress} en proceso	pending:int,inProgress:int
 homeBatchesDetailOnePending	1 pending · {inProgress} in progress	1 pendiente · {inProgress} en proceso	inProgress:int
 homeBatchesInProgress	Batches in progress	Lotes en proceso
@@ -529,11 +554,10 @@ homeNothingPending	Nothing pending	Sin pendientes
 homeMostUrgent	Most urgent	Lo más urgente
 homeLayoutList	List	Lista
 homeLayoutDashboard	Dashboard	Tablero
-homeAcknowledgedCount	{count} acknowledged	{count} reconocidas	count:int
-homeAcknowledgedCountOne	1 acknowledged	1 reconocida
+homeAcknowledgedCount	{count} acknowledged	{count} en atención	count:int
+homeAcknowledgedCountOne	1 acknowledged	1 en atención
 homeAboveLimit	{value} above the limit	{value} sobre el límite	value:String
 homeBelowLimit	{value} below the limit	{value} bajo el límite	value:String
-filterMaterials	Filter materials	Filtrar materiales
 batchCycle	Batch cycle	Ciclo del lote
 qaDecision	QA decision	Decisión QA
 traceMaterials	Raw materials	Materias primas

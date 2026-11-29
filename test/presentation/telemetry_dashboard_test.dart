@@ -103,6 +103,39 @@ void main() {
     expect(chartLabel('Gráfico de telemetría con 1 lectura °C'), findsOneWidget);
   });
 
+  testWidgets('a device that requires review says what to check', (tester) async {
+    final bloc = MockTelemetryDashboardBloc();
+    final device = equipmentFixture();
+    final state = telemetryState([device]);
+    when(() => bloc.state).thenReturn(
+      state.copyWith(
+        snapshot: RemoteState(
+          status: ViewStatus.success,
+          data: TelemetrySnapshot(
+            target: const TelemetryTarget(deviceId: 10, environmentId: 3, containerMonitor: true),
+            connection: DeviceConnection(
+              deviceId: 10,
+              status: ConnectionStatus.requiresReview,
+              lastCommunicationAt: DateTime.now().subtract(const Duration(days: 42)),
+            ),
+            history: [measurementFixture()],
+            fetchedAt: DateTime.now(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpLocalized(
+      BlocProvider<TelemetryDashboardBloc>.value(value: bloc, child: const TelemetryDashboardScreen()),
+      size: const Size(360, 1600),
+    );
+
+    expect(find.text('No communication for 42 days'), findsOneWidget);
+    expect(
+      find.text('The device has not communicated within its expected period: check that it is on and connected.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('switches between the current readings and their live stream', (tester) async {
     final bloc = MockTelemetryDashboardBloc();
     final screen = BlocProvider<TelemetryDashboardBloc>.value(value: bloc, child: const TelemetryDashboardScreen());
