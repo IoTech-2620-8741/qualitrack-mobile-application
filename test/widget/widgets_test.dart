@@ -692,6 +692,18 @@ void main() {
       expect(find.textContaining('Open for '), findsNothing);
     });
 
+    testWidgets('uses the Web vocabulary for alerts in Spanish', (tester) async {
+      await tester.pumpLocalized(Scaffold(body: AlertCard(alert: alertFixture())), locale: const Locale('es'));
+      expect(find.text('Sin atender'), findsOneWidget);
+
+      await tester.pumpLocalized(
+        BlocProvider<AlertDetailBloc>.value(value: bloc, child: const AlertDetailScreen(canAttend: true, currentUserId: 42)),
+        locale: const Locale('es'),
+        size: const Size(390, 844),
+      );
+      expect(find.text('Registrar atención'), findsOneWidget);
+    });
+
     testWidgets('the alert detail fits in Spanish at text scale 1.3', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

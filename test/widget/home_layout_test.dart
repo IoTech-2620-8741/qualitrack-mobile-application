@@ -580,7 +580,7 @@ void main() {
   testWidgets('one acknowledged alert reads in the singular', (tester) async {
     await pumpHome(tester, const Size(360, 800), locale: const Locale('es'));
 
-    expect(readsAs('3 sin resolver · 1 reconocida'), findsOneWidget);
+    expect(readsAs('3 sin atender · 1 en atención'), findsOneWidget);
   });
 
   testWidgets('the batches awaiting QA take one line in Spanish', (tester) async {
@@ -1000,7 +1000,7 @@ void main() {
       );
       await pumpHome(tester, const Size(412, 915), locale: const Locale('es'));
 
-      expect(readsAs('1 crítica · 1 reconocida'), findsOneWidget);
+      expect(readsAs('1 crítica · 1 en atención'), findsOneWidget);
       expect(find.text('de 1 material'), findsOneWidget);
     });
 
