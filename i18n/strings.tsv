@@ -94,6 +94,18 @@ usernameRequired	Username is required	El usuario es obligatorio
 password	Password	Contraseña
 passwordHint	Your password	Tu contraseña
 passwordRequired	Password is required	La contraseña es obligatoria
+forgotPassword	Forgot your password?	¿Olvidaste tu contraseña?
+passwordRecoveryTitle	Recover password	Recuperar contraseña
+recoveryStep	Step {step} of 2	Paso {step} de 2	step:int
+recoveryAccount	Username or e-mail	Usuario o correo
+sendRecoveryCode	Send code	Enviar código
+recoveryCodeSent	If the account {account} has an e-mail, we sent it a 6-digit code. It expires in {minutes} minutes.	Si la cuenta {account} tiene correo, te enviamos un código de 6 dígitos. Vence en {minutes} minutos.	account:String,minutes:int
+recoveryCode	Verification code	Código de verificación
+recoveryCodeInvalid	Enter the 6 digits of the code	Ingresa los 6 dígitos del código
+recoveryCodeRejected	The code is not valid or has expired. Check it or ask for a new one.	El código no es válido o venció. Revísalo o pide uno nuevo.
+resetPassword	Change password	Cambiar contraseña
+passwordResetDone	Your password was changed. Sign in with the new one.	Tu contraseña se cambió. Inicia sesión con la nueva.
+backToSignIn	Back to sign in	Volver a iniciar sesión
 showPassword	Show password	Mostrar contraseña
 hidePassword	Hide password	Ocultar contraseña
 signIn	Sign In	Iniciar sesión

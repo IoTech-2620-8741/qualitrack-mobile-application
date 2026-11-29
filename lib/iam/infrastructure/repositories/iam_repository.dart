@@ -33,6 +33,13 @@ class IamRepository implements IamInterface {
       _remote.changePassword(currentPassword, newPassword);
 
   @override
+  Future<int> requestPasswordRecovery({required String account}) => _remote.requestPasswordRecovery(account);
+
+  @override
+  Future<String> resetPassword({required String account, required String code, required String newPassword}) =>
+      _remote.resetPassword(account, code, newPassword);
+
+  @override
   Future<UserSession?> loadSession() async {
     final raw = await _local.read();
     if (raw == null || raw.isEmpty) return null;

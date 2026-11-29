@@ -34,6 +34,7 @@ import '../../iam/infrastructure/data_sources/iam_local_data_provider.dart';
 import '../../iam/infrastructure/data_sources/iam_remote_data_provider.dart';
 import '../../iam/infrastructure/repositories/iam_repository.dart';
 import '../../iam/presentation/bloc/change_password_bloc.dart';
+import '../../iam/presentation/bloc/password_recovery_bloc.dart';
 import '../../iam/presentation/bloc/sign_in_bloc.dart';
 import '../../inventory/api/index.dart';
 import '../../inventory/application/inventory_facade_service.dart';
@@ -193,6 +194,7 @@ UserSession _session() {
 void _registerBlocs() {
   sl.registerFactory(() => SignInBloc(iamService: sl(), session: sl()));
   sl.registerFactory(() => ChangePasswordBloc(iamService: sl()));
+  sl.registerFactory(() => PasswordRecoveryBloc(iamService: sl()));
   sl.registerFactory(
     () => ProfileBloc(
       profileService: sl(),

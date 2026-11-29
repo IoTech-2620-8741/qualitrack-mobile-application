@@ -45,4 +45,14 @@ class IamFacadeService with IamLogic {
     requirePasswords(currentPassword, newPassword);
     return _repository.changePassword(currentPassword: currentPassword, newPassword: newPassword);
   }
+
+  /// Asks for a recovery code for a username or e-mail
+  /// (`POST /authentication/password-recovery-requests`); returns its validity
+  /// in minutes. IAM does not say whether the account exists.
+  Future<int> requestPasswordRecovery({required String account}) =>
+      _repository.requestPasswordRecovery(account: account);
+
+  /// Sets a new password with the recovery code (`POST /authentication/password-resets`).
+  Future<String> resetPassword({required String account, required String code, required String newPassword}) =>
+      _repository.resetPassword(account: account, code: code, newPassword: newPassword);
 }

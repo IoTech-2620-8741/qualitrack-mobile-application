@@ -143,6 +143,21 @@ class AppLocalizations {
   String get password => _t('password');
   String get passwordHint => _t('passwordHint');
   String get passwordRequired => _t('passwordRequired');
+  String get forgotPassword => _t('forgotPassword');
+  String get passwordRecoveryTitle => _t('passwordRecoveryTitle');
+  String recoveryStep(int step) => _t('recoveryStep')
+      .replaceAll('{step}', '$step');
+  String get recoveryAccount => _t('recoveryAccount');
+  String get sendRecoveryCode => _t('sendRecoveryCode');
+  String recoveryCodeSent(String account, int minutes) => _t('recoveryCodeSent')
+      .replaceAll('{account}', account)
+      .replaceAll('{minutes}', '$minutes');
+  String get recoveryCode => _t('recoveryCode');
+  String get recoveryCodeInvalid => _t('recoveryCodeInvalid');
+  String get recoveryCodeRejected => _t('recoveryCodeRejected');
+  String get resetPassword => _t('resetPassword');
+  String get passwordResetDone => _t('passwordResetDone');
+  String get backToSignIn => _t('backToSignIn');
   String get showPassword => _t('showPassword');
   String get hidePassword => _t('hidePassword');
   String get signIn => _t('signIn');
@@ -779,6 +794,18 @@ const Map<String, String> _en = {
   'password': 'Password',
   'passwordHint': 'Your password',
   'passwordRequired': 'Password is required',
+  'forgotPassword': 'Forgot your password?',
+  'passwordRecoveryTitle': 'Recover password',
+  'recoveryStep': 'Step {step} of 2',
+  'recoveryAccount': 'Username or e-mail',
+  'sendRecoveryCode': 'Send code',
+  'recoveryCodeSent': 'If the account {account} has an e-mail, we sent it a 6-digit code. It expires in {minutes} minutes.',
+  'recoveryCode': 'Verification code',
+  'recoveryCodeInvalid': 'Enter the 6 digits of the code',
+  'recoveryCodeRejected': 'The code is not valid or has expired. Check it or ask for a new one.',
+  'resetPassword': 'Change password',
+  'passwordResetDone': 'Your password was changed. Sign in with the new one.',
+  'backToSignIn': 'Back to sign in',
   'showPassword': 'Show password',
   'hidePassword': 'Hide password',
   'signIn': 'Sign In',
@@ -1333,6 +1360,18 @@ const Map<String, String> _es = {
   'password': 'Contraseña',
   'passwordHint': 'Tu contraseña',
   'passwordRequired': 'La contraseña es obligatoria',
+  'forgotPassword': '¿Olvidaste tu contraseña?',
+  'passwordRecoveryTitle': 'Recuperar contraseña',
+  'recoveryStep': 'Paso {step} de 2',
+  'recoveryAccount': 'Usuario o correo',
+  'sendRecoveryCode': 'Enviar código',
+  'recoveryCodeSent': 'Si la cuenta {account} tiene correo, te enviamos un código de 6 dígitos. Vence en {minutes} minutos.',
+  'recoveryCode': 'Código de verificación',
+  'recoveryCodeInvalid': 'Ingresa los 6 dígitos del código',
+  'recoveryCodeRejected': 'El código no es válido o venció. Revísalo o pide uno nuevo.',
+  'resetPassword': 'Cambiar contraseña',
+  'passwordResetDone': 'Tu contraseña se cambió. Inicia sesión con la nueva.',
+  'backToSignIn': 'Volver a iniciar sesión',
   'showPassword': 'Mostrar contraseña',
   'hidePassword': 'Ocultar contraseña',
   'signIn': 'Iniciar sesión',
