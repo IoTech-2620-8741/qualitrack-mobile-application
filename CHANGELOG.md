@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Command Center (command-center): Home calls the pending and in-progress batches «Open batches» instead of «Awaiting QA release» (#51).
 - Common (common): the lists open their filters from a «Filter» button in the summary card, instead of a floating button that covered the last item (#53).
 - Docs: `docs/mobile-api-mapping.md` is in English and maps the password recovery endpoints the app now uses (#55).
+- CI: `ci.yml` verifies every pull request into `develop` or `main`, release and hotfix branches included, as the ruleset of both branches requires (#56).
 
 ### Fixed
 
