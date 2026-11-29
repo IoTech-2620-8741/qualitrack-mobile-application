@@ -57,6 +57,10 @@ generalInformation	General information	Información general
 timeJustNow	Just now	Hace un momento
 timeMinutesAgo	{count} min ago	Hace {count} min	count:int
 timeHoursAgo	{count} h ago	Hace {count} h	count:int
+elapsedMinutes	{count} min	{count} min	count:int
+elapsedHours	{count} h	{count} h	count:int
+elapsedDays	{count} days	{count} días	count:int
+elapsedDaysOne	1 day	1 día
 updatedJustNow	Updated just now	Actualizado ahora
 updatedMinutesAgo	Updated {count} min ago	Actualizado hace {count} min	count:int
 updatedHoursAgo	Updated {count} h ago	Actualizado hace {count} h	count:int
@@ -323,6 +327,7 @@ currentPassword	Current password	Contraseña actual
 deviationIndicators7d	Deviation indicators (7 days)	Indicadores de desviaciones (7 días)
 deviations24h	Deviations (24 h)	Desviaciones (24 h)
 deviationsCount	{count} deviations	{count} desviaciones	count:int
+alertOpenFor	Open for {elapsed}	Abierta hace {elapsed}	elapsed:String
 deviationsCountOne	1 deviation	1 desviación
 deviationsLabel	Deviations	Desviaciones
 deviceIdentifier	Device identifier	Identificador del dispositivo
