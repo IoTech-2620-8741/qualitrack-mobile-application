@@ -4,11 +4,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../../common/presentation/widgets/connection_badge.dart';
 import '../../../common/presentation/labels.dart';
+import '../../../common/presentation/theme/app_colors.dart';
 import '../../../common/presentation/theme/app_spacing.dart';
 import '../../../compliance/api/index.dart';
 import '../../../reporting/api/index.dart';
+import '../../../tracking/api/index.dart';
 import '../../../common/presentation/formatting/context_locale.dart';
 import '../../../common/presentation/formatting/formatters.dart';
+import '../../../common/presentation/formatting/relative_time.dart';
 import '../../../common/presentation/i18n/app_localizations.dart';
 import '../../../common/presentation/remote_state.dart';
 import '../../../common/presentation/widgets/layout_widgets.dart';
@@ -85,9 +88,15 @@ class _DetailBody extends StatelessWidget {
                 if (connection != null) ...[
                   const SizedBox(height: AppSpacing.sm),
                   Text(
-                    '${i18n.lastCommunication}: ${connection.lastCommunicationAt == null ? i18n.neverCommunicated : Formatters.dateTime(connection.lastCommunicationAt, locale)}',
+                    '${i18n.lastCommunication}: ${connection.lastCommunicationAt == null ? i18n.neverCommunicated : Formatters.dateTime(connection.lastCommunicationAt, locale)}'
+                    '${connection.status == ConnectionStatus.requiresReview && connection.lastCommunicationAt != null ? ' · ${i18n.deviceSilentFor(elapsedPhrase(i18n, connection.lastCommunicationAt!))}' : ''}',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
+                  if (connection.status == ConnectionStatus.requiresReview)
+                    Text(
+                      i18n.telemetryHelpReview,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.warning),
+                    ),
                 ],
                 if (e.environmentId != null) ...[
                   const SizedBox(height: AppSpacing.md),

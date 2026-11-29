@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - App (app): the launcher icon is the QualiTrack shield on a white background, adaptive on Android 8+ (the same icon as the test environment app).
 - Compliance & Alerting (compliance): the alerts use the same Spanish words as QualiTrack Web: «Registrar atención», «Sin atender» and «En atención».
+- Command Center (command-center): Home calls the pending and in-progress batches «Open batches» instead of «Awaiting QA release».
 
 ### Fixed
 
@@ -18,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Compliance & Alerting (compliance): the alert detail header says how long an open alert has been open, and leaves its dates, labeled, to the technical inspection.
 - Compliance & Alerting (compliance): the deviations count of an alert card says what it counts.
 - Compliance & Alerting (compliance): the location of an alert card takes two lines instead of being cut.
+- Command Center (command-center): Home says what to check for the devices that require review.
+- Tracking & Telemetry (tracking): the telemetry dashboard says how long a device that requires review has been silent and what to check.
+- Equipment (equipment): the equipment detail says how long ago a device that requires review last communicated and what to check.
 
 ## [1.1.0] - 2026-11-28
 

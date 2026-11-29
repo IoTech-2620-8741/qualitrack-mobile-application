@@ -253,7 +253,7 @@ void main() {
       expect(readsAs('Needs attention: 2 critical alerts'), findsOneWidget);
       final alerts = tester.getTopLeft(find.text('Open alerts'));
       final telemetry = tester.getTopLeft(find.text('Devices online'));
-      final batches = tester.getTopLeft(find.text('Awaiting QA release'));
+      final batches = tester.getTopLeft(find.text('Open batches'));
       final inventory = tester.getTopLeft(find.text('Below minimum'));
       expect(telemetry.dy, greaterThan(alerts.dy));
       expect(batches.dy, greaterThan(telemetry.dy));
@@ -268,7 +268,7 @@ void main() {
       // No breakdown of released or rejected batches on Home.
       expect(find.textContaining('Released'), findsNothing);
       // Touch targets of at least 48 dp (Report: operators with gloves).
-      for (final label in ['Open alerts', 'Devices online', 'Awaiting QA release', 'Below minimum']) {
+      for (final label in ['Open alerts', 'Devices online', 'Open batches', 'Below minimum']) {
         final row = find.ancestor(of: find.text(label), matching: find.byType(InkWell)).first;
         expect(tester.getSize(row).height, greaterThanOrEqualTo(48));
       }
@@ -321,7 +321,7 @@ void main() {
   testWidgets('devices without data show as to review, in grey', (tester) async {
     await pumpHome(tester, const Size(360, 800));
 
-    expect(find.text('3 to review'), findsOneWidget);
+    expect(readsAs('3 to review · Check that they are on and connected'), findsOneWidget);
     expect(tester.widget<Icon>(find.byIcon(Icons.signal_wifi_off)).color, BadgeTone.neutral.foreground);
   });
 
@@ -583,11 +583,42 @@ void main() {
     expect(readsAs('3 sin atender · 1 en atención'), findsOneWidget);
   });
 
-  testWidgets('the batches awaiting QA take one line in Spanish', (tester) async {
+  testWidgets('calls the pending and in-progress batches open, not awaiting QA', (tester) async {
+    await pumpHome(tester, const Size(360, 800));
+
+    expect(find.text('Open batches'), findsOneWidget);
+    expect(find.text('Awaiting QA release'), findsNothing);
+  });
+
+  testWidgets('the open batches take one line in Spanish', (tester) async {
     await pumpHome(tester, const Size(360, 800), locale: const Locale('es'));
 
-    expect(find.text('En espera de QA'), findsOneWidget);
-    expect(lineCount(tester, find.text('En espera de QA')), 1);
+    expect(find.text('Lotes abiertos'), findsOneWidget);
+    expect(lineCount(tester, find.text('Lotes abiertos')), 1);
+  });
+
+  testWidgets('says what to check for the devices that require review', (tester) async {
+    await pumpHome(tester, const Size(360, 800));
+
+    expect(readsAs('3 to review · Check that they are on and connected'), findsOneWidget);
+  });
+
+  testWidgets('the hint for the devices to review is not cut in Spanish at 375 dp', (tester) async {
+    await pumpHome(tester, const Size(375, 812), locale: const Locale('es'));
+
+    final hint = find.byWidgetPredicate((widget) => widget is Text && (widget.data ?? '').contains('Revisa'));
+    expect(hint, findsOneWidget);
+    final paragraph = tester.renderObject<RenderParagraph>(find.descendant(of: hint, matching: find.byType(RichText)));
+    expect(paragraph.didExceedMaxLines, isFalse);
+  });
+
+  testWidgets('the hint for the devices to review is not cut with large text in Spanish at 375 dp', (tester) async {
+    await pumpHome(tester, const Size(375, 1200), textScale: 1.3, locale: const Locale('es'));
+
+    final hint = find.byWidgetPredicate((widget) => widget is Text && (widget.data ?? '').contains('Revisa'));
+    expect(hint, findsOneWidget);
+    final paragraph = tester.renderObject<RenderParagraph>(find.descendant(of: hint, matching: find.byType(RichText)));
+    expect(paragraph.didExceedMaxLines, isFalse);
   });
 
   testWidgets('a count of one reads in the singular', (tester) async {
@@ -609,7 +640,7 @@ void main() {
     await pumpHome(tester, const Size(360, 800), session: sessionFixture(roles: [UserRole.labOperator]));
 
     expect(find.text('Batches in progress'), findsOneWidget);
-    expect(find.text('Awaiting QA release'), findsNothing);
+    expect(find.text('Open batches'), findsNothing);
     expect(find.byIcon(Icons.signal_wifi_off), findsNothing);
     expect(find.textContaining(RegExp('material', caseSensitive: false)), findsNothing);
   });
@@ -625,7 +656,7 @@ void main() {
     await pumpHome(tester, const Size(360, 800), session: sessionFixture(roles: [UserRole.auditor]));
 
     expect(find.textContaining('Read only'), findsOneWidget);
-    expect(find.text('Awaiting QA release'), findsOneWidget);
+    expect(find.text('Open batches'), findsOneWidget);
   });
 
   testWidgets('with several roles the highest one decides the Home', (tester) async {
@@ -644,7 +675,7 @@ void main() {
       session: sessionFixture(roles: [UserRole.admin, UserRole.labOperator]),
     );
 
-    expect(find.text('Awaiting QA release'), findsOneWidget);
+    expect(find.text('Open batches'), findsOneWidget);
   });
 
   testWidgets('the list hands each alert card the range of its metric', (tester) async {
@@ -739,7 +770,7 @@ void main() {
 
       final alerts = tester.getRect(tileOf('Open alerts'));
       final devices = tester.getRect(tileOf('Devices online'));
-      final batches = tester.getRect(tileOf('Awaiting QA release'));
+      final batches = tester.getRect(tileOf('Open batches'));
       final materials = tester.getRect(tileOf('Below minimum'));
       expect(devices.top, alerts.top);
       expect(devices.left, greaterThan(alerts.right));
@@ -986,6 +1017,13 @@ void main() {
         r'^Critical, Temperature, 38\.6 °C, Limit 30 °C, 8\.6 °C above the limit, Equipment #10, Unresolved, ',
       );
       expect(find.bySemanticsLabel(card), findsOneWidget);
+    });
+
+    testWidgets('a tile leaves the hint for the devices to review to the list', (tester) async {
+      await pumpHome(tester, const Size(412, 915));
+
+      expect(readsAs('3 to review'), findsOneWidget);
+      expect(find.textContaining('Check that they are on'), findsNothing);
     });
 
     testWidgets('a count of one reads in the singular on the tiles', (tester) async {
