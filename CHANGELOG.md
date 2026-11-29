@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Equipment (equipment): the equipment detail says how long ago a device that requires review last communicated and what to check.
 - i18n: the quantity unit «units» shows in the language of the app, in the singular for one.
 - Equipment (equipment): the equipment types QualiTrack Web suggests show in the language of the app.
+- i18n: the Spanish batch search hint and maintenance tab are short enough not to be cut at 375 dp.
 
 ## [1.1.0] - 2026-11-28
 

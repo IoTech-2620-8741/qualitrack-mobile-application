@@ -83,6 +83,17 @@ void main() {
       expect(find.textContaining('units'), findsNothing);
     });
 
+    testWidgets('the Spanish search hint fits its field', (tester) async {
+      final bloc = MockBatchListBloc();
+      when(() => bloc.state).thenReturn(loaded());
+      await tester.pumpLocalized(
+        BlocProvider<BatchListBloc>.value(value: bloc, child: const BatchListScreen()),
+        locale: const Locale('es'),
+      );
+
+      expect(find.text('Buscar lote o producto'), findsOneWidget);
+    });
+
     testWidgets('the filter sheet filters by status and lists each count', (tester) async {
       final bloc = await pump(tester, loaded());
 

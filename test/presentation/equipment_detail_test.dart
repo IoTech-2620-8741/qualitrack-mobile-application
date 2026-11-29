@@ -87,6 +87,17 @@ void main() {
       expect(find.text('Last communication: Never'), findsOneWidget);
     });
 
+    testWidgets('the Spanish maintenance tab is short enough not to be cut', (tester) async {
+      await tester.pumpLocalized(
+        screenWith(const DeviceConnection(deviceId: 10, status: ConnectionStatus.connected)),
+        locale: const Locale('es'),
+        // Tall enough to build the tabs, below the connection and the details.
+        size: const Size(360, 2000),
+      );
+
+      expect(find.text('Mantto.'), findsOneWidget);
+    });
+
     testWidgets('a connected device does not say how long it has been silent', (tester) async {
       await tester.pumpLocalized(
         screenWith(
