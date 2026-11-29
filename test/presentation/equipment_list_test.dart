@@ -59,6 +59,24 @@ void main() {
     verify(() => bloc.add(const EquipmentFilterChanged(EquipmentFilter.operational))).called(1);
   });
 
+  testWidgets('names a known equipment type in Spanish', (tester) async {
+    when(() => bloc.state).thenReturn(
+      EquipmentListState(
+        remote: RemoteState(
+          status: ViewStatus.success,
+          data: [EquipmentOverview(equipment: equipmentFixture(id: 4, name: 'Centrífuga 2', deviceType: null, type: 'Centrifuge'))],
+        ),
+      ),
+    );
+    await tester.pumpLocalized(
+      BlocProvider<EquipmentListBloc>.value(value: bloc, child: const EquipmentListScreen()),
+      locale: const Locale('es'),
+    );
+
+    expect(find.text('Centrífuga'), findsOneWidget);
+    expect(find.textContaining('Centrifuge'), findsNothing);
+  });
+
   testWidgets('names an Edge Gateway instead of showing its type code', (tester) async {
     await tester.pumpLocalized(BlocProvider<EquipmentListBloc>.value(value: bloc, child: const EquipmentListScreen()));
 

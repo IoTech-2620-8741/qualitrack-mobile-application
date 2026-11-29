@@ -29,7 +29,7 @@ class InventoryMovementItem extends StatelessWidget {
     final locale = context.localeName;
 
     String quantity(double? value, [String? unit]) {
-      return '${Formatters.number(value, locale)} ${unit ?? defaultUnit}'
+      return '${Formatters.number(value, locale)} ${unitLabel(i18n, unit ?? defaultUnit, quantity: value)}'
           .trim();
     }
 

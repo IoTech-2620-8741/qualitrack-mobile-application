@@ -62,3 +62,24 @@ String actuationLabel(AppLocalizations i18n, String action) => switch (action) {
   'SERVO_CLOSE' => i18n.actionServoClose,
   _ => action,
 };
+
+/// The quantity unit in the language of the app. The backend keeps the units
+/// of stock and batches as `kg`, `g`, `L`, `mL` or `units`; only `units` is a
+/// word, the rest are symbols shown as they come.
+String unitLabel(AppLocalizations i18n, String? unit, {num? quantity}) => switch (unit?.toLowerCase()) {
+  null => '',
+  'units' || 'unit' => quantity == 1 ? i18n.unitUnitsOne : i18n.unitUnits,
+  _ => unit!,
+};
+
+/// The equipment types QualiTrack Web suggests, in the language of the app;
+/// the type is free text, so any other one is shown as typed.
+String equipmentTypeLabel(AppLocalizations i18n, String type) => switch (type.trim().toLowerCase()) {
+  'autoclave' => i18n.equipmentTypeAutoclave,
+  'centrifuge' => i18n.equipmentTypeCentrifuge,
+  'incubator' => i18n.equipmentTypeIncubator,
+  'mixer' => i18n.equipmentTypeMixer,
+  'refrigerator' => i18n.equipmentTypeRefrigerator,
+  'hplc system' => i18n.equipmentTypeHplc,
+  _ => type,
+};
