@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Command Center (command-center): Home calls the pending and in-progress batches «Open batches» instead of «Awaiting QA release».
 - Common (common): the lists open their filters from a «Filter» button in the summary card, instead of a floating button that covered the last item.
 - Docs: `docs/mobile-api-mapping.md` is in English.
+- Docs: `docs/mobile-api-mapping.md` maps the password recovery endpoints the app now uses.
 
 ### Fixed
 

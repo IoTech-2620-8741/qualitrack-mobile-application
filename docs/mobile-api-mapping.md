@@ -9,7 +9,7 @@ All routes are relative to `API_BASE_URL` (e.g. `http://10.0.2.2:8080`) and star
 
 | Topic | Behavior |
 |---|---|
-| Authentication | `POST /authentication/sign-in` is public. Everything else requires `Authorization: Bearer <JWT>`. No token → `401`. |
+| Authentication | `POST /authentication/sign-in`, `password-recovery-requests` and `password-resets` are public. Everything else requires `Authorization: Bearer <JWT>`. No token → `401`. |
 | Session | `AuthenticatedUserResource {id, username, token, roles, laboratoryId, passwordChangeRequired}`. The JWT expires after 7 days and is also checked against the `userId` claim, because the user can change their username. |
 | Onboarding | `GET /users/me/onboarding` → `nextStep ∈ {PASSWORD_CHANGE, SUBSCRIPTION, LABORATORY, READY}`. While it is not `READY`, the operational routes answer `403 {code: ONBOARDING_REQUIRED, nextStep}`. |
 | Roles | `ROLE_ADMIN`, `ROLE_QA_MANAGER`, `ROLE_LAB_OPERATOR`, `ROLE_AUDITOR`. The auditor only reads: every write answers `403`. |
@@ -25,6 +25,8 @@ All routes are relative to `API_BASE_URL` (e.g. `http://10.0.2.2:8080`) and star
 | Module | Screen | Bounded Context | Endpoint | Method | Role |
 |---|---|---|---|---|---|
 | iam | Sign in | IAM | `/authentication/sign-in` | POST | Public |
+| iam | Sign in → recover the password, step 1: e-mail a 6-digit code (`{account}` → `202 {codeValidityMinutes}`, the same answer whether the account exists or not) | IAM | `/authentication/password-recovery-requests` | POST | Public |
+| iam | Recover the password, step 2: new password (`{account, code, newPassword}` → `200 {username}`; a wrong or expired code → `400 VALIDATION_ERROR`) | IAM | `/authentication/password-resets` | POST | Public |
 | iam | Splash / session guard | IAM | `/users/me/onboarding` | GET | Any |
 | iam | Password change (required with the temporary one, and from the profile) | IAM | `/users/me/password-changes` | POST | Any |
 | laboratory | Home, profile | Laboratory | `/laboratories/{lab}` | GET | Any |
@@ -75,7 +77,7 @@ All routes are relative to `API_BASE_URL` (e.g. `http://10.0.2.2:8080`) and star
 
 | Endpoint | Reason |
 |---|---|
-| `POST /authentication/sign-up`, `password-recovery-requests`, `password-resets` | Sign-up and password recovery are done in Web. |
+| `POST /authentication/sign-up` | Sign-up is done in Web. |
 | `PUT /users/me` (username and e-mail) | The access data is changed in Web. |
 | Creating and changing the laboratory, environments, usages, staff, products, equipment, IoT devices, environmental profiles, GMP parameters, raw materials, raw material lots and their review or storage | Set up and recorded in Web. |
 | `POST .../products/{p}/batches` and its consumptions, equipment, staff and container | Manufacturing is recorded in Web. |
