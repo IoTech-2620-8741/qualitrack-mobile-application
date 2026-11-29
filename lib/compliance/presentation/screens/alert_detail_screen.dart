@@ -247,7 +247,8 @@ class _LinkRow extends StatelessWidget {
 
 
 /// Most important first (top to bottom, left to right): severity and status,
-/// the variable, the recorded value against its threshold, then where and when.
+/// the variable, the recorded value against its threshold, then where and how
+/// long it is open. Its dates are labeled in the technical inspection.
 class _AlertHeader extends StatelessWidget {
   const _AlertHeader({required this.alert, required this.device, required this.environment});
 
@@ -262,7 +263,6 @@ class _AlertHeader extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final tone = alert.severity.tone;
     final where = [device, environment].whereType<String>().join(' · ');
-    final when = Formatters.dateTime(alert.lastDetectedAt ?? alert.timestamp, locale);
     return InfoCard(
       color: alert.isOpen ? tone.background : null,
       child: Column(
@@ -304,7 +304,6 @@ class _AlertHeader extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(where, style: text.bodySmall),
-          Text(i18n.alertLastDeviation(when), style: text.bodySmall),
           // A resolved alert is no longer open.
           if (alert.timestamp != null && alert.isOpen)
             Text(i18n.alertOpenFor(elapsedPhrase(i18n, alert.timestamp!)), style: text.bodySmall),

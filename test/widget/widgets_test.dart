@@ -674,29 +674,22 @@ void main() {
       context: const AlertContext(deviceName: 'Stability Chamber', environmentName: 'Cold storage'),
     );
 
-    testWidgets('the alert detail names the date of its header and how long it is open', (tester) async {
+    testWidgets('the alert detail header says how long the alert is open, not its latest deviation', (tester) async {
       when(() => bloc.state).thenReturn(
-        detailOf(alertFixture(lastDetectedAt: DateTime.utc(2026, 6, 15, 9), deviationCount: 3)),
+        detailOf(alertFixture(lastDetectedAt: DateTime.utc(2026, 6, 15, 9), deviationCount: 3, lastRecordedValue: 31.5)),
       );
       await pump(tester, canAttend: true);
 
-      expect(find.text('Last deviation: ${Formatters.dateTime(DateTime.utc(2026, 6, 15, 9), 'en')}'), findsOneWidget);
       expect(find.textContaining('Open for '), findsOneWidget);
+      // The latest deviation is told once, in the technical inspection.
+      expect(find.textContaining('Last deviation: '), findsNothing);
     });
 
     testWidgets('a resolved alert does not say how long it is open', (tester) async {
       when(() => bloc.state).thenReturn(detailOf(alertFixture(status: AlertStatus.resolved)));
       await pump(tester, canAttend: true);
 
-      expect(find.textContaining('Last deviation: '), findsOneWidget);
       expect(find.textContaining('Open for '), findsNothing);
-    });
-
-    testWidgets('an alert without a last detection labels its timestamp as the last deviation', (tester) async {
-      when(() => bloc.state).thenReturn(detailOf(alertFixture()));
-      await pump(tester, canAttend: true);
-
-      expect(find.text('Last deviation: ${Formatters.dateTime(DateTime.utc(2026, 6, 14, 15, 50), 'en')}'), findsOneWidget);
     });
 
     testWidgets('the alert detail fits in Spanish at text scale 1.3', (tester) async {

@@ -327,7 +327,6 @@ currentPassword	Current password	Contraseña actual
 deviationIndicators7d	Deviation indicators (7 days)	Indicadores de desviaciones (7 días)
 deviations24h	Deviations (24 h)	Desviaciones (24 h)
 deviationsCount	{count} deviations	{count} desviaciones	count:int
-alertLastDeviation	Last deviation: {when}	Última desviación: {when}	when:String
 alertOpenFor	Open for {elapsed}	Abierta hace {elapsed}	elapsed:String
 deviationsCountOne	1 deviation	1 desviación
 deviationsLabel	Deviations	Desviaciones

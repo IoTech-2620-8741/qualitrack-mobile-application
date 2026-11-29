@@ -401,8 +401,6 @@ class AppLocalizations {
   String get deviations24h => _t('deviations24h');
   String deviationsCount(int count) => _t('deviationsCount')
       .replaceAll('{count}', '$count');
-  String alertLastDeviation(String when) => _t('alertLastDeviation')
-      .replaceAll('{when}', when);
   String alertOpenFor(String elapsed) => _t('alertOpenFor')
       .replaceAll('{elapsed}', elapsed);
   String get deviationsCountOne => _t('deviationsCountOne');
@@ -1006,7 +1004,6 @@ const Map<String, String> _en = {
   'deviationIndicators7d': 'Deviation indicators (7 days)',
   'deviations24h': 'Deviations (24 h)',
   'deviationsCount': '{count} deviations',
-  'alertLastDeviation': 'Last deviation: {when}',
   'alertOpenFor': 'Open for {elapsed}',
   'deviationsCountOne': '1 deviation',
   'deviationsLabel': 'Deviations',
@@ -1554,7 +1551,6 @@ const Map<String, String> _es = {
   'deviationIndicators7d': 'Indicadores de desviaciones (7 días)',
   'deviations24h': 'Desviaciones (24 h)',
   'deviationsCount': '{count} desviaciones',
-  'alertLastDeviation': 'Última desviación: {when}',
   'alertOpenFor': 'Abierta hace {elapsed}',
   'deviationsCountOne': '1 desviación',
   'deviationsLabel': 'Desviaciones',
