@@ -7,31 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-29
+
 ### Added
 
-- Identity and Access Management (iam): recover a forgotten password from the sign-in screen with a code sent by e-mail, as in QualiTrack Web.
+- Identity and Access Management (iam): recover a forgotten password from the sign-in screen with a code sent by e-mail, as in QualiTrack Web (#55).
 
 ### Changed
 
-- App (app): the launcher icon is the QualiTrack shield on a white background, adaptive on Android 8+ (the same icon as the test environment app).
-- Compliance & Alerting (compliance): the alerts use the same Spanish words as QualiTrack Web: «Registrar atención», «Sin atender» and «En atención».
-- Command Center (command-center): Home calls the pending and in-progress batches «Open batches» instead of «Awaiting QA release».
-- Common (common): the lists open their filters from a «Filter» button in the summary card, instead of a floating button that covered the last item.
-- Docs: `docs/mobile-api-mapping.md` is in English.
-- Docs: `docs/mobile-api-mapping.md` maps the password recovery endpoints the app now uses.
+- Release: the version is 1.2.0 (build 3) in `pubspec.yaml` and in the About screen.
+- App (app): the launcher icon is the QualiTrack shield on a white background, adaptive on Android 8+ (the same icon as the test environment app) (#47).
+- Compliance & Alerting (compliance): the alerts use the same Spanish words as QualiTrack Web: «Registrar atención», «Sin atender» and «En atención» (#50).
+- Command Center (command-center): Home calls the pending and in-progress batches «Open batches» instead of «Awaiting QA release» (#51).
+- Common (common): the lists open their filters from a «Filter» button in the summary card, instead of a floating button that covered the last item (#53).
+- Docs: `docs/mobile-api-mapping.md` is in English and maps the password recovery endpoints the app now uses (#55).
+- CI: `ci.yml` verifies every pull request into `develop` or `main`, release and hotfix branches included, as the ruleset of both branches requires (#56).
 
 ### Fixed
 
-- Inventory (inventory): long raw material names take two lines, and the stock badge sits under the code so the name is not cut.
-- Compliance & Alerting (compliance): the alert detail header says how long an open alert has been open, and leaves its dates, labeled, to the technical inspection.
-- Compliance & Alerting (compliance): the deviations count of an alert card says what it counts.
-- Compliance & Alerting (compliance): the location of an alert card takes two lines instead of being cut.
-- Command Center (command-center): Home says what to check for the devices that require review.
-- Tracking & Telemetry (tracking): the telemetry dashboard says how long a device that requires review has been silent and what to check.
-- Equipment (equipment): the equipment detail says how long ago a device that requires review last communicated and what to check.
-- i18n: the quantity unit «units» shows in the language of the app, in the singular for one.
-- Equipment (equipment): the equipment types QualiTrack Web suggests show in the language of the app.
-- i18n: the Spanish batch search hint and maintenance tab are short enough not to be cut at 375 dp.
+- Inventory (inventory): long raw material names take two lines, and the stock badge sits under the code so the name is not cut (#48).
+- Compliance & Alerting (compliance): the alert detail header says how long an open alert has been open, and leaves its dates, labeled, to the technical inspection (#49).
+- Compliance & Alerting (compliance): the deviations count of an alert card says what it counts (#49).
+- Compliance & Alerting (compliance): the location of an alert card takes two lines instead of being cut (#49).
+- Command Center (command-center): Home says what to check for the devices that require review (#51).
+- Tracking & Telemetry (tracking): the telemetry dashboard says how long a device that requires review has been silent and what to check (#51).
+- Equipment (equipment): the equipment detail says how long ago a device that requires review last communicated and what to check (#51).
+- i18n: the quantity unit «units» shows in the language of the app, in the singular for one (#52).
+- Equipment (equipment): the equipment types QualiTrack Web suggests show in the language of the app (#52).
+- i18n: the Spanish batch search hint and maintenance tab are short enough not to be cut at 375 dp (#54).
 
 ## [1.1.0] - 2026-11-28
 
@@ -86,7 +89,8 @@ First stable version of QualiTrack Mobile from the official repository. Every st
 
 - First version of the QualiTrack Flutter companion app in this repository, migrated from the previous organization repository: the bounded contexts iam, laboratory, inventory, equipment, tracking (telemetry with 15 s live polling), compliance (alerts to acknowledge and resolve), batch (traceability, release and rejection), command_center, reporting and subscription; English and Spanish strings, `go_router` navigation, `get_it` dependency injection, the tests, the verify scripts, the documentation and a workflow that builds the APK of `v*` tags (#1).
 
-[Unreleased]: https://github.com/IoTech-2620-8741/qualitrack-mobile-application/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/IoTech-2620-8741/qualitrack-mobile-application/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/IoTech-2620-8741/qualitrack-mobile-application/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/IoTech-2620-8741/qualitrack-mobile-application/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/IoTech-2620-8741/qualitrack-mobile-application/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/IoTech-2620-8741/qualitrack-mobile-application/releases/tag/v0.1.0
